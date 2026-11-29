@@ -1,29 +1,17 @@
-import { Stage } from 'konva/lib/Stage';
 import type { Vector2d } from 'konva/lib/types';
-import React, { type Dispatch, type SetStateAction, use, useState } from 'react';
+import React, { type Dispatch, use } from 'react';
 import type { HotkeyCallback } from 'react-hotkeys-hook';
 import { HelpContext } from './HelpContext';
 import { HelpDialog } from './HelpDialog';
 import { type GroupMoveAction, type SceneAction, useScene } from './SceneProvider';
-import type { SceneSelection } from './SelectionContext';
+import { useClipboardFunctions } from './clipboard';
 import { omitInterconnectedObjects } from './connections';
-import { getAbsolutePosition, getSceneCoord, makeRelative, rotateCoord } from './coord';
-import { copyObjects, getGroupCenter } from './copy';
 import { EditMode } from './editMode';
 import { moveObjectsBy } from './groupOperations';
 import { makeTethers } from './prefabs/TetherConfig';
-import { useStage } from './render/stage';
-import {
-    type Arena,
-    type MoveableObject,
-    type Scene,
-    type SceneObject,
-    type SceneStep,
-    TetherType,
-    isMoveable,
-    isRotateable,
-} from './scene';
+import { type SceneObject, TetherType, isMoveable } from './scene';
 import { getSelectedObjects, selectAll, selectNewObjects, selectNone, useSelection } from './selection';
+import { useDeleteSelection, useRotateSelection } from './shortcuts';
 import { useCancelConnectionSelection, useEditMode } from './useEditMode';
 import { useHotkeyHelp, useHotkeys } from './useHotkeys';
 import { useTetherConfig } from './useTetherConfig';
@@ -59,30 +47,6 @@ const UndoRedoHandler: React.FC = () => {
     return null;
 };
 
-function pasteObjects(
-    stage: Stage,
-    scene: Scene,
-    arena: Arena,
-    step: SceneStep,
-    dispatch: Dispatch<SceneAction>,
-    setSelection: Dispatch<SetStateAction<SceneSelection>>,
-    objects: readonly SceneObject[],
-    centerOnMouse = true,
-): void {
-    if (objects.length === 0) {
-        return;
-    }
-
-    const pointerPosition = stage.getRelativePointerPosition() ?? { x: 0, y: 0 };
-    const newCenter = centerOnMouse ? getSceneCoord(scene, arena, pointerPosition) : undefined;
-    const { objects: newObjects } = copyObjects(scene, step, objects, newCenter);
-
-    if (newObjects.length) {
-        dispatch({ type: 'add', object: newObjects });
-        setSelection(selectNewObjects(scene, newObjects.length));
-    }
-}
-
 function toggleHide(objects: readonly SceneObject[], dispatch: Dispatch<SceneAction>) {
     const hide = commonValue(objects, (obj) => obj.hide ?? false);
 
@@ -100,56 +64,13 @@ function toggleLock(objects: readonly SceneObject[], dispatch: Dispatch<SceneAct
     dispatch({ type: 'update', value: moveable.map((obj) => setOrOmit(obj, 'pinned', newValue)) });
 }
 
-const CLIPBOARD_MIME_TYPE = 'web application/vnd.xivplan+json';
-
-async function setClipboard(
-    step: SceneStep,
-    selection: SceneSelection,
-    setClipboardFallback: Dispatch<SetStateAction<readonly SceneObject[]>>,
-) {
-    const objects = getSelectedObjects(step, selection);
-
-    if (!ClipboardItem.supports(CLIPBOARD_MIME_TYPE)) {
-        setClipboardFallback(objects);
-        return;
-    }
-
-    const item = new ClipboardItem({
-        [CLIPBOARD_MIME_TYPE]: JSON.stringify(objects),
-    });
-    await navigator.clipboard.write([item]);
-}
-
-async function getClipboard(clipboardFallback: readonly SceneObject[]): Promise<readonly SceneObject[]> {
-    if (!ClipboardItem.supports(CLIPBOARD_MIME_TYPE)) {
-        return clipboardFallback;
-    }
-
-    const items = await navigator.clipboard.read();
-    const item = items.find((item) => item.types.includes(CLIPBOARD_MIME_TYPE));
-
-    if (!item) {
-        return [];
-    }
-
-    const blob = await item.getType(CLIPBOARD_MIME_TYPE);
-    const json = await blob.text();
-    const objects = JSON.parse(json);
-
-    if (!Array.isArray(objects)) {
-        return [];
-    }
-
-    return objects as SceneObject[];
-}
-
 const SelectionActionHandler: React.FC = () => {
-    const [clipboardFallback, setClipboardFallback] = useState<readonly SceneObject[]>([]);
     const [selection, setSelection] = useSelection();
     const [editMode, setEditMode] = useEditMode();
     const [tetherConfig, setTetherConfig] = useTetherConfig();
-    const { scene, step, arena, dispatch } = useScene();
-    const stage = useStage();
+    const { scene, step, dispatch } = useScene();
+    const { cut, copy, paste, pasteInPlace, duplicateSelection } = useClipboardFunctions();
+    const deleteSelection = useDeleteSelection();
 
     useHotkeys(
         'ctrl+a',
@@ -185,87 +106,69 @@ const SelectionActionHandler: React.FC = () => {
         'delete',
         { category: CATEGORY_SELECTION, help: 'Delete selected objects' },
         (e) => {
-            if (!selection.size || editMode !== EditMode.Normal) {
-                return;
+            if (deleteSelection()) {
+                e.preventDefault();
             }
-            dispatch({ type: 'remove', ids: [...selection] });
-            setSelection(selectNone());
-            e.preventDefault();
         },
-        [selection, setSelection, dispatch, editMode],
+        [deleteSelection],
     );
 
     useHotkeys(
         'ctrl+c',
         { category: CATEGORY_SELECTION, help: 'Copy selected objects' },
         async (e) => {
-            if (!selection.size || editMode !== EditMode.Normal) {
-                return;
+            if (copy) {
+                e.preventDefault();
+                await copy();
             }
-
-            e.preventDefault();
-            await setClipboard(step, selection, setClipboardFallback);
         },
-        [step, selection, editMode, setClipboardFallback],
+        [copy],
     );
     useHotkeys(
         'ctrl+x',
         { category: CATEGORY_SELECTION, help: 'Cut selected objects' },
         async (e) => {
-            if (!selection.size || editMode !== EditMode.Normal) {
-                return;
+            if (cut) {
+                e.preventDefault();
+                await cut();
             }
-            e.preventDefault();
-
-            dispatch({ type: 'remove', ids: [...selection] });
-            setSelection(selectNone());
-
-            await setClipboard(step, selection, setClipboardFallback);
         },
-        [step, dispatch, setSelection, selection, editMode, setClipboardFallback],
+        [cut],
     );
     useHotkeys(
         'ctrl+v',
         { category: CATEGORY_SELECTION, help: 'Paste objects at mouse' },
         async (e) => {
-            if (!stage || editMode !== EditMode.Normal) {
-                return;
+            if (paste) {
+                e.preventDefault();
+                await paste();
             }
-
-            e.preventDefault();
-
-            const clipboard = await getClipboard(clipboardFallback);
-            pasteObjects(stage, scene, arena, step, dispatch, setSelection, clipboard);
         },
-        [stage, scene, step, dispatch, setSelection, editMode, clipboardFallback],
+        [paste],
     );
 
     useHotkeys(
         'ctrl+shift+v',
         { category: CATEGORY_SELECTION, help: 'Paste objects at original location' },
         async (e) => {
-            if (!stage || editMode !== EditMode.Normal) {
-                return;
+            if (pasteInPlace) {
+                e.preventDefault();
+                await pasteInPlace();
             }
-            e.preventDefault();
-
-            const clipboard = await getClipboard(clipboardFallback);
-            pasteObjects(stage, scene, arena, step, dispatch, setSelection, clipboard, false);
         },
-        [stage, scene, step, dispatch, setSelection, editMode, clipboardFallback],
+        [pasteInPlace],
     );
 
     useHotkeys(
         'ctrl+d',
         { category: CATEGORY_SELECTION, help: 'Duplicate selected objects' },
         (e) => {
-            if (!selection.size || !stage || editMode !== EditMode.Normal) {
-                return;
+            if (duplicateSelection) {
+                e.preventDefault();
+                duplicateSelection();
             }
-            pasteObjects(stage, scene, arena, step, dispatch, setSelection, getSelectedObjects(step, selection), false);
-            e.preventDefault();
         },
-        [stage, scene, step, dispatch, selection, setSelection, editMode],
+        [duplicateSelection],
     );
 
     useHotkeys(
@@ -372,30 +275,11 @@ const SMALL_MOVE_OFFSET = 1;
 const DEFAULT_MOVE_OFFSET = 10;
 const LARGE_MOVE_OFFSET = 25;
 
-function rotateObject<T extends MoveableObject>(
-    scene: Readonly<Scene>,
-    object: T,
-    center: Vector2d,
-    rotation: number,
-): T {
-    const pos = rotateCoord(getAbsolutePosition(scene, object), rotation, center);
-
-    const update = { ...object, ...makeRelative(scene, pos, object.positionParentId) };
-
-    if (isRotateable(object)) {
-        return {
-            ...update,
-            rotation: (object.rotation + rotation) % 360,
-        };
-    }
-
-    return update;
-}
-
 const EditActionHandler: React.FC = () => {
     const [selection] = useSelection();
     const { scene, step, dispatch } = useScene();
     const [editMode] = useEditMode();
+    const rotateSelection = useRotateSelection();
 
     const moveCallback = (offset: Partial<Vector2d>) => (e: KeyboardEvent) => {
         if (editMode !== EditMode.Normal) {
@@ -434,22 +318,9 @@ const EditActionHandler: React.FC = () => {
     useHotkeyHelp({ keys: 'shift+🡐🡑🡓🡒', category: CATEGORY_EDIT, help: 'Move object (fine)' });
 
     const rotateCallback = (offset: number) => (e: KeyboardEvent) => {
-        if (editMode !== EditMode.Normal) {
-            return;
+        if (rotateSelection(offset)) {
+            e.preventDefault();
         }
-
-        const selectedObjects = getSelectedObjects(step, selection)
-            .filter(isMoveable)
-            // TODO: figure out the expected behavior of rotating a selection of >1 items that includes
-            // objects attached to others (including those not in the selection).
-            .filter((obj) => selection.size == 1 || obj.positionParentId == undefined);
-        const center = getGroupCenter(scene, selectedObjects);
-
-        dispatch({
-            type: 'update',
-            value: selectedObjects.map((obj) => rotateObject(scene, obj, center, offset)),
-        });
-        e.preventDefault();
     };
 
     useHotkeys('ctrl+g', { category: CATEGORY_EDIT, help: 'Rotate 90° counter-clockwise' }, rotateCallback(-90), [
@@ -465,16 +336,21 @@ const EditActionHandler: React.FC = () => {
         e.preventDefault();
     };
 
-    useHotkeys('pageup', { category: CATEGORY_EDIT, help: 'Move layer up' }, orderCallback('moveUp'), [orderCallback]);
-    useHotkeys('pagedown', { category: CATEGORY_EDIT, help: 'Move layer down' }, orderCallback('moveDown'), [
+    useHotkeys('pageup', { category: CATEGORY_EDIT, help: 'Move one layer up' }, orderCallback('moveUp'), [
         orderCallback,
     ]);
-    useHotkeys('shift+pageup', { category: CATEGORY_EDIT, help: 'Move to top' }, orderCallback('moveToTop'), [
+    useHotkeys('pagedown', { category: CATEGORY_EDIT, help: 'Move one layer down' }, orderCallback('moveDown'), [
         orderCallback,
     ]);
-    useHotkeys('shift+pagedown', { category: CATEGORY_EDIT, help: 'Move to bottom' }, orderCallback('moveToBottom'), [
+    useHotkeys('shift+pageup', { category: CATEGORY_EDIT, help: 'Move to top layer' }, orderCallback('moveToTop'), [
         orderCallback,
     ]);
+    useHotkeys(
+        'shift+pagedown',
+        { category: CATEGORY_EDIT, help: 'Move to bottom layer' },
+        orderCallback('moveToBottom'),
+        [orderCallback],
+    );
 
     return null;
 };

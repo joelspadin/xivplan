@@ -1,6 +1,6 @@
 import Konva from 'konva';
 import type { KonvaEventObject } from 'konva/lib/Node';
-import React, { type PropsWithChildren, type RefAttributes, use, useState } from 'react';
+import React, { type Dispatch, type PropsWithChildren, type RefAttributes, type SetStateAction, use } from 'react';
 import { Group, Layer, Stage } from 'react-konva';
 import { DefaultCursorProvider } from '../DefaultCursorProvider';
 import { getDropAction } from '../DropHandler';
@@ -17,15 +17,19 @@ import { usePanelDrag } from '../usePanelDrag';
 import { ArenaRenderer } from './ArenaRenderer';
 import { DrawTarget } from './DrawTarget';
 import { ObjectRenderer } from './ObjectRenderer';
-import { StageContext } from './StageContext';
 import { TetherEditRenderer } from './TetherEditRenderer';
 import { LayerName } from './layers';
+import { useStage } from './stage';
 
-export const SceneRenderer: React.FC = () => {
+export interface SceneRendererProps {
+    setStage: Dispatch<SetStateAction<Konva.Stage | null>>;
+}
+
+export const SceneRenderer: React.FC<SceneRendererProps> = ({ setStage }) => {
     const { arena } = useScene();
     const [, setSelection] = use(SelectionContext);
     const size = getCanvasSize(arena);
-    const [stage, setStage] = useState<Konva.Stage | null>(null);
+    const stage = useStage();
     const [editMode] = useEditMode();
 
     const onClickStage = (e: KonvaEventObject<MouseEvent>) => {
@@ -46,11 +50,9 @@ export const SceneRenderer: React.FC = () => {
     return (
         <DropTarget stage={stage}>
             <Stage {...size} ref={setStage} onClick={onClickStage}>
-                <StageContext value={stage}>
-                    <DefaultCursorProvider>
-                        <SceneContents />
-                    </DefaultCursorProvider>
-                </StageContext>
+                <DefaultCursorProvider>
+                    <SceneContents />
+                </DefaultCursorProvider>
             </Stage>
         </DropTarget>
     );

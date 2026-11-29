@@ -9,26 +9,20 @@ import {
     ToolbarDivider,
     makeStyles,
 } from '@fluentui/react-components';
-import {
-    ArrowDownloadRegular,
-    ArrowRedoRegular,
-    ArrowUndoRegular,
-    OpenRegular,
-    SaveEditRegular,
-    SaveRegular,
-} from '@fluentui/react-icons';
+import { ArrowDownloadRegular, OpenRegular, SaveEditRegular, SaveRegular } from '@fluentui/react-icons';
 import React, { type ReactElement, use, useState } from 'react';
 import { InPortal } from 'react-reverse-portal';
 import { CollapsableSplitButton, CollapsableToolbarButton } from './CollapsableToolbarButton';
-import { type FileSource, useScene, useSceneUndoRedoPossible, useSetSource } from './SceneProvider';
+import { EditMenu } from './EditMenu';
+import { type FileSource, useScene, useSetSource } from './SceneProvider';
 import { StepScreenshotButton } from './StepScreenshotButton';
 import { ToolbarContext } from './ToolbarContext';
+import { ToolsMenu } from './ToolsMenu';
 import { saveFile } from './file';
 import { OpenDialog, SaveAsDialog } from './file/FileDialog';
 import { ShareDialogButton } from './file/ShareDialogButton';
 import { downloadScene, getBlobSource } from './file/blob';
 import { DialogOpenContext } from './useCloseDialog';
-import { useCancelConnectionSelection } from './useEditMode';
 import { useHotkeys } from './useHotkeys';
 import { useIsDirty, useSetSavedState } from './useIsDirty';
 
@@ -42,19 +36,7 @@ const useStyles = makeStyles({
 export const MainToolbar: React.FC = () => {
     const classes = useStyles();
     const toolbarNode = use(ToolbarContext);
-    const { dispatch } = useScene();
-    const [undoPossible, redoPossible] = useSceneUndoRedoPossible();
     const [openFileOpen, setOpenFileOpen] = useState(false);
-    const cancelConnectionSelection = useCancelConnectionSelection();
-
-    const undo = () => {
-        cancelConnectionSelection();
-        dispatch({ type: 'undo' });
-    };
-    const redo = () => {
-        cancelConnectionSelection();
-        dispatch({ type: 'redo' });
-    };
 
     useHotkeys(
         'ctrl+o',
@@ -81,12 +63,11 @@ export const MainToolbar: React.FC = () => {
 
                     <SaveButton />
 
-                    <CollapsableToolbarButton icon={<ArrowUndoRegular />} onClick={undo} disabled={!undoPossible}>
-                        Undo
-                    </CollapsableToolbarButton>
-                    <CollapsableToolbarButton icon={<ArrowRedoRegular />} onClick={redo} disabled={!redoPossible}>
-                        Redo
-                    </CollapsableToolbarButton>
+                    <ToolbarDivider />
+
+                    <EditMenu />
+
+                    <ToolsMenu />
 
                     <ToolbarDivider />
 

@@ -8,7 +8,7 @@ import {
 import { useMediaQuery } from '@react-hookz/web';
 import React from 'react';
 
-const WIDE_MEDIA_QUERY = '(min-width: 1250px)';
+const WIDE_MEDIA_QUERY = '(min-width: 1310px)';
 
 export const CollapsableToolbarButton: React.FC<ToolbarButtonProps> = ({ children, ...props }) => {
     const isWide = useMediaQuery(WIDE_MEDIA_QUERY);
