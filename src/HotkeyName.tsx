@@ -7,6 +7,18 @@ export interface HotkeysProps {
 }
 
 function formatKey(key: string) {
+    // Some keys have a slightly different canonical label on keyboards
+    // than the required format for hotkey registration.
+    switch (key.toLowerCase()) {
+        case 'pagedown':
+            return 'Page Dn';
+        case 'pageup':
+            return 'Page Up';
+        case 'escape':
+            return 'Esc';
+        case 'delete':
+            return 'Del';
+    }
     return key.substring(0, 1).toUpperCase() + key.substring(1);
 }
 
