@@ -117,14 +117,15 @@ export function copyObjects(
     scene: Readonly<Scene>,
     targetStep: Readonly<SceneStep> | undefined,
     objects: readonly SceneObject[],
-    newCenter?: Vector2d,
+    // Parameters for the new center of the copied objects. A present offset takes precedence over a present new center.
+    targetLocation?: { offset?: Vector2d; newCenter?: Vector2d },
 ): { objects: SceneObject[]; nextId: number } {
     let nextId = scene.nextId;
     const copyable = objects.slice().filter((o) => isCopyable(o, objects));
 
     const idMap: Record<number, number> = {};
 
-    const offset = getOffset(scene, copyable, newCenter);
+    const offset = targetLocation?.offset ?? getOffset(scene, copyable, targetLocation?.newCenter);
 
     return {
         objects: objects

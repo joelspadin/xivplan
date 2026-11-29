@@ -1,5 +1,6 @@
 import { makeStyles, tokens } from '@fluentui/react-components';
-import React from 'react';
+import type Konva from 'konva';
+import React, { useState } from 'react';
 import { EditModeProvider } from './EditModeProvider';
 import { RegularHotkeyHandler } from './HotkeyHandler';
 import { MainToolbar } from './MainToolbar';
@@ -11,6 +12,7 @@ import { StepSelect } from './StepSelect';
 import { DetailsPanel } from './panel/DetailsPanel';
 import { MainPanel } from './panel/MainPanel';
 import { SceneRenderer } from './render/SceneRenderer';
+import { StageContext } from './render/StageContext';
 import { MIN_STAGE_WIDTH } from './theme';
 import { useIsDirty } from './useIsDirty';
 import { removeFileExtension } from './util';
@@ -30,6 +32,7 @@ export const MainPage: React.FC = () => {
 const MainPageContent: React.FC = () => {
     const classes = useStyles();
     const title = usePageTitle();
+    const [stage, setStage] = useState<Konva.Stage | null>(null);
 
     return (
         <>
@@ -38,16 +41,19 @@ const MainPageContent: React.FC = () => {
             <RegularHotkeyHandler />
             <SceneLoadErrorNotifier />
 
-            <MainToolbar />
+            {/* The stage context is out here instead of inside SceneRenderer so that toolbar actions can use it. */}
+            <StageContext value={stage}>
+                <MainToolbar />
 
-            {/* TODO: make panel collapsable */}
-            <MainPanel />
+                {/* TODO: make panel collapsable */}
+                <MainPanel />
 
-            <StepSelect />
+                <StepSelect />
 
-            <div className={classes.stage}>
-                <SceneRenderer />
-            </div>
+                <div className={classes.stage}>
+                    <SceneRenderer setStage={setStage} />
+                </div>
+            </StageContext>
 
             {/* TODO: make panel collapsable */}
             <DetailsPanel />
