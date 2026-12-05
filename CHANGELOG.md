@@ -2,6 +2,13 @@
 
 This page tracks notable changes made to XIVPlan. Not every change will be listed here.
 
+## Dec 5, 2026
+
+- Reorganized the toolbar to have "File", "Edit", and "Tools" menus instead of open, save, undo, and redo buttons.
+  - Added buttons for many actions which previously only had keyboard shortcuts.
+  - Added a button to reset everything and start a new plan.
+  - There is still a save button on the toolbar so you can quickly save and check if there are unsaved changes, but it no longer has a dropdown menu.
+
 ## Nov 13, 2026
 
 - Added support for importing strategy board share codes. Things won't look exactly as they do in game, but they will be as close an approximation as possible with the objects XIVPlan supports.
