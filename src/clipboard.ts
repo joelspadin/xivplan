@@ -8,7 +8,7 @@ import { EditMode } from './editMode';
 import { useStage } from './render/stage';
 import type { Arena, Scene, SceneObject, SceneStep } from './scene';
 import { useScene, type SceneAction } from './SceneProvider';
-import { getSelectedObjects, selectNewObjects, selectNone, useSelection } from './selection';
+import { getSelectedObjects, isAnySelected, selectNewObjects, selectNone, useSelection } from './selection';
 import type { SceneSelection } from './SelectionContext';
 import { useEditMode } from './useEditMode';
 
@@ -37,8 +37,9 @@ export function useClipboardFunctions(): {
     const [clipboardFallback, setClipboardFallback] = useClipboardFallback();
     const pasteObjects = usePasteObjects();
 
-    const hasSelectionInStep = selection.size && step.objects.find((o) => selection.has(o.id));
+    const hasSelectionInStep = isAnySelected(step.objects, selection);
     const canAttemptCopy = hasSelectionInStep && editMode === EditMode.Normal;
+    // TODO: create a hook that listens to navigator.clipboard events and tracks whether there are items to paste.
     const canAttemptPaste = pasteObjects && editMode === EditMode.Normal;
 
     return {

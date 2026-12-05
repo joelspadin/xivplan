@@ -113,3 +113,23 @@ export function toggleSelection(selection: SceneSelection, id: number): SceneSel
         return addSelection(selection, id);
     }
 }
+
+/**
+ * Gets whether any of the given objects are in the selection and optionally pass a predicate function.
+ *
+ * @param objects Objects to check
+ * @param selection Selection to check
+ * @param predicate Optional predicate function that must be true to consider an object as selected.
+ */
+export function isAnySelected(
+    objects: readonly SceneObject[],
+    selection: SceneSelection,
+    predicate?: (obj: SceneObject) => boolean,
+) {
+    if (selection.size == 0) {
+        return false;
+    }
+
+    predicate ??= () => true;
+    return objects.find((obj) => selection.has(obj.id) && predicate(obj));
+}

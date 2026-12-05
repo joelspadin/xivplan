@@ -103,14 +103,14 @@ export const EditMenu: React.FC = () => {
                     </MenuItem>
                     <MenuItem
                         icon={<ClipboardPasteRegular />}
-                        onClick={pasteInPlace ? () => pasteInPlace(MENU_PASTE_OFFSET) : undefined}
+                        onClick={() => pasteInPlace?.(MENU_PASTE_OFFSET)}
                         secondaryContent="Ctrl+V"
                         disabled={pasteInPlace === undefined}
                     >
                         Paste
                     </MenuItem>
                     <MenuItem
-                        onClick={pasteInPlace ? () => pasteInPlace() : undefined}
+                        onClick={() => pasteInPlace?.()}
                         secondaryContent="Ctrl+Shift+V"
                         disabled={pasteInPlace === undefined}
                     >

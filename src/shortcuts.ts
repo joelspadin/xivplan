@@ -4,7 +4,7 @@ import { getGroupCenter } from './copy';
 import { EditMode } from './editMode';
 import { isMoveable, isRotateable, type MoveableObject, type Scene } from './scene';
 import { useScene } from './SceneProvider';
-import { getSelectedObjects, selectNone, useSelection } from './selection';
+import { getSelectedObjects, isAnySelected, selectNone, useSelection } from './selection';
 import { useEditMode } from './useEditMode';
 
 /**
@@ -21,7 +21,7 @@ export function useRotateSelection(): ((angle: number) => void) | undefined {
         return undefined;
     }
 
-    if (!selection.size || !step.objects.find((o) => selection.has(o.id) && isMoveable(o))) {
+    if (!isAnySelected(step.objects, selection, isMoveable)) {
         // It can be attempted, but there is nothing to rotate.
         // Return a no-op function so that hotkey events are still captured
         return () => {};

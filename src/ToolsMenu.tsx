@@ -1,7 +1,7 @@
 import { Button, Menu, MenuItem, MenuList, MenuPopover, MenuTrigger } from '@fluentui/react-components';
 import { ArrowTurnLeftDownRegular, ArrowTurnRightDownRegular } from '@fluentui/react-icons';
 import { useScene, type GroupMoveAction } from './SceneProvider';
-import { useSelection } from './selection';
+import { isAnySelected, useSelection } from './selection';
 import { useRotateSelection } from './shortcuts';
 
 const SUBMENU_HOVER_DELAY = 200;
@@ -29,9 +29,9 @@ const RotationToolsMenu: React.FC = () => {
 
     // rotateSelection will still be defined if the only selection is in another step, even if it is always a no-op,
     // to allow capturing the hotkeys. We should still disable the menu when we know it's a no-op.
-    const canRotate = rotateSelection && selection.size && step.objects.find((o) => selection.has(o.id));
+    const canRotate = rotateSelection && isAnySelected(step.objects, selection);
 
-    const rotateCallback = (angle: number) => (rotateSelection ? () => rotateSelection(angle) : undefined);
+    const rotateCallback = (angle: number) => () => rotateSelection?.(angle);
 
     return (
         <Menu hoverDelay={SUBMENU_HOVER_DELAY} hasIcons>
