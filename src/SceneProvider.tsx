@@ -237,6 +237,18 @@ export function useLoadScene(): (scene: Scene, source?: FileSource) => void {
     };
 }
 
+export function useResetScene(): () => void {
+    const { dispatch } = useScene();
+    const setSavedState = useSetSavedState();
+    const [, setSource] = use(SourceContext);
+
+    return () => {
+        dispatch({ type: 'reset', state: { scene: DEFAULT_SCENE, currentStep: 0 } });
+        setSavedState(DEFAULT_SCENE);
+        setSource(undefined);
+    };
+}
+
 export function useSetSource(): Dispatch<SetStateAction<FileSource | undefined>> {
     const [, setSource] = use(SourceContext);
     return setSource;

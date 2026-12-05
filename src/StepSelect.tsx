@@ -91,7 +91,7 @@ const StepButton: React.FC<StepButtonProps> = ({ index }) => {
     const stepText = getStepText(index);
 
     return (
-        <Tooltip content={`Step ${stepText}`} relationship="label" withArrow>
+        <Tooltip content={`Step ${stepText}`} relationship="label" withArrow positioning="below">
             <Tab value={index}>
                 <div className={classes.tab}>{stepText}</div>
             </Tab>
@@ -109,7 +109,7 @@ const AddStepButton: React.FC<ButtonProps> = (props) => {
     };
 
     return (
-        <Tooltip content="Add new step" relationship="label" withArrow>
+        <Tooltip content="Add new step" relationship="label" withArrow positioning="below">
             <Button icon={<AddFilled />} appearance="subtle" onClick={handleAddStep} {...props} />
         </Tooltip>
     );

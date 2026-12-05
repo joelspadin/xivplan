@@ -1,4 +1,12 @@
-import { Button, Menu, MenuDivider, MenuItem, MenuList, MenuPopover, MenuTrigger } from '@fluentui/react-components';
+import {
+    Menu,
+    MenuButton,
+    MenuDivider,
+    MenuItem,
+    MenuList,
+    MenuPopover,
+    MenuTrigger,
+} from '@fluentui/react-components';
 import {
     ArrowRedoRegular,
     ArrowUndoRegular,
@@ -41,9 +49,9 @@ export const EditMenu: React.FC = () => {
     };
 
     return (
-        <Menu positioning="below-start" openOnHover hasIcons>
+        <Menu openOnHover hasIcons>
             <MenuTrigger disableButtonEnhancement>
-                <Button appearance="subtle">Edit</Button>
+                <MenuButton appearance="subtle">Edit</MenuButton>
             </MenuTrigger>
             <MenuPopover>
                 <MenuList>

@@ -1,4 +1,4 @@
-import { Button, Menu, MenuItem, MenuList, MenuPopover, MenuTrigger } from '@fluentui/react-components';
+import { Menu, MenuButton, MenuItem, MenuList, MenuPopover, MenuTrigger } from '@fluentui/react-components';
 import { ArrowTurnLeftDownRegular, ArrowTurnRightDownRegular } from '@fluentui/react-icons';
 import { useScene, type GroupMoveAction } from './SceneProvider';
 import { isAnySelected, useSelection } from './selection';
@@ -10,7 +10,7 @@ export const ToolsMenu: React.FC = () => {
     return (
         <Menu positioning="below-end" openOnHover>
             <MenuTrigger disableButtonEnhancement>
-                <Button appearance="subtle">Tools</Button>
+                <MenuButton appearance="subtle">Tools</MenuButton>
             </MenuTrigger>
             <MenuPopover>
                 <MenuList>
