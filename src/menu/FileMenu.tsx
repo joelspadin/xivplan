@@ -18,8 +18,10 @@ import { useResetScene, useScene, useSetSource } from '../SceneProvider';
 import { DialogOpenContext } from '../useCloseDialog';
 import { useHotkeys } from '../useHotkeys';
 import { useIsDirty, useSetSavedState } from '../useIsDirty';
+import { useMenuStyles } from './useMenuStyles';
 
 export const FileMenu: React.FC = () => {
+    const classes = useMenuStyles();
     const isDirty = useIsDirty();
     const setSource = useSetSource();
     const setSavedState = useSetSavedState();
@@ -92,7 +94,9 @@ export const FileMenu: React.FC = () => {
 
             <Menu openOnHover hasIcons>
                 <MenuTrigger disableButtonEnhancement>
-                    <MenuButton appearance="subtle">File</MenuButton>
+                    <MenuButton appearance="subtle" className={classes.button}>
+                        File
+                    </MenuButton>
                 </MenuTrigger>
                 <MenuPopover>
                     <MenuList>

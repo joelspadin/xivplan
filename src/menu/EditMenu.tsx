@@ -22,12 +22,14 @@ import { useScene, useSceneUndoRedoPossible } from '../SceneProvider';
 import { selectAll, selectNone, useSelection } from '../selection';
 import { useDeleteSelection } from '../shortcuts';
 import { useCancelConnectionSelection, useEditMode } from '../useEditMode';
+import { useMenuStyles } from './useMenuStyles';
 
 // "Paste" shouldn't paste right under the cursor when used from the menu, or it always gets pasted in a small area.
 // Instead it behaves like "paste in place" but with an offset.
 const MENU_PASTE_OFFSET = { x: 20, y: -20 };
 
 export const EditMenu: React.FC = () => {
+    const classes = useMenuStyles();
     const { dispatch, step } = useScene();
     const [undoPossible, redoPossible] = useSceneUndoRedoPossible();
     const cancelConnectionSelection = useCancelConnectionSelection();
@@ -51,7 +53,9 @@ export const EditMenu: React.FC = () => {
     return (
         <Menu openOnHover hasIcons>
             <MenuTrigger disableButtonEnhancement>
-                <MenuButton appearance="subtle">Edit</MenuButton>
+                <MenuButton appearance="subtle" className={classes.button}>
+                    Edit
+                </MenuButton>
             </MenuTrigger>
             <MenuPopover>
                 <MenuList>
