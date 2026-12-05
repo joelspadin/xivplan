@@ -17,7 +17,7 @@ import { useCancelConnectionSelection, useEditMode } from './useEditMode';
 
 // "Paste" shouldn't paste right under the cursor when used from the menu, or it always gets pasted in a small area.
 // Instead it behaves like "paste in place" but with an offset.
-const MENU_PASTE_OFFSET = { x: 10, y: 10 };
+const MENU_PASTE_OFFSET = { x: 20, y: -20 };
 
 export const EditMenu: React.FC = () => {
     const { dispatch, step } = useScene();
