@@ -1,8 +1,8 @@
 import { Menu, MenuButton, MenuItem, MenuList, MenuPopover, MenuTrigger } from '@fluentui/react-components';
 import { ArrowTurnLeftDownRegular, ArrowTurnRightDownRegular } from '@fluentui/react-icons';
-import { useScene, type GroupMoveAction } from './SceneProvider';
-import { isAnySelected, useSelection } from './selection';
-import { useRotateSelection } from './shortcuts';
+import { useScene, type GroupMoveAction } from '../SceneProvider';
+import { isAnySelected, useSelection } from '../selection';
+import { useRotateSelection } from '../shortcuts';
 
 const SUBMENU_HOVER_DELAY = 200;
 

@@ -10,14 +10,14 @@ import {
 import { ArrowDownloadRegular, NewRegular, OpenRegular, SaveEditRegular, SaveRegular } from '@fluentui/react-icons';
 import type React from 'react';
 import { useState } from 'react';
-import { saveFile } from './file';
-import { downloadScene, getBlobSource } from './file/blob';
-import { useConfirmNewFile } from './file/confirm';
-import { OpenDialog, SaveAsDialog } from './file/FileDialog';
-import { useResetScene, useScene, useSetSource } from './SceneProvider';
-import { DialogOpenContext } from './useCloseDialog';
-import { useHotkeys } from './useHotkeys';
-import { useIsDirty, useSetSavedState } from './useIsDirty';
+import { saveFile } from '../file';
+import { downloadScene, getBlobSource } from '../file/blob';
+import { useConfirmNewFile } from '../file/confirm';
+import { OpenDialog, SaveAsDialog } from '../file/FileDialog';
+import { useResetScene, useScene, useSetSource } from '../SceneProvider';
+import { DialogOpenContext } from '../useCloseDialog';
+import { useHotkeys } from '../useHotkeys';
+import { useIsDirty, useSetSavedState } from '../useIsDirty';
 
 export const FileMenu: React.FC = () => {
     const isDirty = useIsDirty();

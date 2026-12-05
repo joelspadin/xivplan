@@ -16,12 +16,12 @@ import {
     CutRegular,
     DeleteRegular,
 } from '@fluentui/react-icons';
-import { useClipboardFunctions } from './clipboard';
-import { EditMode } from './editMode';
-import { useScene, useSceneUndoRedoPossible } from './SceneProvider';
-import { selectAll, selectNone, useSelection } from './selection';
-import { useDeleteSelection } from './shortcuts';
-import { useCancelConnectionSelection, useEditMode } from './useEditMode';
+import { useClipboardFunctions } from '../clipboard';
+import { EditMode } from '../editMode';
+import { useScene, useSceneUndoRedoPossible } from '../SceneProvider';
+import { selectAll, selectNone, useSelection } from '../selection';
+import { useDeleteSelection } from '../shortcuts';
+import { useCancelConnectionSelection, useEditMode } from '../useEditMode';
 
 // "Paste" shouldn't paste right under the cursor when used from the menu, or it always gets pasted in a small area.
 // Instead it behaves like "paste in place" but with an offset.
