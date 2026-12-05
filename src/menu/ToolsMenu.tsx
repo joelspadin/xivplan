@@ -7,7 +7,14 @@ import {
     MenuPopover,
     MenuTrigger,
 } from '@fluentui/react-components';
-import { ArrowTurnLeftDownRegular, ArrowTurnRightDownRegular } from '@fluentui/react-icons';
+import {
+    ArrowBetweenDownRegular,
+    ArrowBetweenUpRegular,
+    ArrowDownloadRegular,
+    ArrowTurnLeftDownRegular,
+    ArrowTurnRightDownRegular,
+    ArrowUploadRegular,
+} from '@fluentui/react-icons';
 import { useScene, type GroupMoveAction } from '../SceneProvider';
 import { isAnySelected, useSelection } from '../selection';
 import { useRotateSelection } from '../shortcuts';
@@ -93,6 +100,7 @@ const ReorderToolsMenu: React.FC = () => {
     return (
         <>
             <MenuItem
+                icon={<ArrowUploadRegular />}
                 onClick={() => orderCallback('moveToTop')}
                 secondaryContent="Shift+Page Up"
                 disabled={!canChangeLayer || isTopLayer}
@@ -100,6 +108,7 @@ const ReorderToolsMenu: React.FC = () => {
                 Move to top layer
             </MenuItem>
             <MenuItem
+                icon={<ArrowBetweenUpRegular />}
                 onClick={() => orderCallback('moveUp')}
                 persistOnClick
                 secondaryContent="Page Up"
@@ -108,6 +117,7 @@ const ReorderToolsMenu: React.FC = () => {
                 Move one layer up
             </MenuItem>
             <MenuItem
+                icon={<ArrowBetweenDownRegular />}
                 onClick={() => orderCallback('moveDown')}
                 persistOnClick
                 secondaryContent="Page Dn"
@@ -116,6 +126,7 @@ const ReorderToolsMenu: React.FC = () => {
                 Move one layer down
             </MenuItem>
             <MenuItem
+                icon={<ArrowDownloadRegular />}
                 onClick={() => orderCallback('moveToBottom')}
                 secondaryContent="Shift+Page Dn"
                 disabled={!canChangeLayer || isBottomLayer}
