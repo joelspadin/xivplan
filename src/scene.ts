@@ -194,9 +194,15 @@ export interface FakeCursorObject extends MoveableObject, BaseObject {
     readonly type: typeof ObjectType.Cursor;
 }
 
+export const MarkerShape = {
+    Circle: 'circle',
+    Square: 'square',
+} as const;
+export type MarkerShape = Enum<typeof MarkerShape>;
+
 export interface MarkerObject extends NamedObject, ImageObject, ColoredObject, BaseObject {
     readonly type: typeof ObjectType.Marker;
-    readonly shape: 'circle' | 'square';
+    readonly shape: MarkerShape;
 }
 export const isMarker = makeObjectTest<MarkerObject>(ObjectType.Marker);
 
@@ -207,7 +213,12 @@ export interface ArrowObject extends LineProps, ColoredObject, BaseObject {
 }
 export const isArrow = makeObjectTest<ArrowObject>(ObjectType.Arrow);
 
-export type TextStyle = 'outline' | 'shadow' | 'plain';
+export const TextStyle = {
+    Outline: 'outline',
+    Shadow: 'shadow',
+    Plain: 'plain',
+} as const;
+export type TextStyle = Enum<typeof TextStyle>;
 
 export interface TextObject extends MoveableObject, RotateableObject, ColoredObject, BaseObject {
     readonly type: typeof ObjectType.Text;
@@ -371,7 +382,11 @@ export const isRectangleZone = makeObjectTest<RectangleZone>(
     ObjectType.RightTriangle,
 );
 
-export type PolygonOrientation = 'point' | 'side';
+export const PolygonOrientation = {
+    Point: 'point',
+    Side: 'side',
+} as const;
+export type PolygonOrientation = Enum<typeof PolygonOrientation>;
 
 export interface PolygonZone extends RadiusObject, ColoredObject, HollowObject, RotateableObject, BaseObject {
     readonly type: typeof ObjectType.Polygon;

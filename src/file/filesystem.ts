@@ -1,12 +1,14 @@
-import { type DBSchema, openDB } from 'idb';
+import { type DBSchema } from 'idb';
 import type { FileSystemFileSource } from '../SceneProvider';
+import { lazyOpenDB } from '../database';
 import type { Scene } from '../scene';
 
 const FILE_PICKER_ID = 'plan-file';
 const FOLDER_PICKER_ID = 'plan-folder';
 const DEFAULT_FOLDER: WellKnownDirectory = 'documents';
 
-export const supportsFs = window.showOpenFilePicker !== undefined && window.showSaveFilePicker !== undefined;
+export const supportsFs =
+    typeof window !== 'undefined' && window.showOpenFilePicker !== undefined && window.showSaveFilePicker !== undefined;
 
 export function getFileSource(handle: FileSystemFileHandle): FileSystemFileSource {
     return {
@@ -177,7 +179,7 @@ interface Schema extends DBSchema {
 
 const CURRENT_VERSION = 2;
 
-const db = openDB<Schema>('xivplan-files', CURRENT_VERSION, {
+const db = lazyOpenDB<Schema>('xivplan-files', CURRENT_VERSION, {
     upgrade(db, oldVersion, newVersion) {
         if (oldVersion > CURRENT_VERSION) {
             console.warn(`Files database version downgrade from ${oldVersion} to ${newVersion}. Resetting database.`);
@@ -196,6 +198,6 @@ const db = openDB<Schema>('xivplan-files', CURRENT_VERSION, {
     },
 });
 
-async function getDatabase() {
-    return await db;
+function getDatabase() {
+    return db.get();
 }

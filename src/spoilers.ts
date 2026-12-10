@@ -1,4 +1,5 @@
-import { type DBSchema, openDB } from 'idb';
+import { type DBSchema } from 'idb';
+import { lazyOpenDB } from './database';
 
 export async function getRevealedArenaPresets(): Promise<string[]> {
     const db = await getDatabase();
@@ -22,7 +23,7 @@ interface Schema extends DBSchema {
 
 const CURRENT_VERSION = 1;
 
-const db = openDB<Schema>('xivplan-spoilers', CURRENT_VERSION, {
+const db = lazyOpenDB<Schema>('xivplan-spoilers', CURRENT_VERSION, {
     upgrade(db, oldVersion, newVersion) {
         if (oldVersion > CURRENT_VERSION) {
             console.warn(
@@ -37,6 +38,6 @@ const db = openDB<Schema>('xivplan-spoilers', CURRENT_VERSION, {
     },
 });
 
-async function getDatabase() {
-    return await db;
+function getDatabase() {
+    return db.get();
 }
