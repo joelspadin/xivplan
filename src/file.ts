@@ -6,6 +6,7 @@ import { downloadScene, openFileBlob } from './file/blob';
 import { openFileFs, saveFileFs } from './file/filesystem';
 import { openFileLocalStorage, saveFileLocalStorage } from './file/localStorage';
 import { upgradeScene } from './file/upgrade';
+import { sceneFromProto, sceneToProto } from './proto/scene';
 import type { Scene } from './scene';
 
 export async function saveFile(scene: Readonly<Scene>, source: FileSource): Promise<void> {
@@ -45,16 +46,20 @@ async function openFileUnvalidated(source: FileSource) {
     }
 }
 
-export function sceneToText(scene: Readonly<Scene>): string {
-    const compressed = deflate(sceneToJson(scene));
+const PREFIX_V2 = 'a:';
 
-    return Base64.fromUint8Array(compressed, true);
+export function sceneToText(scene: Readonly<Scene>): string {
+    return sceneToTextV2(scene);
 }
 
 export function textToScene(data: string): Scene {
-    const decompressed = inflate(Base64.toUint8Array(data));
+    switch (data.substring(0, 2)) {
+        case PREFIX_V2:
+            return textToSceneV2(data);
 
-    return jsonToScene(new TextDecoder().decode(decompressed));
+        default:
+            return textToSceneV1(data);
+    }
 }
 
 export function sceneToJson(scene: Readonly<Scene>): string {
@@ -62,10 +67,14 @@ export function sceneToJson(scene: Readonly<Scene>): string {
 }
 
 export function jsonToScene(json: string): Scene {
-    const scene = upgradeScene(JSON.parse(json));
+    const scene = JSON.parse(json);
+    return upgradeAndValidateScene(scene);
+}
 
-    validateScene(scene);
-    return scene;
+function upgradeAndValidateScene(scene: Readonly<Scene>) {
+    const upgraded = upgradeScene(scene);
+    validateScene(upgraded);
+    return upgraded;
 }
 
 function validateScene(obj: unknown): asserts obj is Scene {
@@ -74,4 +83,36 @@ function validateScene(obj: unknown): asserts obj is Scene {
     }
 
     // TODO: try to check that this is valid data
+}
+
+export function sceneToTextV1(scene: Readonly<Scene>): string {
+    const compressed = deflate(sceneToJson(scene), { level: 9 });
+
+    return Base64.fromUint8Array(compressed, true);
+}
+
+export function textToSceneV1(data: string): Scene {
+    const decompressed = inflate(Base64.toUint8Array(data));
+
+    return jsonToScene(new TextDecoder().decode(decompressed));
+}
+
+export function sceneToTextV2(scene: Readonly<Scene>): string {
+    const buffer = sceneToProto(scene);
+    const compressed = deflate(buffer, { level: 9 });
+
+    return PREFIX_V2 + Base64.fromUint8Array(compressed, true);
+}
+
+export function textToSceneV2(data: string): Scene {
+    if (!data.startsWith(PREFIX_V2)) {
+        throw new Error('Not a v2 scene link');
+    }
+
+    const encoded = data.substring(PREFIX_V2.length);
+    const decompressed = inflate(Base64.toUint8Array(encoded));
+
+    const scene = sceneFromProto(decompressed);
+
+    return upgradeAndValidateScene(scene);
 }

@@ -5,11 +5,11 @@ import { getAbsoluteRotation, getBaseFacingRotation } from '../coord';
 import { getResizeCursor } from '../cursor';
 import { ActivePortal } from '../render/Portals';
 import {
-    type InnerRadiusObject,
     type RadiusObject,
     type Scene,
     type SceneObject,
     type UnknownObject,
+    isInnerRadiusObject,
     isRotateable,
 } from '../scene';
 import { useIsDragging } from '../selection';
@@ -132,11 +132,6 @@ function getRadius(object: RadiusObject, { pointerPos, activeHandleId }: HandleF
     }
 
     return object.radius;
-}
-
-function isInnerRadiusObject(object: RadiusObject): object is RadiusObject & InnerRadiusObject {
-    const innerRadiusObject = object as InnerRadiusObject & RadiusObject;
-    return innerRadiusObject && typeof innerRadiusObject.innerRadius === 'number';
 }
 
 function getInnerRadius(

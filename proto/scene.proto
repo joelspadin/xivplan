@@ -1,0 +1,954 @@
+syntax = "proto3";
+// buf:lint:ignore PACKAGE_DIRECTORY_MATCH
+package xivplan.v1;
+
+// ===== Arena Types =====
+
+enum ArenaShape {
+  ARENA_SHAPE_UNSPECIFIED = 0;
+  ARENA_SHAPE_NONE = 1;
+  ARENA_SHAPE_RECTANGLE = 2;
+  ARENA_SHAPE_CIRCLE = 3;
+}
+
+enum GridType {
+  GRID_TYPE_UNSPECIFIED = 0;
+  GRID_TYPE_RECTANGULAR = 1;
+  GRID_TYPE_RADIAL = 2;
+  GRID_TYPE_CUSTOM_RECTANGULAR = 3;
+  GRID_TYPE_CUSTOM_RADIAL = 4;
+}
+
+enum TickType {
+  TICK_TYPE_UNSPECIFIED = 0;
+  TICK_TYPE_RECTANGULAR = 1;
+  TICK_TYPE_RADIAL = 2;
+}
+
+message RectangularGrid {
+  int32 rows = 1;
+  int32 columns = 2;
+}
+
+message RadialGrid {
+  int32 angular_divs = 1;
+  int32 radial_divs = 2;
+  float start_angle = 3;
+}
+
+message CustomRectangularGrid {
+  repeated float rows = 1;
+  repeated float columns = 2;
+}
+
+message CustomRadialGrid {
+  repeated float rings = 1;
+  repeated float spokes = 2;
+}
+
+message Grid {
+  oneof type {
+    RectangularGrid rectangular = 1;
+    RadialGrid radial = 2;
+    CustomRectangularGrid custom_rectangular = 3;
+    CustomRadialGrid custom_radial = 4;
+  }
+}
+
+message RectangularTicks {
+  int32 rows = 1;
+  int32 columns = 2;
+}
+
+message RadialTicks {
+  float major_start = 1;
+  int32 major_count = 2;
+  float minor_start = 3;
+  int32 minor_count = 4;
+}
+
+message Ticks {
+  oneof type {
+    RectangularTicks rectangular = 1;
+    RadialTicks radial = 2;
+  }
+}
+
+message Arena {
+  ArenaShape shape = 1;
+  int32 width = 2;
+  int32 height = 3;
+  int32 padding = 4;
+  Grid grid = 5;
+  Ticks ticks = 6;
+  string background_image = 7;
+  int32 background_opacity = 8;
+}
+
+// ===== Object Types =====
+
+message Arc {
+  // BaseObject
+  int32 id = 1;
+  int32 opacity = 2;
+  bool hide = 3;
+
+  // MoveableObject
+  sint32 x = 4;
+  sint32 y = 5;
+  optional int32 position_parent_id = 6;
+  bool pinned = 7;
+
+  // RotateableObject
+  float rotation = 8;
+  optional int32 facing_id = 9;
+
+  // RadiusObject
+  int32 radius = 10;
+
+  // InnerRadiusObject
+  int32 inner_radius = 11;
+
+  // ColoredObject
+  string color = 12;
+
+  // HollowObject
+  bool hollow = 13;
+
+  // ConeProps
+  float cone_angle = 14;
+}
+
+message Arrow {
+  // BaseObject
+  int32 id = 1;
+  int32 opacity = 2;
+  bool hide = 3;
+
+  // MoveableObject
+  sint32 x = 4;
+  sint32 y = 5;
+  optional int32 position_parent_id = 6;
+  bool pinned = 7;
+
+  // RotateableObject
+  float rotation = 8;
+  optional int32 facing_id = 9;
+
+  // LineProps
+  int32 length = 10;
+  int32 width = 11;
+
+  // ColoredObject
+  string color = 12;
+
+  // HollowObject
+  bool hollow = 13;
+
+  bool arrow_begin = 14;
+  bool arrow_end = 15;
+}
+
+message Circle {
+  // BaseObject
+  int32 id = 1;
+  int32 opacity = 2;
+  bool hide = 3;
+
+  // MoveableObject
+  sint32 x = 4;
+  sint32 y = 5;
+  optional int32 position_parent_id = 6;
+  bool pinned = 7;
+
+  // RadiusObject
+  int32 radius = 8;
+
+  // ColoredObject
+  string color = 9;
+
+  // HollowObject
+  bool hollow = 10;
+}
+
+message Cone {
+  // BaseObject
+  int32 id = 1;
+  int32 opacity = 2;
+  bool hide = 3;
+
+  // MoveableObject
+  sint32 x = 4;
+  sint32 y = 5;
+  optional int32 position_parent_id = 6;
+  bool pinned = 7;
+
+  // RotateableObject
+  float rotation = 8;
+  optional int32 facing_id = 9;
+
+  // RadiusObject
+  int32 radius = 10;
+
+  // ColoredObject
+  string color = 11;
+
+  // HollowObject
+  bool hollow = 12;
+
+  // ConeProps
+  float cone_angle = 13;
+}
+
+message Donut {
+  // BaseObject
+  int32 id = 1;
+  int32 opacity = 2;
+  bool hide = 3;
+
+  // MoveableObject
+  sint32 x = 4;
+  sint32 y = 5;
+  optional int32 position_parent_id = 6;
+  bool pinned = 7;
+
+  // RadiusObject
+  int32 radius = 8;
+
+  // InnerRadiusObject
+  int32 inner_radius = 9;
+
+  // ColoredObject
+  string color = 10;
+
+  // HollowObject
+  bool hollow = 11;
+}
+
+message Draw {
+  // BaseObject
+  int32 id = 1;
+  int32 opacity = 2;
+  bool hide = 3;
+
+  // MoveableObject
+  sint32 x = 4;
+  sint32 y = 5;
+  optional int32 position_parent_id = 6;
+  bool pinned = 7;
+
+  // ResizeableObject
+  int32 width = 8;
+  int32 height = 9;
+
+  // RotateableObject
+  float rotation = 10;
+  optional int32 facing_id = 11;
+
+  // ColoredObject
+  string color = 12;
+
+  repeated float points = 13;
+  int32 brush_size = 14;
+}
+
+enum EnemyIcon {
+  ENEMY_ICON_UNSPECIFIED = 0;
+  ENEMY_ICON_NONE = 1;
+  ENEMY_ICON_SMALL = 2;
+  ENEMY_ICON_MEDIUM = 3;
+  ENEMY_ICON_LARGE = 4;
+}
+
+enum EnemyRing {
+  ENEMY_RING_UNSPECIFIED = 0;
+  ENEMY_RING_NO_DIRECTION = 1;
+  ENEMY_RING_DIRECTIONAL = 2;
+  ENEMY_RING_OMNIDIRECTIONAL = 3;
+  ENEMY_RING_NO_RING = 4;
+}
+
+message Enemy {
+  // BaseObject
+  int32 id = 1;
+  int32 opacity = 2;
+  bool hide = 3;
+
+  // MoveableObject
+  sint32 x = 4;
+  sint32 y = 5;
+  optional int32 position_parent_id = 6;
+  bool pinned = 7;
+
+  // RotateableObject
+  float rotation = 8;
+  optional int32 facing_id = 9;
+
+  // RadiusObject
+  int32 radius = 10;
+
+  // ColoredObject
+  string color = 11;
+
+  // NamedObject
+  string name = 12;
+
+  EnemyIcon icon = 13;
+  EnemyRing ring = 14;
+  bool rotate_icon = 15;
+}
+
+message Exaflare {
+  // BaseObject
+  int32 id = 1;
+  int32 opacity = 2;
+  bool hide = 3;
+
+  // MoveableObject
+  sint32 x = 4;
+  sint32 y = 5;
+  optional int32 position_parent_id = 6;
+  bool pinned = 7;
+
+  // RotateableObject
+  float rotation = 8;
+  optional int32 facing_id = 9;
+
+  // RadiusObject
+  int32 radius = 10;
+
+  // ColoredObject
+  string color = 11;
+
+  int32 length = 12;
+  int32 spacing = 13;
+}
+
+message Eye {
+  // BaseObject
+  int32 id = 1;
+  int32 opacity = 2;
+  bool hide = 3;
+
+  // MoveableObject
+  sint32 x = 4;
+  sint32 y = 5;
+  optional int32 position_parent_id = 6;
+  bool pinned = 7;
+
+  // RotateableObject
+  float rotation = 8;
+  optional int32 facing_id = 9;
+
+  // RadiusObject
+  int32 radius = 10;
+
+  // ColoredObject
+  string color = 11;
+
+  // HollowObject
+  bool hollow = 12;
+
+  bool invert = 13;
+}
+
+message Icon {
+  // BaseObject
+  int32 id = 1;
+  int32 opacity = 2;
+  bool hide = 3;
+
+  // MoveableObject
+  sint32 x = 4;
+  sint32 y = 5;
+  optional int32 position_parent_id = 6;
+  bool pinned = 7;
+
+  // ResizeableObject
+  int32 width = 8;
+  int32 height = 9;
+
+  // RotateableObject
+  float rotation = 10;
+  optional int32 facing_id = 11;
+
+  // ImageObject
+  string image = 12;
+
+  // NamedObject
+  string name = 13;
+
+  optional int32 icon_id = 14;
+  optional int32 max_stacks = 15;
+  optional int32 time = 16;
+}
+
+message Knockback {
+  // BaseObject
+  int32 id = 1;
+  int32 opacity = 2;
+  bool hide = 3;
+
+  // MoveableObject
+  sint32 x = 4;
+  sint32 y = 5;
+  optional int32 position_parent_id = 6;
+  bool pinned = 7;
+
+  // RadiusObject
+  int32 radius = 8;
+
+  // ColoredObject
+  string color = 9;
+
+  // HollowObject
+  bool hollow = 10;
+}
+
+message Line {
+  // BaseObject
+  int32 id = 1;
+  int32 opacity = 2;
+  bool hide = 3;
+
+  // MoveableObject
+  sint32 x = 4;
+  sint32 y = 5;
+  optional int32 position_parent_id = 6;
+  bool pinned = 7;
+
+  // RotateableObject
+  float rotation = 8;
+  optional int32 facing_id = 9;
+
+  // ColoredObject
+  string color = 10;
+
+  // HollowObject
+  bool hollow = 11;
+
+  // LineProps
+  int32 length = 12;
+  int32 width = 13;
+}
+
+message LineKnockAway {
+  // BaseObject
+  int32 id = 1;
+  int32 opacity = 2;
+  bool hide = 3;
+
+  // MoveableObject
+  sint32 x = 4;
+  sint32 y = 5;
+  optional int32 position_parent_id = 6;
+  bool pinned = 7;
+
+  // RotateableObject
+  float rotation = 8;
+  optional int32 facing_id = 9;
+
+  // ColoredObject
+  string color = 10;
+
+  // HollowObject
+  bool hollow = 11;
+
+  // LineProps
+  int32 length = 12;
+  int32 width = 13;
+}
+
+message LineKnockback {
+  // BaseObject
+  int32 id = 1;
+  int32 opacity = 2;
+  bool hide = 3;
+
+  // MoveableObject
+  sint32 x = 4;
+  sint32 y = 5;
+  optional int32 position_parent_id = 6;
+  bool pinned = 7;
+
+  // ResizeableObject
+  int32 width = 8;
+  int32 height = 9;
+
+  // RotateableObject
+  float rotation = 10;
+  optional int32 facing_id = 11;
+
+  // ColoredObject
+  string color = 12;
+
+  // HollowObject
+  bool hollow = 13;
+}
+
+message LineStack {
+  // BaseObject
+  int32 id = 1;
+  int32 opacity = 2;
+  bool hide = 3;
+
+  // MoveableObject
+  sint32 x = 4;
+  sint32 y = 5;
+  optional int32 position_parent_id = 6;
+  bool pinned = 7;
+
+  // RotateableObject
+  float rotation = 8;
+  optional int32 facing_id = 9;
+
+  // ColoredObject
+  string color = 10;
+
+  // HollowObject
+  bool hollow = 11;
+
+  // LineProps
+  int32 length = 12;
+  int32 width = 13;
+
+  // MultiHitObject
+  bool multi_hit = 14;
+}
+
+enum MarkerShape {
+  MARKER_SHAPE_UNSPECIFIED = 0;
+  MARKER_SHAPE_CIRCLE = 1;
+  MARKER_SHAPE_SQUARE = 2;
+}
+
+message Marker {
+  // BaseObject
+  int32 id = 1;
+  int32 opacity = 2;
+  bool hide = 3;
+
+  // MoveableObject
+  sint32 x = 4;
+  sint32 y = 5;
+  optional int32 position_parent_id = 6;
+  bool pinned = 7;
+
+  // ResizeableObject
+  int32 width = 8;
+  int32 height = 9;
+
+  // RotateableObject
+  float rotation = 10;
+  optional int32 facing_id = 11;
+
+  // ImageObject
+  string image = 12;
+
+  // NamedObject
+  string name = 13;
+
+  // ColoredObject
+  string color = 14;
+
+  MarkerShape shape = 15;
+}
+
+message Party {
+  // BaseObject
+  int32 id = 1;
+  int32 opacity = 2;
+  bool hide = 3;
+
+  // MoveableObject
+  sint32 x = 4;
+  sint32 y = 5;
+  optional int32 position_parent_id = 6;
+  bool pinned = 7;
+
+  // ResizeableObject
+  int32 width = 8;
+  int32 height = 9;
+
+  // RotateableObject
+  float rotation = 10;
+  optional int32 facing_id = 11;
+
+  // ImageObject
+  string image = 12;
+
+  // NamedObject
+  string name = 13;
+}
+
+enum PolygonOrientation {
+  POLYGON_ORIENTATION_UNSPECIFIED = 0;
+  POLYGON_ORIENTATION_POINT = 1;
+  POLYGON_ORIENTATION_SIDE = 2;
+}
+
+message Polygon {
+  // BaseObject
+  int32 id = 1;
+  int32 opacity = 2;
+  bool hide = 3;
+
+  // MoveableObject
+  sint32 x = 4;
+  sint32 y = 5;
+  optional int32 position_parent_id = 6;
+  bool pinned = 7;
+
+  // RotateableObject
+  float rotation = 8;
+  optional int32 facing_id = 9;
+
+  // RadiusObject
+  int32 radius = 10;
+
+  // ColoredObject
+  string color = 11;
+
+  // HollowObject
+  bool hollow = 12;
+
+  int32 sides = 13;
+  PolygonOrientation orient = 14;
+}
+
+enum ProximityStyle {
+  PROXIMITY_STYLE_UNSPECIFIED = 0;
+  PROXIMITY_STYLE_PLAYER = 1;
+  PROXIMITY_STYLE_GROUND = 2;
+}
+
+message Proximity {
+  // BaseObject
+  int32 id = 1;
+  int32 opacity = 2;
+  bool hide = 3;
+
+  // MoveableObject
+  sint32 x = 4;
+  sint32 y = 5;
+  optional int32 position_parent_id = 6;
+  bool pinned = 7;
+
+  // RotateableObject
+  float rotation = 8;
+  optional int32 facing_id = 9;
+
+  // RadiusObject
+  int32 radius = 10;
+
+  // ColoredObject
+  string color = 11;
+
+  // HollowObject
+  bool hollow = 12;
+
+  ProximityStyle proximity_style = 13;
+  int32 icon_proportion = 14;
+  bool hide_gradient = 15;
+}
+
+message Rectangle {
+  // BaseObject
+  int32 id = 1;
+  int32 opacity = 2;
+  bool hide = 3;
+
+  // MoveableObject
+  sint32 x = 4;
+  sint32 y = 5;
+  optional int32 position_parent_id = 6;
+  bool pinned = 7;
+
+  // ResizeableObject
+  int32 width = 8;
+  int32 height = 9;
+
+  // RotateableObject
+  float rotation = 10;
+  optional int32 facing_id = 11;
+
+  // ColoredObject
+  string color = 12;
+
+  // HollowObject
+  bool hollow = 13;
+}
+
+message RightTriangle {
+  // BaseObject
+  int32 id = 1;
+  int32 opacity = 2;
+  bool hide = 3;
+
+  // MoveableObject
+  sint32 x = 4;
+  sint32 y = 5;
+  optional int32 position_parent_id = 6;
+  bool pinned = 7;
+
+  // ResizeableObject
+  int32 width = 8;
+  int32 height = 9;
+
+  // RotateableObject
+  float rotation = 10;
+  optional int32 facing_id = 11;
+
+  // ColoredObject
+  string color = 12;
+
+  // HollowObject
+  bool hollow = 13;
+}
+
+enum RotateDirection {
+  ROTATE_DIRECTION_UNSPECIFIED = 0;
+  ROTATE_DIRECTION_CCW = 1;
+  ROTATE_DIRECTION_CW = 2;
+}
+
+message Rotate {
+  // BaseObject
+  int32 id = 1;
+  int32 opacity = 2;
+  bool hide = 3;
+
+  // MoveableObject
+  sint32 x = 4;
+  sint32 y = 5;
+  optional int32 position_parent_id = 6;
+  bool pinned = 7;
+
+  // RadiusObject
+  int32 radius = 8;
+
+  // ColoredObject
+  string color = 9;
+
+  // HollowObject
+  bool hollow = 10;
+
+  RotateDirection direction = 11;
+}
+
+message Stack {
+  // BaseObject
+  int32 id = 1;
+  int32 opacity = 2;
+  bool hide = 3;
+
+  // MoveableObject
+  sint32 x = 4;
+  sint32 y = 5;
+  optional int32 position_parent_id = 6;
+  bool pinned = 7;
+
+  // RadiusObject
+  int32 radius = 8;
+
+  // ColoredObject
+  string color = 9;
+
+  // HollowObject
+  bool hollow = 10;
+
+  // MultiHitObject
+  bool multi_hit = 11;
+
+  // StackCountObject
+  int32 count = 12;
+}
+
+message Starburst {
+  // BaseObject
+  int32 id = 1;
+  int32 opacity = 2;
+  bool hide = 3;
+
+  // MoveableObject
+  sint32 x = 4;
+  sint32 y = 5;
+  optional int32 position_parent_id = 6;
+  bool pinned = 7;
+
+  // RotateableObject
+  float rotation = 8;
+  optional int32 facing_id = 9;
+
+  // RadiusObject
+  int32 radius = 10;
+
+  // ColoredObject
+  string color = 11;
+
+  int32 spokes = 12;
+  int32 spoke_width = 13;
+}
+
+enum TetherType {
+  TETHER_TYPE_UNSPECIFIED = 0;
+  TETHER_TYPE_LINE = 1;
+  TETHER_TYPE_CLOSE = 2;
+  TETHER_TYPE_FAR = 3;
+  TETHER_TYPE_MINUS_MINUS = 4;
+  TETHER_TYPE_PLUS_MINUS = 5;
+  TETHER_TYPE_PLUS_PLUS = 6;
+}
+
+message Tether {
+  // BaseObject
+  int32 id = 1;
+  int32 opacity = 2;
+  bool hide = 3;
+
+  // ColoredObject
+  string color = 4;
+
+  TetherType tether = 5;
+  int32 start_id = 6;
+  int32 end_id = 7;
+  int32 width = 8;
+}
+
+enum TextStyle {
+  TEXT_STYLE_UNSPECIFIED = 0;
+  TEXT_STYLE_OUTLINE = 1;
+  TEXT_STYLE_SHADOW = 2;
+  TEXT_STYLE_PLAIN = 3;
+}
+
+message Text {
+  // BaseObject
+  int32 id = 1;
+  int32 opacity = 2;
+  bool hide = 3;
+
+  // MoveableObject
+  sint32 x = 4;
+  sint32 y = 5;
+  optional int32 position_parent_id = 6;
+  bool pinned = 7;
+
+  // ResizeableObject
+  int32 width = 8;
+  int32 height = 9;
+
+  // RotateableObject
+  float rotation = 10;
+  optional int32 facing_id = 11;
+
+  // ColoredObject
+  string color = 12;
+
+  string text = 13;
+  string stroke = 14;
+  string align = 15;
+  TextStyle style = 16;
+  int32 font_size = 17;
+}
+
+message Tower {
+  // BaseObject
+  int32 id = 1;
+  int32 opacity = 2;
+  bool hide = 3;
+
+  // MoveableObject
+  sint32 x = 4;
+  sint32 y = 5;
+  optional int32 position_parent_id = 6;
+  bool pinned = 7;
+
+  // RadiusObject
+  int32 radius = 8;
+
+  // ColoredObject
+  string color = 9;
+
+  // StackCountObject
+  int32 count = 10;
+}
+
+message Triangle {
+  // BaseObject
+  int32 id = 1;
+  int32 opacity = 2;
+  bool hide = 3;
+
+  // MoveableObject
+  sint32 x = 4;
+  sint32 y = 5;
+  optional int32 position_parent_id = 6;
+  bool pinned = 7;
+
+  // ResizeableObject
+  int32 width = 8;
+  int32 height = 9;
+
+  // RotateableObject
+  float rotation = 10;
+  optional int32 facing_id = 11;
+
+  // ColoredObject
+  string color = 12;
+
+  // HollowObject
+  bool hollow = 13;
+}
+
+message SceneObject {
+  // Each ObjectType has its own message type. This results in duplicate types
+  // for object types that share an interface in scene.ts, but the type of an
+  // existing field cannot be changed, so this prevents needing to deprecate a
+  // field and replace it with a new one with a new type if object types stop
+  // sharing an interface.
+  oneof type {
+    Arc arc = 1;
+    Arrow arrow = 2;
+    Circle circle = 3;
+    Cone cone = 4;
+    Donut donut = 5;
+    Draw draw = 6;
+    Enemy enemy = 7;
+    Exaflare exaflare = 8;
+    Eye eye = 9;
+    Icon icon = 10;
+    Knockback knockback = 11;
+    Line line = 12;
+    LineKnockAway line_knock_away = 13;
+    LineKnockback line_knockback = 14;
+    LineStack line_stack = 15;
+    Marker marker = 16;
+    Party party = 17;
+    Polygon polygon = 18;
+    Proximity proximity = 19;
+    Rectangle rect = 20;
+    RightTriangle right_triangle = 21;
+    Rotate rotate_ccw = 22;
+    Rotate rotate_cw = 23;
+    Stack stack = 24;
+    Starburst starburst = 25;
+    Tether tether = 26;
+    Text text = 27;
+    Tower tower = 28;
+    Triangle triangle = 29;
+  }
+}
+
+// ===== Scene Types =====
+
+message SceneStep {
+  repeated SceneObject objects = 1;
+  Arena custom_arena = 2;
+}
+
+message Scene {
+  int32 next_id = 1;
+  Arena arena = 2;
+  repeated SceneStep steps = 3;
+}

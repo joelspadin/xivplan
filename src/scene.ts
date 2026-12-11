@@ -175,7 +175,7 @@ export interface RadiusObject extends MoveableObject {
     readonly radius: number;
 }
 
-export interface InnerRadiusObject extends MoveableObject {
+export interface InnerRadiusObject {
     readonly innerRadius: number;
 }
 
@@ -529,10 +529,6 @@ export function isRadiusObject<T>(object: T): object is RadiusObject & T {
 }
 
 export function isInnerRadiusObject<T>(object: T): object is InnerRadiusObject & T {
-    if (!isMoveable(object)) {
-        return false;
-    }
-
     const obj = object as InnerRadiusObject & T;
     return obj && typeof obj.innerRadius === 'number';
 }
