@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "test": "vitest",
+    "generate": "buf generate",
     "prettier:check": "prettier --check .",
     "prettier:format": "prettier --write ."
   },
@@ -73,6 +74,7 @@
     "typescript-eslint": "^8.74.0",
     "vite": "^8.4.1",
     "vite-plugin-pwa": "^2.0.0",
+    "vite-plugin-run": "^0.9.1",
     "vite-plugin-svgr": "^5.2.0",
     "vitest": "^5.1.2"
   }

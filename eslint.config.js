@@ -8,11 +8,13 @@ import tseslint from 'typescript-eslint';
 
 export default defineConfig(
     {
+        ignores: ['dist', 'src/gen'],
+    },
+    {
         files: ['**/*.{ts,tsx}'],
-        ignores: ['dist'],
 
         languageOptions: {
-            ecmaVersion: 2023,
+            ecmaVersion: 2025,
             globals: globals.browser,
         },
         extends: [

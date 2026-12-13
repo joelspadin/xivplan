@@ -2,6 +2,7 @@ import babel from '@rolldown/plugin-babel';
 import react, { reactCompilerPreset } from '@vitejs/plugin-react';
 import { type UserConfig, defineConfig, loadEnv } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
+import { run } from 'vite-plugin-run';
 import svgr from 'vite-plugin-svgr';
 
 function getEnvOptions(mode: string): UserConfig {
@@ -26,6 +27,11 @@ export default defineConfig(({ mode }) => ({
         react(),
         babel({
             presets: [reactCompilerPreset()],
+        }),
+        run({
+            name: 'Buf',
+            run: ['buf', 'generate'],
+            pattern: ['proto/*.proto'],
         }),
         svgr({
             svgrOptions: {
