@@ -9,9 +9,10 @@
     "preview": "vite preview",
     "lint": "eslint . && buf lint",
     "test": "vitest",
-    "generate": "buf generate",
-    "predev": "npm run generate",
-    "prebuild": "npm run generate",
+    "predev": "buf generate",
+    "prebuild": "buf generate",
+    "prelint": "buf generate",
+    "pretest": "buf generate",
     "prettier:check": "prettier --check .",
     "prettier:format": "prettier --write ."
   },
