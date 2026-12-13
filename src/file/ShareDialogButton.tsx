@@ -65,8 +65,8 @@ const ShareDialogBody: React.FC = () => {
                 </p>
                 <p>
                     If you host a .xivplan file on a public web server, you can share a link to{' '}
-                    <a href="https://xivplan.netlify.app/?url=">https://xivplan.netlify.app/?url=</a> followed by the
-                    URL of the file.
+                    <a href={window.location.origin + '/?url='}>{window.location.origin}/?url=</a> followed by the URL
+                    of the file.
                 </p>
             </DialogContent>
             <DialogActions fluid className={classes.actions}>

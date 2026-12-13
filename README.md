@@ -1,8 +1,13 @@
 # Final Fantasy XIV Raid Planner
 
-https://xivplan.netlify.app/
+https://xivplan.app/
 
 This is a tool for quickly diagramming raid strategies for Final Fantasy XIV, inspired by [RaidPlan.io](https://raidplan.io).
+
+> [!NOTE]
+> Site-specific data from the old domain at http://xivplan.netlify.app such as plans saved to browser storage, screenshot settings and revealed arena presets will not carry over if you open the site at https://xivplan.app.
+>
+> To transfer plans to the new domain, open http://xivplan.netlify.app and go to **File > Open > Browser storage**, then click **Download all** to download all your plans as a .zip file. Extract it to get each plan as its own file. You can then open https://xivplan.app and dragging and dropping an .xivplan file onto the page to open it.
 
 ## Usage
 
@@ -26,15 +31,15 @@ Using local storage means I don't have to pay for servers, and I can't mess up a
 
 If you are using a Chromium-based browser and you install the site as an app, then .xivplan files can also be opened directly in the app instead of using drag and drop.
 
-You can also self-host plans. XIVPlan can fetch an .xivplan file from any public URL if you navigate to `https://xivplan.netlify.app/?url=` followed by the link to the plan. Make sure that you are serving the raw JSON file or it will fail to load.
+You can also self-host plans. XIVPlan can fetch an .xivplan file from any public URL if you navigate to `https://xivplan.app/?url=` followed by the link to the plan. Make sure that you are serving the raw JSON file or it will fail to load.
 
 #### Strategy Board Share Codes
 
 XIVPlan can import FFXIV strategy boards from share codes. There are three ways to do this:
 
 - Go to **Open > Import plan link or Share Code** and paste a share code.
-- Create a link to `https://xivplan.netlify.app/#/plan/` followed by a share code.
-- Create a link to `https://xivplan.netlify.app/?url=` followed by a public URL to a text file that contains a share code.
+- Create a link to `https://xivplan.app/p/` followed by a share code.
+- Create a link to `https://xivplan.app/?url=` followed by a public URL to a text file that contains a share code.
 
 ### Background Images
 
