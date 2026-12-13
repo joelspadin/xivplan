@@ -6,6 +6,7 @@ This page tracks notable changes made to XIVPlan. Not every change will be liste
 
 - Share links are now encoded with protobuf instead of JSON, making them much shorter than before.
   - They still aren't short, but they are typically about half as long as before.
+- The site has a new domain at https://xivplan.app. Site-specific data won't carry over to the new domain, so it will also remain available at https://xivplan.netlify.app, and I will not set up an automatic redirect to the new domain. To try to let users know this is happening, a "data transfer" notification now appears when accessing the site from the old domain while plans are saved to browser storage.
 
 ## Dec 5, 2026
 
