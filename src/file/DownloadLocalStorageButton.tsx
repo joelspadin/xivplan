@@ -5,7 +5,7 @@ import React from 'react';
 import { downloadBlob } from './blob';
 import { exportLocalStorageFiles } from './localStorage';
 
-export const DownloadLocalStorageButton: React.FC<ButtonProps> = ({ ...props }) => {
+export const DownloadLocalStorageButton: React.FC<ButtonProps> = ({ children, ...props }) => {
     const classes = useStyles();
 
     const [state, { execute: download }] = useAsync(async () => {
@@ -21,7 +21,7 @@ export const DownloadLocalStorageButton: React.FC<ButtonProps> = ({ ...props }) 
             disabled={state.status === 'loading'}
             {...props}
         >
-            Download all
+            {children ?? 'Download all'}
         </Button>
     );
 };

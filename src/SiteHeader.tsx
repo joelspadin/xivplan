@@ -4,6 +4,7 @@ import React, { type HTMLAttributes, use } from 'react';
 import { OutPortal } from 'react-reverse-portal';
 import { AboutDialog } from './AboutDialog';
 import { ExternalLink } from './ExternalLink';
+import { DataTransferDialog } from './file/DataTransferDialog';
 import { HelpContext } from './HelpContext';
 import { PANEL_WIDTH } from './panel/PanelStyles';
 import { type FileSource, useScene } from './SceneProvider';
@@ -75,6 +76,7 @@ export const SiteHeader: React.FC<HTMLAttributes<HTMLElement>> = ({ className, .
                 <OutPortal node={toolbarNode} />
             </div>
 
+            <DataTransferDialog />
             <Link onClick={() => setHelpOpen(true)} className={classes.link}>
                 Help
             </Link>

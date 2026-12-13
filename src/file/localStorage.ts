@@ -65,6 +65,11 @@ export async function listLocalStorageFiles(): Promise<LocalStorageFileInfo[]> {
     return entries;
 }
 
+export async function hasLocalStorageFiles(): Promise<boolean> {
+    const length = await files.length();
+    return length > 0;
+}
+
 export async function exportLocalStorageFiles(): Promise<Blob> {
     return await downloadZip(getDownloadFiles(), { buffersAreUTF8: true }).blob();
 }
