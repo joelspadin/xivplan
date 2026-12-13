@@ -6,18 +6,24 @@ import { interpretShareCode, SHARE_CODE_PREFIX } from './strategyBoardImport';
 
 export function getShareLink(scene: Scene): string {
     const data = sceneToText(scene);
-    return `${location.protocol}//${location.host}${location.pathname}#/plan/${data}`;
+    return `${location.protocol}//${location.host}${location.pathname}p/${data}`;
 }
 
-const PLAN_PREFIX = '#/plan/';
+const PLAN_PREFIX_V1 = '#/plan/';
+const PLAN_PREFIX_V2 = '/p/';
 
-function getPlanData(hash: string, searchParams?: URLSearchParams): string | undefined {
-    // Current share links are formatted as /#/plan/<data>
-    if (hash.startsWith(PLAN_PREFIX)) {
-        return decodeURIComponent(hash.substring(PLAN_PREFIX.length));
+function getPlanData(path: string, hash?: string, searchParams?: URLSearchParams): string | undefined {
+    // Current share links are stored in the path as /p/<data>
+    if (path.startsWith(PLAN_PREFIX_V2)) {
+        return decodeURIComponent(path.substring(PLAN_PREFIX_V2.length));
     }
 
-    // Previously, links were formatted as /?path=<data>
+    // Older share links were stored in the hash as /#/plan/<data>
+    if (hash?.startsWith(PLAN_PREFIX_V1)) {
+        return decodeURIComponent(hash.substring(PLAN_PREFIX_V1.length));
+    }
+
+    // Even older share links were stored in search params as /?plan=<data>
     const data = searchParams?.get('plan');
     if (data) {
         return data;
@@ -27,13 +33,13 @@ function getPlanData(hash: string, searchParams?: URLSearchParams): string | und
 }
 
 export function parseSceneLink(url: URL): Scene | undefined;
-export function parseSceneLink(hash: string, searchParams: URLSearchParams): Scene | undefined;
-export function parseSceneLink(hash: string | URL, searchParams?: URLSearchParams): Scene | undefined {
-    if (hash instanceof URL) {
-        return parseSceneLink(hash.hash, hash.searchParams);
+export function parseSceneLink(path: string, hash: string, searchParams: URLSearchParams): Scene | undefined;
+export function parseSceneLink(path: string | URL, hash?: string, searchParams?: URLSearchParams): Scene | undefined {
+    if (path instanceof URL) {
+        return parseSceneLink(path.pathname, path.hash, path.searchParams);
     }
 
-    const data = getPlanData(hash, searchParams);
+    const data = getPlanData(path, hash, searchParams);
     if (data) {
         if (data.startsWith(SHARE_CODE_PREFIX)) {
             return interpretShareCode(data);
@@ -81,13 +87,13 @@ function getFetchScenePromise(url: string): Promise<Scene | undefined> {
  */
 export function useSceneFromUrl(): Scene | undefined {
     const [searchParams] = useSearchParams();
-    const { hash } = useLocation();
+    const { pathname, hash } = useLocation();
 
     let scene: Scene | undefined;
     let error: unknown | undefined;
 
     try {
-        scene = parseSceneLink(hash, searchParams);
+        scene = parseSceneLink(pathname, hash, searchParams);
     } catch (ex) {
         console.error('Invalid plan data from URL', ex);
         error = ex;

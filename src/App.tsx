@@ -105,6 +105,11 @@ const router = createBrowserRouter(
     createRoutesFromElements(
         <Route path="/" element={<Layout />}>
             <Route index element={<MainPage />} />
+
+            {/* "p" links open a scene from data in the URL. It does not redirect to the index. */}
+            <Route path="p/:data" element={<MainPage />} />
+
+            {/* "open" links open a scene from data in window.launchQueue and redirect to the index when done */}
             <Route path="open" element={<FileOpenPage />} />
         </Route>,
     ),

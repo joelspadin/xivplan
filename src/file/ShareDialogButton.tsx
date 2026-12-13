@@ -18,9 +18,9 @@ import React, { type ReactNode } from 'react';
 import { CollapsableToolbarButton } from '../CollapsableToolbarButton';
 import { HotkeyBlockingDialogBody } from '../HotkeyBlockingDialogBody';
 import { useScene } from '../SceneProvider';
-import { sceneToText } from '../file';
 import type { Scene } from '../scene';
 import { DownloadButton } from './DownloadButton';
+import { getShareLink } from './share';
 
 export interface ShareDialogButtonProps {
     children?: ReactNode | undefined;
@@ -94,8 +94,7 @@ const CopySuccessToast = () => {
 
 function getSceneUrl(scene: Scene) {
     try {
-        const data = sceneToText(scene);
-        return `${location.protocol}//${location.host}${location.pathname}#/plan/${data}`;
+        return getShareLink(scene);
     } catch (ex) {
         return `${ex}`;
     }
