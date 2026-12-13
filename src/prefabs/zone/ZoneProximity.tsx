@@ -30,6 +30,9 @@ export const ZoneProximity: React.FC = () => {
         radius: DEFAULT_RADIUS,
         rotation: 0,
         iconProportion: DEFAULT_ICON_PROPORTION,
+        proximityStyle: ProximityStyle.Player,
+        hideGradient: false,
+        hollow: false,
     };
 
     return <PrefabIcon name="Proximity AOE" icon={<Icon />} object={object} renderDrag />;

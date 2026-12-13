@@ -38,8 +38,7 @@ export const EnemyControl: React.FC<PropertiesControlProps<EnemyObject>> = ({ ob
 
     const onDirectionalChanged = (ring: EnemyRingStyle) => update({ props: { ring } });
     const onIconChanged = (icon: EnemyIconStyle) => update({ props: { icon } });
-    const handleToggleRotateIcon = () =>
-        update(rotateIcon ? { omit: ['rotateIcon'] } : { props: { rotateIcon: true } });
+    const handleToggleRotateIcon = () => update({ props: { rotateIcon: !rotateIcon } });
 
     const rotationTooltip = getRotationTooltip(rotateIcon);
     const rotationIcon = getRotationIcon(rotateIcon);

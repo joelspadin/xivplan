@@ -1,4 +1,13 @@
 import {
+    ArenaShape,
+    GridType,
+    MarkerShape,
+    ObjectType,
+    PolygonOrientation,
+    ProximityStyle,
+    TetherType,
+    TextStyle,
+    TickType,
     type ArcZone,
     type Arena,
     type ArrowObject,
@@ -26,10 +35,12 @@ import {
 } from '../scene';
 
 const OBJECT_ARC: ArcZone = {
-    type: 'arc',
+    type: ObjectType.Arc,
     id: 1,
     opacity: 100,
-    hide: true,
+    hide: false,
+    pinned: false,
+    hollow: false,
     color: '#111',
     coneAngle: 45,
     innerRadius: 50,
@@ -38,14 +49,21 @@ const OBJECT_ARC: ArcZone = {
     x: -20,
     y: -40,
 };
-const OBJECT_ARC_HOLLOW: ArcZone = {
+const OBJECT_ARC_2: ArcZone = {
     ...OBJECT_ARC,
+    hide: true,
+    pinned: true,
     hollow: true,
+    facingId: 2,
+    positionParentId: 3,
 };
 const OBJECT_ARROW: ArrowObject = {
-    type: 'arrow',
+    type: ObjectType.Arrow,
     id: 1,
     opacity: 95,
+    hide: false,
+    pinned: false,
+    hollow: false,
     color: '#123',
     length: 101,
     rotation: -15,
@@ -55,34 +73,42 @@ const OBJECT_ARROW: ArrowObject = {
     arrowBegin: true,
     arrowEnd: true,
 };
-const OBJECT_ARROW_NO_ARROWS: ArrowObject = {
-    type: 'arrow',
-    id: 1,
-    opacity: 95,
-    color: '#123',
-    length: 101,
-    rotation: -15,
-    width: 8,
-    x: 0,
-    y: 1,
+const OBJECT_ARROW_2: ArrowObject = {
+    ...OBJECT_ARROW,
+    arrowBegin: false,
+    arrowEnd: false,
+    hide: true,
+    pinned: true,
+    hollow: true,
+    facingId: 1,
+    positionParentId: 2,
 };
 const OBJECT_CIRCLE: CircleZone = {
-    type: 'circle',
+    type: ObjectType.Circle,
     id: 1,
     opacity: 100,
+    hide: false,
+    pinned: false,
+    hollow: false,
     color: '#123456',
     radius: 40,
     x: 10,
     y: 20,
 };
-const OBJECT_CIRCLE_HOLLOW: CircleZone = {
+const OBJECT_CIRCLE_2: CircleZone = {
     ...OBJECT_CIRCLE,
+    hide: true,
+    pinned: true,
     hollow: true,
+    positionParentId: 5,
 };
 const OBJECT_CONE: ConeZone = {
-    type: 'cone',
+    type: ObjectType.Cone,
     id: 1,
     opacity: 100,
+    hide: false,
+    pinned: false,
+    hollow: false,
     color: 'white',
     coneAngle: 90,
     radius: 120,
@@ -90,24 +116,38 @@ const OBJECT_CONE: ConeZone = {
     x: -80,
     y: 200,
 };
-const OBJECT_CONE_HOLLOW: ConeZone = {
+const OBJECT_CONE_2: ConeZone = {
     ...OBJECT_CONE,
+    hide: true,
+    pinned: true,
     hollow: true,
+    facingId: 8,
+    positionParentId: 4,
 };
 const OBJECT_DONUT: DonutZone = {
-    type: 'donut',
+    type: ObjectType.Donut,
     id: 1,
     opacity: 100,
+    hide: false,
+    pinned: false,
     color: '',
     innerRadius: 80,
     radius: 300,
     x: 0,
     y: 0,
 };
+const OBJECT_DONUT_2: DonutZone = {
+    ...OBJECT_DONUT,
+    hide: true,
+    pinned: true,
+    positionParentId: 2,
+};
 const OBJECT_DRAW: DrawObject = {
-    type: 'draw',
+    type: ObjectType.Draw,
     id: 1,
     opacity: 5,
+    hide: false,
+    pinned: false,
     color: 'rgb(1, 2, 3)',
     brushSize: 10,
     width: 200,
@@ -117,10 +157,19 @@ const OBJECT_DRAW: DrawObject = {
     x: 40,
     y: 45,
 };
+const OBJECT_DRAW_2: DrawObject = {
+    ...OBJECT_DRAW,
+    hide: true,
+    pinned: true,
+    facingId: 10,
+    positionParentId: 1,
+};
 const OBJECT_ENEMY_LARGE_DIR: EnemyObject = {
-    type: 'enemy',
+    type: ObjectType.Enemy,
     id: 1,
     opacity: 100,
+    hide: false,
+    pinned: false,
     color: 'red',
     icon: 'large',
     name: 'L',
@@ -130,24 +179,31 @@ const OBJECT_ENEMY_LARGE_DIR: EnemyObject = {
     x: 0,
     y: 0,
     rotateIcon: true,
+    facingId: 3,
 };
 const OBJECT_ENEMY_MEDIUM_OMNI: EnemyObject = {
-    type: 'enemy',
+    type: ObjectType.Enemy,
     id: 1,
     opacity: 100,
+    hide: true,
+    pinned: false,
     color: 'red',
     icon: 'medium',
     name: 'M',
     radius: 100,
     ring: 'omni',
-    rotation: 0,
+    rotation: 45,
     x: 0,
     y: 0,
+    rotateIcon: false,
+    positionParentId: 2,
 };
 const OBJECT_ENEMY_SMALL_EMPTY: EnemyObject = {
-    type: 'enemy',
+    type: ObjectType.Enemy,
     id: 1,
     opacity: 100,
+    hide: false,
+    pinned: true,
     color: 'red',
     icon: 'small',
     name: 'S',
@@ -156,11 +212,14 @@ const OBJECT_ENEMY_SMALL_EMPTY: EnemyObject = {
     rotation: 0,
     x: 0,
     y: 0,
+    rotateIcon: false,
 };
 const OBJECT_ENEMY_NONE_NONE: EnemyObject = {
-    type: 'enemy',
+    type: ObjectType.Enemy,
     id: 1,
     opacity: 100,
+    hide: false,
+    pinned: false,
     color: 'red',
     icon: 'none',
     name: 'N',
@@ -169,11 +228,14 @@ const OBJECT_ENEMY_NONE_NONE: EnemyObject = {
     rotation: 0,
     x: 0,
     y: 0,
+    rotateIcon: false,
 };
 const OBJECT_EXAFLARE: ExaflareZone = {
-    type: 'exaflare',
+    type: ObjectType.Exaflare,
     id: 1,
     opacity: 100,
+    hide: false,
+    pinned: false,
     color: '#fc972b',
     length: 4,
     radius: 40,
@@ -182,24 +244,42 @@ const OBJECT_EXAFLARE: ExaflareZone = {
     x: -50,
     y: 32,
 };
+const OBJECT_EXAFLARE_2: ExaflareZone = {
+    ...OBJECT_EXAFLARE,
+    hide: true,
+    pinned: true,
+    facingId: 9,
+    positionParentId: 8,
+};
 const OBJECT_EYE: EyeObject = {
-    type: 'eye',
+    type: ObjectType.Eye,
     id: 1,
     opacity: 100,
+    hide: false,
+    pinned: false,
+    hollow: false,
+    invert: false,
     color: 'red',
     radius: 25,
     rotation: 0,
     x: 0,
     y: 50,
 };
-const OBJECT_EYE_INVERT: EyeObject = {
+const OBJECT_EYE_2: EyeObject = {
     ...OBJECT_EYE,
+    hide: true,
+    pinned: true,
+    hollow: true,
     invert: true,
+    facingId: 5,
+    positionParentId: 4,
 };
 const OBJECT_ICON: IconObject = {
-    type: 'icon',
+    type: ObjectType.Icon,
     id: 1,
     opacity: 100,
+    hide: false,
+    pinned: false,
     width: 32,
     height: 32,
     image: 'poison.png',
@@ -208,24 +288,42 @@ const OBJECT_ICON: IconObject = {
     x: 10,
     y: -10,
 };
-const OBJECT_ICON_TIMED_STACKED: IconObject = {
+const OBJECT_ICON_2: IconObject = {
     ...OBJECT_ICON,
+    hide: true,
+    pinned: true,
+    iconId: 12345,
     maxStacks: 16,
     time: 600,
+    facingId: 1,
+    positionParentId: 2,
 };
 const OBJECT_KNOCKBACK: CircleZone = {
-    type: 'knockback',
+    type: ObjectType.Knockback,
     id: 1,
     opacity: 35,
+    hide: false,
+    pinned: false,
+    hollow: false,
     color: '#fc972b',
     radius: 100,
     x: 0,
     y: 0,
 };
+const OBJECT_KNOCKBACK_2: CircleZone = {
+    ...OBJECT_KNOCKBACK,
+    hide: true,
+    pinned: true,
+    hollow: true,
+    positionParentId: 0,
+};
 const OBJECT_LINE: LineZone = {
-    type: 'line',
+    type: ObjectType.Line,
     id: 1,
     opacity: 35,
+    hide: false,
+    pinned: false,
+    hollow: false,
     color: '#fc972b',
     length: 400,
     rotation: 45,
@@ -233,14 +331,21 @@ const OBJECT_LINE: LineZone = {
     x: 0,
     y: 0,
 };
-const OBJECT_LINE_HOLLOW: LineZone = {
+const OBJECT_LINE_2: LineZone = {
     ...OBJECT_LINE,
+    hide: true,
+    pinned: true,
     hollow: true,
+    facingId: 0,
+    positionParentId: 100,
 };
 const OBJECT_LINE_KNOCKAWAY: LineZone = {
-    type: 'lineKnockAway',
+    type: ObjectType.LineKnockAway,
     id: 1,
     opacity: 35,
+    hide: false,
+    pinned: false,
+    hollow: false,
     color: '#fc972b',
     length: 100,
     rotation: -270,
@@ -248,14 +353,21 @@ const OBJECT_LINE_KNOCKAWAY: LineZone = {
     x: -300,
     y: 0,
 };
-const OBJECT_LINE_KNOCKAWAY_HOLLOW: LineZone = {
+const OBJECT_LINE_KNOCKAWAY_2: LineZone = {
     ...OBJECT_LINE_KNOCKAWAY,
+    hide: true,
+    pinned: true,
     hollow: true,
+    facingId: 8,
+    positionParentId: 7,
 };
 const OBJECT_LINE_KNOCKBACK: RectangleZone = {
-    type: 'lineKnockback',
+    type: ObjectType.LineKnockback,
     id: 1,
     opacity: 35,
+    hide: false,
+    pinned: false,
+    hollow: false,
     color: '#fc972b',
     width: 150,
     height: 150,
@@ -263,14 +375,22 @@ const OBJECT_LINE_KNOCKBACK: RectangleZone = {
     x: 0,
     y: 150,
 };
-const OBJECT_LINE_KNOCKBACK_HOLLOW: RectangleZone = {
+const OBJECT_LINE_KNOCKBACK_2: RectangleZone = {
     ...OBJECT_LINE_KNOCKBACK,
+    hide: true,
+    pinned: true,
     hollow: true,
+    facingId: 1,
+    positionParentId: 2,
 };
 const OBJECT_LINE_STACK: LineStackZone = {
-    type: 'lineStack',
+    type: ObjectType.LineStack,
     id: 1,
     opacity: 35,
+    hide: false,
+    pinned: false,
+    hollow: false,
+    multiHit: false,
     color: '#fc972b',
     length: 600,
     rotation: 0,
@@ -278,36 +398,45 @@ const OBJECT_LINE_STACK: LineStackZone = {
     x: 0,
     y: 0,
 };
-const OBJECT_LINE_STACK_HOLLOW: LineStackZone = {
+const OBJECT_LINE_STACK_2: LineStackZone = {
     ...OBJECT_LINE_STACK,
+    hide: true,
+    pinned: true,
     hollow: true,
-};
-const OBJECT_LINE_STACK_MULTI: LineStackZone = {
-    ...OBJECT_LINE_STACK,
     multiHit: true,
+    facingId: 10,
+    positionParentId: 9,
 };
 const OBJECT_MARKER_CIRCLE: MarkerObject = {
-    type: 'marker',
+    type: ObjectType.Marker,
     id: 1,
     opacity: 100,
+    hide: false,
+    pinned: false,
     color: 'red',
     width: 42,
     height: 42,
     image: 'marker_a.png',
     name: 'Waymark A',
     rotation: 0,
-    shape: 'circle',
+    shape: MarkerShape.Circle,
     x: 1,
     y: 2,
 };
 const OBJECT_MARKER_SQUARE: MarkerObject = {
     ...OBJECT_MARKER_CIRCLE,
-    shape: 'square',
+    shape: MarkerShape.Square,
+    hide: true,
+    pinned: true,
+    facingId: 123,
+    positionParentId: 321,
 };
 const OBJECT_PARTY: PartyObject = {
-    type: 'party',
+    type: ObjectType.Party,
     id: 1,
     opacity: 100,
+    hide: false,
+    pinned: false,
     width: 32,
     height: 32,
     image: 'any.png',
@@ -316,12 +445,20 @@ const OBJECT_PARTY: PartyObject = {
     x: -123,
     y: -5,
 };
+const OBJECT_PARTY_2: PartyObject = {
+    ...OBJECT_PARTY,
+    facingId: 5,
+    positionParentId: 8,
+};
 const OBJECT_POLYGON_POINT: PolygonZone = {
-    type: 'polygon',
+    type: ObjectType.Polygon,
     id: 1,
     opacity: 100,
+    hide: false,
+    pinned: false,
+    hollow: false,
     color: 'white',
-    orient: 'point',
+    orient: PolygonOrientation.Point,
     radius: 100,
     rotation: -12,
     sides: 8,
@@ -330,40 +467,47 @@ const OBJECT_POLYGON_POINT: PolygonZone = {
 };
 const OBJECT_POLYGON_SIDE: PolygonZone = {
     ...OBJECT_POLYGON_POINT,
-    orient: 'side',
-};
-const OBJECT_POLYGON_HOLLOW: PolygonZone = {
-    ...OBJECT_POLYGON_POINT,
+    orient: PolygonOrientation.Side,
+    hide: true,
+    pinned: true,
     hollow: true,
+    facingId: 11,
+    positionParentId: 22,
 };
-const OBJECT_PROXIMITY_PLAYER: ProximityZone = {
-    type: 'proximity',
+const OBJECT_PROXIMITY: ProximityZone = {
+    type: ObjectType.Proximity,
     id: 1,
     opacity: 50,
+    hide: false,
+    pinned: false,
+    hideGradient: false,
+    hollow: false,
     color: 'red',
     iconProportion: 50,
     radius: 100,
     rotation: 0,
     x: 0,
     y: 0,
-    proximityStyle: 'player',
+    proximityStyle: ProximityStyle.Player,
 };
-const OBJECT_PROXIMITY_GROUND: ProximityZone = {
-    ...OBJECT_PROXIMITY_PLAYER,
-    proximityStyle: 'ground',
-};
-const OBJECT_PROXIMITY_HIDE_GRADIENT: ProximityZone = {
-    ...OBJECT_PROXIMITY_PLAYER,
+const OBJECT_PROXIMITY_2: ProximityZone = {
+    ...OBJECT_PROXIMITY,
+    proximityStyle: ProximityStyle.Ground,
+    hide: true,
+    pinned: true,
     hideGradient: true,
-};
-const OBJECT_PROXIMITY_HOLLOW: ProximityZone = {
-    ...OBJECT_PROXIMITY_PLAYER,
     hollow: true,
+    facingId: 1,
+    positionParentId: 2,
 };
+
 const OBJECT_RECT: RectangleZone = {
-    type: 'rect',
+    type: ObjectType.Rect,
     id: 1,
     opacity: 20,
+    hide: false,
+    pinned: false,
+    hollow: false,
     color: 'black',
     width: 50,
     height: 50,
@@ -371,14 +515,21 @@ const OBJECT_RECT: RectangleZone = {
     x: 150,
     y: -150,
 };
-const OBJECT_RECT_HOLLOW: RectangleZone = {
+const OBJECT_RECT_2: RectangleZone = {
     ...OBJECT_RECT,
+    hide: true,
+    pinned: true,
     hollow: true,
+    facingId: 9,
+    positionParentId: 50,
 };
 const OBJECT_RIGHT_TRIANGLE: RectangleZone = {
-    type: 'rightTriangle',
+    type: ObjectType.RightTriangle,
     id: 1,
     opacity: 100,
+    hide: false,
+    pinned: false,
+    hollow: false,
     color: 'black',
     width: 100,
     height: 50,
@@ -386,50 +537,67 @@ const OBJECT_RIGHT_TRIANGLE: RectangleZone = {
     x: 0,
     y: 0,
 };
-const OBJECT_RIGHT_TRIANGLE_HOLLOW: RectangleZone = {
+const OBJECT_RIGHT_TRIANGLE_2: RectangleZone = {
     ...OBJECT_RIGHT_TRIANGLE,
+    hide: true,
+    pinned: true,
     hollow: true,
+    facingId: 20,
+    positionParentId: 20,
 };
 const OBJECT_ROTATE_CCW: CircleZone = {
-    type: 'rotateCCW',
+    type: ObjectType.RotateCCW,
     id: 1,
     opacity: 100,
+    hide: false,
+    pinned: false,
+    hollow: false,
     color: 'blue',
     radius: 50,
     x: 0,
     y: 0,
 };
 const OBJECT_ROTATE_CW: CircleZone = {
-    type: 'rotateCW',
+    type: ObjectType.RotateCW,
     id: 1,
     opacity: 100,
+    hide: true,
+    pinned: true,
+    hollow: true,
     color: 'orange',
     radius: 50,
     x: 0,
     y: 0,
+    positionParentId: 41,
 };
 const OBJECT_STACK: StackZone = {
-    type: 'stack',
+    type: ObjectType.Stack,
     id: 1,
     opacity: 100,
+    hide: false,
+    pinned: false,
+    hollow: false,
+    multiHit: false,
     color: 'white',
     count: 4,
     radius: 200,
     x: 0,
     y: 0,
 };
-const OBJECT_STACK_COUNT: StackZone = {
+const OBJECT_STACK_2: StackZone = {
     ...OBJECT_STACK,
-    count: 2,
-};
-const OBJECT_STACK_MULTI: StackZone = {
-    ...OBJECT_STACK,
+    hide: true,
+    pinned: true,
+    hollow: true,
     multiHit: true,
+    positionParentId: 1,
 };
 const OBJECT_STARBURST: StarburstZone = {
-    type: 'starburst',
+    type: ObjectType.Starburst,
     id: 1,
     opacity: 100,
+    hide: false,
+    pinned: false,
     color: 'red',
     radius: 300,
     rotation: 15,
@@ -438,72 +606,98 @@ const OBJECT_STARBURST: StarburstZone = {
     x: 0,
     y: 0,
 };
+const OBJECT_STARBURST_2: StarburstZone = {
+    ...OBJECT_STARBURST,
+    hide: true,
+    pinned: true,
+    facingId: 80,
+    positionParentId: 72,
+};
 const OBJECT_TETHER_LINE: Tether = {
-    type: 'tether',
+    type: ObjectType.Tether,
     id: 1,
     opacity: 100,
+    hide: false,
     color: 'blue',
     startId: 2,
     endId: 3,
-    tether: 'line',
+    tether: TetherType.Line,
     width: 10,
 };
 const OBJECT_TETHER_CLOSE: Tether = {
     ...OBJECT_TETHER_LINE,
-    tether: 'close',
+    tether: TetherType.Close,
+    hide: true,
 };
 const OBJECT_TETHER_FAR: Tether = {
     ...OBJECT_TETHER_LINE,
-    tether: 'far',
+    tether: TetherType.Far,
 };
 const OBJECT_TETHER_MINUS_MINUS: Tether = {
     ...OBJECT_TETHER_LINE,
-    tether: '--',
+    tether: TetherType.MinusMinus,
 };
 const OBJECT_TETHER_PLUS_MINUS: Tether = {
     ...OBJECT_TETHER_LINE,
-    tether: '+-',
+    tether: TetherType.PlusMinus,
 };
 const OBJECT_TETHER_PLUS_PLUS: Tether = {
     ...OBJECT_TETHER_LINE,
-    tether: '++',
+    tether: TetherType.PlusPlus,
 };
 const OBJECT_TEXT_OUTLINE: TextObject = {
-    type: 'text',
+    type: ObjectType.Text,
     id: 1,
     opacity: 100,
+    hide: false,
+    pinned: false,
     align: 'left',
     color: 'white',
     fontSize: 24,
     rotation: 0,
     stroke: 'black',
-    style: 'outline',
+    style: TextStyle.Outline,
     text: 'test',
     x: 0,
     y: 0,
 };
 const OBJECT_TEXT_SHADOW: TextObject = {
     ...OBJECT_TEXT_OUTLINE,
-    style: 'shadow',
+    style: TextStyle.Shadow,
+    hide: true,
+    pinned: true,
 };
 const OBJECT_TEXT_PLAIN: TextObject = {
     ...OBJECT_TEXT_OUTLINE,
-    style: 'plain',
+    style: TextStyle.Plain,
+    facingId: 123,
+    positionParentId: 200,
 };
 const OBJECT_TOWER: TowerZone = {
-    type: 'tower',
+    type: ObjectType.Tower,
     id: 1,
     opacity: 100,
+    hide: false,
+    pinned: false,
     color: 'white',
     count: 3,
     radius: 50,
     x: 123,
     y: 456,
 };
+const OBJECT_TOWER_2: TowerZone = {
+    ...OBJECT_TOWER,
+    hide: true,
+    pinned: true,
+    positionParentId: 1,
+};
 const OBJECT_TRIANGLE: RectangleZone = {
-    type: 'triangle',
+    type: ObjectType.Triangle,
     id: 1,
     opacity: 100,
+    hide: false,
+    pinned: false,
+    hollow: false,
     color: 'black',
     width: 80,
     height: 100,
@@ -511,33 +705,30 @@ const OBJECT_TRIANGLE: RectangleZone = {
     x: 0,
     y: 0,
 };
-const OBJECT_TRIANGLE_HOLLOW: RectangleZone = {
+const OBJECT_TRIANGLE_2: RectangleZone = {
     ...OBJECT_TRIANGLE,
-    hollow: true,
-};
-const OBJECT_EXTRAS: ConeZone = {
-    ...OBJECT_CONE,
     hide: true,
     pinned: true,
-    positionParentId: 2,
-    facingId: 3,
+    hollow: true,
+    facingId: 0,
+    positionParentId: 0,
 };
 
 const ARENA_CIRCLE: Arena = {
-    shape: 'circle',
+    shape: ArenaShape.Circle,
     width: 600,
     height: 600,
     padding: 120,
     backgroundImage: '/arena/o8.png',
     backgroundOpacity: 80,
     grid: {
-        type: 'radial',
+        type: GridType.Radial,
         angularDivs: 4,
         radialDivs: 5,
         startAngle: 45,
     },
     ticks: {
-        type: 'radial',
+        type: TickType.Radial,
         majorCount: 8,
         majorStart: 5,
         minorCount: 72,
@@ -545,54 +736,60 @@ const ARENA_CIRCLE: Arena = {
     },
 };
 const ARENA_RECTANGLE: Arena = {
-    shape: 'rectangle',
+    shape: ArenaShape.Rectangle,
     width: 800,
     height: 720,
     padding: 0,
     grid: {
-        type: 'rectangle',
+        type: GridType.Rectangular,
         columns: 4,
         rows: 3,
     },
     ticks: {
-        type: 'rectangle',
+        type: TickType.Rectangular,
         columns: 10,
         rows: 8,
     },
+    backgroundImage: '',
+    backgroundOpacity: 100,
 };
 const ARENA_NONE: Arena = {
-    shape: 'none',
+    shape: ArenaShape.None,
     width: 800,
     height: 820,
     padding: 20,
-    grid: {
-        type: 'none',
-    },
-    ticks: {
-        type: 'none',
-    },
+    grid: { type: GridType.None },
+    ticks: { type: TickType.None },
+    backgroundImage: 'arena/arcadion12-p2-split.svg',
+    backgroundOpacity: 100,
 };
 const ARENA_CUSTOM: Arena = {
-    shape: 'none',
+    shape: ArenaShape.None,
     width: 600,
     height: 600,
     padding: 120,
     grid: {
-        type: 'custom',
+        type: GridType.CustomRectangular,
         columns: [-100, 0, 100],
         rows: [-200, 0, 200],
     },
+    ticks: { type: TickType.None },
+    backgroundImage: '',
+    backgroundOpacity: 0,
 };
 const ARENA_CUSTOM_RADIAL: Arena = {
-    shape: 'none',
+    shape: ArenaShape.Circle,
     width: 600,
     height: 600,
     padding: 120,
     grid: {
-        type: 'customRadial',
+        type: GridType.CustomRadial,
         rings: [20, 60, 100],
         spokes: [0, 120, 240],
     },
+    ticks: { type: TickType.None },
+    backgroundImage: '',
+    backgroundOpacity: 50,
 };
 
 /**
@@ -608,14 +805,14 @@ export const TEST_SCENE: Scene = {
     arena: ARENA_CIRCLE,
     steps: [
         {
-            objects: [OBJECT_ARC, OBJECT_ARC_HOLLOW, OBJECT_ARROW, OBJECT_ARROW_NO_ARROWS],
+            objects: [OBJECT_ARC, OBJECT_ARC_2, OBJECT_ARROW, OBJECT_ARROW_2],
         },
         {
-            objects: [OBJECT_CIRCLE, OBJECT_CIRCLE_HOLLOW, OBJECT_CONE, OBJECT_CONE_HOLLOW],
+            objects: [OBJECT_CIRCLE, OBJECT_CIRCLE_2, OBJECT_CONE, OBJECT_CONE_2],
             customArena: ARENA_RECTANGLE,
         },
         {
-            objects: [OBJECT_DONUT, OBJECT_DRAW],
+            objects: [OBJECT_DONUT, OBJECT_DONUT_2, OBJECT_DRAW, OBJECT_DRAW_2],
             customArena: ARENA_NONE,
         },
         {
@@ -625,30 +822,30 @@ export const TEST_SCENE: Scene = {
                 OBJECT_ENEMY_SMALL_EMPTY,
                 OBJECT_ENEMY_NONE_NONE,
                 OBJECT_EXAFLARE,
+                OBJECT_EXAFLARE_2,
                 OBJECT_EYE,
-                OBJECT_EYE_INVERT,
+                OBJECT_EYE_2,
             ],
             customArena: ARENA_CUSTOM,
         },
 
         {
-            objects: [OBJECT_ICON, OBJECT_ICON_TIMED_STACKED],
+            objects: [OBJECT_ICON, OBJECT_ICON_2],
             customArena: ARENA_CUSTOM_RADIAL,
         },
         {
-            objects: [OBJECT_KNOCKBACK],
+            objects: [OBJECT_KNOCKBACK, OBJECT_KNOCKBACK_2],
         },
         {
             objects: [
                 OBJECT_LINE,
-                OBJECT_LINE_HOLLOW,
+                OBJECT_LINE_2,
                 OBJECT_LINE_KNOCKAWAY,
-                OBJECT_LINE_KNOCKAWAY_HOLLOW,
+                OBJECT_LINE_KNOCKAWAY_2,
                 OBJECT_LINE_KNOCKBACK,
-                OBJECT_LINE_KNOCKBACK_HOLLOW,
+                OBJECT_LINE_KNOCKBACK_2,
                 OBJECT_LINE_STACK,
-                OBJECT_LINE_STACK_HOLLOW,
-                OBJECT_LINE_STACK_MULTI,
+                OBJECT_LINE_STACK_2,
             ],
         },
         {
@@ -657,33 +854,31 @@ export const TEST_SCENE: Scene = {
         {
             objects: [
                 OBJECT_PARTY,
+                OBJECT_PARTY_2,
                 OBJECT_POLYGON_POINT,
                 OBJECT_POLYGON_SIDE,
-                OBJECT_POLYGON_HOLLOW,
-                OBJECT_PROXIMITY_GROUND,
-                OBJECT_PROXIMITY_PLAYER,
-                OBJECT_PROXIMITY_HIDE_GRADIENT,
-                OBJECT_PROXIMITY_HOLLOW,
+                OBJECT_PROXIMITY_2,
+                OBJECT_PROXIMITY,
             ],
         },
         {
             objects: [
                 OBJECT_RECT,
-                OBJECT_RECT_HOLLOW,
+                OBJECT_RECT_2,
                 OBJECT_RIGHT_TRIANGLE,
-                OBJECT_RIGHT_TRIANGLE_HOLLOW,
+                OBJECT_RIGHT_TRIANGLE_2,
                 OBJECT_ROTATE_CCW,
                 OBJECT_ROTATE_CW,
             ],
         },
         {
-            objects: [OBJECT_STACK, OBJECT_STACK_COUNT, OBJECT_STACK_MULTI, OBJECT_STARBURST],
+            objects: [OBJECT_STACK, OBJECT_STACK_2, OBJECT_STARBURST, OBJECT_STARBURST_2],
         },
         {
             objects: [
+                OBJECT_TETHER_LINE,
                 OBJECT_TETHER_CLOSE,
                 OBJECT_TETHER_FAR,
-                OBJECT_TETHER_LINE,
                 OBJECT_TETHER_MINUS_MINUS,
                 OBJECT_TETHER_PLUS_MINUS,
                 OBJECT_TETHER_PLUS_PLUS,
@@ -691,12 +886,10 @@ export const TEST_SCENE: Scene = {
                 OBJECT_TEXT_PLAIN,
                 OBJECT_TEXT_SHADOW,
                 OBJECT_TOWER,
+                OBJECT_TOWER_2,
                 OBJECT_TRIANGLE,
-                OBJECT_TRIANGLE_HOLLOW,
+                OBJECT_TRIANGLE_2,
             ],
-        },
-        {
-            objects: [OBJECT_EXTRAS],
         },
     ],
 };

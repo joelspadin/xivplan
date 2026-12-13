@@ -34,8 +34,10 @@ export const MarkerArrow: React.FC = () => {
         opacity: DEFAULT_ARROW_OPACITY,
         width: DEFAULT_ARROW_WIDTH,
         length: DEFAULT_ARROW_LENGTH,
-        arrowEnd: true,
         rotation: 0,
+        arrowBegin: false,
+        arrowEnd: true,
+        hollow: false,
     };
 
     return <PrefabIcon name={NAME} icon={<Icon />} object={object} renderDrag />;

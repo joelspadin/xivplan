@@ -32,6 +32,7 @@ export function makeTether(startId: number, endId: number, tether: TetherType = 
         width: DEFAULT_WIDTH,
         color: CONFIGS[tether].color,
         opacity: DEFAULT_OPACITY,
+        hide: false,
     };
 }
 

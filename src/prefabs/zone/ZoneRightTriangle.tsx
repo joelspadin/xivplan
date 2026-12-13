@@ -26,6 +26,7 @@ export const ZoneRightTriangle: React.FC = () => {
         width: DEFAULT_RIGHT_TRIANGLE_SIZE,
         height: DEFAULT_RIGHT_TRIANGLE_SIZE,
         rotation: 0,
+        hollow: false,
     };
 
     return <PrefabIcon name={NAME} icon={<Icon />} object={object} renderDrag />;

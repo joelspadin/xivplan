@@ -76,6 +76,7 @@ const PRESET_6_DIV_CIRCLE: ArenaPreset = {
             type: GridType.Radial,
             angularDivs: 6,
             radialDivs: 2,
+            startAngle: 0,
         },
     },
 };
@@ -92,6 +93,7 @@ const PRESET_8_DIV_CIRCLE: ArenaPreset = {
             type: GridType.Radial,
             angularDivs: 8,
             radialDivs: 2,
+            startAngle: 0,
         },
     },
 };

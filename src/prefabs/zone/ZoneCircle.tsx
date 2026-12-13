@@ -23,6 +23,7 @@ export const ZoneCircle: React.FC = () => {
         color: DEFAULT_AOE_COLOR,
         opacity: DEFAULT_AOE_OPACITY,
         radius: DEFAULT_RADIUS,
+        hollow: false,
     };
 
     return <PrefabIcon name={NAME} icon={<Icon />} object={object} renderDrag />;

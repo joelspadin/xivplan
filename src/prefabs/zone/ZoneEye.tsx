@@ -27,6 +27,8 @@ export const ZoneEye: React.FC = () => {
         opacity: DEFAULT_OPACITY,
         radius: DEFAULT_RADIUS,
         rotation: 0,
+        invert: false,
+        hollow: false,
     };
 
     return <PrefabIcon name="Gaze" icon={<Icon />} object={object} renderDrag />;

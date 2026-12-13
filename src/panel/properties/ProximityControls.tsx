@@ -25,12 +25,8 @@ export const ProximityTypeControl: React.FC<PropertiesControlProps<ProximityZone
     const icon = hide === undefined ? <CircleHalfFillRegular /> : hide ? <CircleRegular /> : <CircleHighlightRegular />;
     const tooltip = hide === undefined ? 'Multiple backgrounds' : hide ? 'No background' : 'Gradient background';
 
-    const onTypeChanged = (newStyle: ProximityStyle) =>
-        newStyle == ProximityStyle.Player
-            ? update({ omit: ['proximityStyle'] })
-            : update({ props: { proximityStyle: newStyle } });
-    const onHideGradientChanged = () =>
-        hide ? update({ omit: ['hideGradient'] }) : update({ props: { hideGradient: true } });
+    const onTypeChanged = (newStyle: ProximityStyle) => update({ props: { proximityStyle: newStyle } });
+    const onHideGradientChanged = () => update({ props: { hideGradient: hide } });
 
     return (
         <Field label="Proximity Type" className={classes.cell}>

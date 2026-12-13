@@ -2,7 +2,7 @@ import { ToggleButton, Tooltip } from '@fluentui/react-components';
 import { EyeLinesRegular, EyeOffRegular, EyeRegular } from '@fluentui/react-icons';
 import React from 'react';
 import type { BaseObject } from '../../scene';
-import { setOrOmitAction, useObjectUpdater } from '../../useObjectUpdater';
+import { useObjectUpdater } from '../../useObjectUpdater';
 import { commonValue } from '../../util';
 import type { PropertiesControlProps } from '../PropertiesControl';
 
@@ -13,7 +13,7 @@ export const HideControl: React.FC<PropertiesControlProps<BaseObject>> = ({ obje
     const icon = getIcon(show);
     const tooltip = getTooltip(show);
 
-    const handleToggle = () => update(setOrOmitAction<BaseObject>('hide', !!show));
+    const handleToggle = () => update({ props: { hide: !!show } });
 
     return (
         <>

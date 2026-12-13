@@ -15,7 +15,7 @@ import { useDeleteSelection, useRotateSelection } from './shortcuts';
 import { useCancelConnectionSelection, useEditMode } from './useEditMode';
 import { useHotkeyHelp, useHotkeys } from './useHotkeys';
 import { useTetherConfig } from './useTetherConfig';
-import { commonValue, setOrOmit } from './util';
+import { commonValue } from './util';
 
 const CATEGORY_GENERAL = '1.General';
 const CATEGORY_HISTORY = '2.History';
@@ -52,7 +52,7 @@ function toggleHide(objects: readonly SceneObject[], dispatch: Dispatch<SceneAct
 
     const newValue = hide === undefined ? false : !hide;
 
-    dispatch({ type: 'update', value: objects.map((obj) => setOrOmit(obj, 'hide', newValue)) });
+    dispatch({ type: 'update', value: objects.map((obj) => ({ ...obj, hide: newValue })) });
 }
 
 function toggleLock(objects: readonly SceneObject[], dispatch: Dispatch<SceneAction>) {
@@ -61,7 +61,7 @@ function toggleLock(objects: readonly SceneObject[], dispatch: Dispatch<SceneAct
 
     const newValue = pinned === undefined ? false : !pinned;
 
-    dispatch({ type: 'update', value: moveable.map((obj) => setOrOmit(obj, 'pinned', newValue)) });
+    dispatch({ type: 'update', value: moveable.map((obj) => ({ ...obj, pinned: newValue })) });
 }
 
 const SelectionActionHandler: React.FC = () => {

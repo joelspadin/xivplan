@@ -22,6 +22,7 @@ export const ZoneKnockback: React.FC = () => {
         color: DEFAULT_AOE_COLOR,
         opacity: DEFAULT_AOE_OPACITY,
         radius: DEFAULT_RADIUS,
+        hollow: false,
     };
 
     return <PrefabIcon name="Circular knockback" icon={<Icon />} object={object} renderDrag />;

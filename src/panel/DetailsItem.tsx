@@ -14,7 +14,6 @@ import { EditMode } from '../editMode';
 import { PrefabIconBase } from '../prefabs/PrefabIcon';
 import type { SceneObject } from '../scene';
 import { useEditMode } from '../useEditMode';
-import { setOrOmit } from '../util';
 import { detailsItemClassNames } from './detailsItemStyles';
 
 export type DetailsItemSize = 'default' | 'nested' | 'field';
@@ -94,7 +93,7 @@ const DetailsItemHideButton: React.FC<DetailsItemHideButtonProps> = ({ objectId,
     const classes = useStyles();
     const { dispatch } = useScene();
     const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
-        dispatch({ type: 'transform', ids: objectId, transformFn: (obj) => setOrOmit(obj, 'hide', !isHidden) });
+        dispatch({ type: 'transform', ids: objectId, transformFn: (obj) => ({ ...obj, hide: !isHidden }) });
         e.stopPropagation();
     };
 

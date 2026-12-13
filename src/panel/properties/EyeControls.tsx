@@ -3,7 +3,7 @@ import { bundleIcon, EyeFilled, EyeRegular, QuestionFilled, QuestionRegular } fr
 import React from 'react';
 import type { EyeObject } from '../../scene';
 import { BooleanSegment, BooleanSegmentedGroup } from '../../Segmented';
-import { setOrOmitAction, useObjectUpdater } from '../../useObjectUpdater';
+import { useObjectUpdater } from '../../useObjectUpdater';
 import { commonValue } from '../../util';
 import type { PropertiesControlProps } from '../PropertiesControl';
 
@@ -15,7 +15,7 @@ export const EyeInvertControl: React.FC<PropertiesControlProps<EyeObject>> = ({ 
 
     const invert = commonValue(objects, (obj) => !!obj.invert);
 
-    const handleInvertChanged = (value: boolean) => update(setOrOmitAction<EyeObject>('invert', value));
+    const handleInvertChanged = (value: boolean) => update({ props: { invert: value } });
 
     return (
         <Field label="Gaze indicator">

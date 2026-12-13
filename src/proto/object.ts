@@ -178,8 +178,8 @@ function arrowToProto(obj: sc.ArrowObject): pb.Arrow {
     return create(pb.ArrowSchema, {
         ...baseToProto(obj),
         ...linePropsToProto(obj),
-        arrowBegin: obj.arrowBegin ?? false,
-        arrowEnd: obj.arrowEnd ?? false,
+        arrowBegin: obj.arrowBegin,
+        arrowEnd: obj.arrowEnd,
     });
 }
 function arrowFromProto(obj: pb.Arrow): sc.ArrowObject {
@@ -187,8 +187,8 @@ function arrowFromProto(obj: pb.Arrow): sc.ArrowObject {
         type: sc.ObjectType.Arrow,
         ...baseFromProto(obj),
         ...linePropsFromProto(obj),
-        ...(obj.arrowBegin && { arrowBegin: true }),
-        ...(obj.arrowEnd && { arrowEnd: true }),
+        arrowBegin: obj.arrowBegin,
+        arrowEnd: obj.arrowEnd,
     };
 }
 
@@ -300,7 +300,7 @@ function enemyFromProto(obj: pb.Enemy): sc.EnemyObject {
         ...colorFromProto(obj),
         icon: enemyIconMap.fromProto(obj.icon, sc.EnemyIconStyle.NoIcon),
         ring: enemyRingMap.fromProto(obj.ring, sc.EnemyRingStyle.NoDirection),
-        ...(obj.rotateIcon && { rotateIcon: true }),
+        rotateIcon: obj.rotateIcon,
     };
 }
 
@@ -344,7 +344,7 @@ function eyeFromProto(obj: pb.Eye): sc.EyeObject {
         ...rotateableFromProto(obj),
         ...colorFromProto(obj),
         ...hollowFromProto(obj),
-        ...(obj.invert && { invert: true }),
+        invert: obj.invert,
     };
 }
 
@@ -534,7 +534,7 @@ function proximityToProto(obj: sc.ProximityZone): pb.Proximity {
         ...hollowToProto(obj),
         proximityStyle: obj.proximityStyle ? proximityStyleMap.toProto(obj.proximityStyle) : pb.ProximityStyle.PLAYER,
         iconProportion: Math.round(obj.iconProportion),
-        hideGradient: obj.hideGradient ?? false,
+        hideGradient: obj.hideGradient,
     });
 }
 function proximityFromProto(obj: pb.Proximity): sc.ProximityZone {
@@ -547,7 +547,7 @@ function proximityFromProto(obj: pb.Proximity): sc.ProximityZone {
         ...hollowFromProto(obj),
         proximityStyle: proximityStyleMap.fromProto(obj.proximityStyle, sc.ProximityStyle.Player),
         iconProportion: obj.iconProportion,
-        ...(obj.hideGradient && { hideGradient: true }),
+        hideGradient: obj.hideGradient,
     };
 }
 

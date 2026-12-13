@@ -26,6 +26,7 @@ export const ZoneLine: React.FC = () => {
         width: DEFAULT_WIDTH,
         length: DEFAULT_LENGTH,
         rotation: 0,
+        hollow: false,
     };
 
     return <PrefabIcon name={NAME} icon={<Icon />} object={object} renderDrag />;

@@ -12,6 +12,7 @@ const PRESET_1: ArenaPreset = {
             type: GridType.Radial,
             angularDivs: 8,
             radialDivs: 1,
+            startAngle: 0,
         },
         ticks: DEFAULT_RADIAL_TICKS,
         backgroundImage: '/arena/e11.svg',

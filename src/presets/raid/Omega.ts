@@ -12,6 +12,7 @@ const PRESET_8: ArenaPreset = {
             // Use 16 divisions to account for teleport destinations
             angularDivs: 16,
             radialDivs: 1,
+            startAngle: 0,
         },
         backgroundImage: '/arena/o8.png',
     },
@@ -29,6 +30,7 @@ const PRESET_8_PHASE_2: ArenaPreset = {
             type: GridType.Radial,
             angularDivs: 8,
             radialDivs: 1,
+            startAngle: 0,
         },
         backgroundImage: '/arena/o8-p2.png',
     },
@@ -45,6 +47,7 @@ const PRESET_8_FORSAKEN: ArenaPreset = {
             type: GridType.Radial,
             angularDivs: 8,
             radialDivs: 1,
+            startAngle: 0,
         },
         backgroundImage: '/arena/o8-forsaken.png',
     },

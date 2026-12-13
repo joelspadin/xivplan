@@ -448,6 +448,8 @@ export const TetherToCursor: React.FC<TetherToCursorProps> = ({ startObject, cur
         type: ObjectType.Cursor,
         id: -1,
         opacity: 0,
+        hide: false,
+        pinned: false,
         ...cursorPos,
     };
 

@@ -61,6 +61,7 @@ function makeIcon(name: string, icon: EnemyIconStyle, radius: number, ring: Enem
             rotation: rotation ?? 0,
             color: DEFAULT_ENEMY_COLOR,
             opacity: DEFAULT_ENEMY_OPACITY,
+            rotateIcon: false,
         };
 
         return <PrefabIcon name={name} icon={getEnemyIconUrl(icon)} object={object} renderDrag />;

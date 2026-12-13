@@ -63,7 +63,7 @@ export interface BaseObject {
     readonly id: number;
     // A whole percentage (5-100)
     readonly opacity: number;
-    readonly hide?: boolean;
+    readonly hide: boolean;
 }
 
 export interface UnknownObject extends BaseObject {
@@ -90,7 +90,7 @@ export interface RadialGrid {
     readonly type: typeof GridType.Radial;
     readonly angularDivs: number;
     readonly radialDivs: number;
-    readonly startAngle?: number;
+    readonly startAngle: number;
 }
 
 export interface CustomRectangularGrid {
@@ -133,14 +133,14 @@ export interface Arena {
     readonly height: number;
     readonly padding: number;
     readonly grid: Grid;
-    readonly ticks?: Ticks;
-    readonly backgroundImage?: string;
-    readonly backgroundOpacity?: number;
+    readonly ticks: Ticks;
+    readonly backgroundImage: string;
+    readonly backgroundOpacity: number;
 }
 
 export interface ArenaPreset {
     name: string;
-    arena: Arena;
+    arena: Partial<Arena>;
     spoilerFreeName?: string;
     isSpoilerFree?: boolean;
 }
@@ -154,11 +154,11 @@ export interface ColoredObject {
 }
 
 export interface HollowObject {
-    readonly hollow?: boolean;
+    readonly hollow: boolean;
 }
 
 export interface MoveableObject extends Position {
-    readonly pinned?: boolean;
+    readonly pinned: boolean;
 }
 
 export interface RotateableObject {
@@ -208,8 +208,8 @@ export const isMarker = makeObjectTest<MarkerObject>(ObjectType.Marker);
 
 export interface ArrowObject extends LineProps, ColoredObject, BaseObject {
     readonly type: typeof ObjectType.Arrow;
-    readonly arrowBegin?: boolean;
-    readonly arrowEnd?: boolean;
+    readonly arrowBegin: boolean;
+    readonly arrowEnd: boolean;
 }
 export const isArrow = makeObjectTest<ArrowObject>(ObjectType.Arrow);
 
@@ -279,7 +279,7 @@ export interface EnemyObject extends RadiusObject, RotateableObject, NamedObject
     readonly icon: EnemyIconStyle;
     readonly ring: EnemyRingStyle;
     /** Whether the icon should rotate with the ring, or stay upright. */
-    readonly rotateIcon?: boolean;
+    readonly rotateIcon: boolean;
 }
 export const isEnemy = makeObjectTest<EnemyObject>(ObjectType.Enemy);
 
@@ -311,15 +311,15 @@ export type ProximityStyle = Enum<typeof ProximityStyle>;
 export interface ProximityZone extends RadiusObject, ColoredObject, HollowObject, BaseObject, RotateableObject {
     readonly type: typeof ObjectType.Proximity;
     // default: Player
-    readonly proximityStyle?: ProximityStyle;
+    readonly proximityStyle: ProximityStyle;
     // A whole percentage, relative to the radius (5-50)
     readonly iconProportion: number;
-    readonly hideGradient?: boolean;
+    readonly hideGradient: boolean;
 }
 export const isProximityZone = makeObjectTest<ProximityZone>(ObjectType.Proximity);
 
 export interface MultiHitObject {
-    readonly multiHit?: boolean;
+    readonly multiHit: boolean;
 }
 
 export interface StackZone
@@ -330,7 +330,7 @@ export const isStackZone = makeObjectTest<StackZone>(ObjectType.Stack);
 
 export interface EyeObject extends RadiusObject, RotateableObject, ColoredObject, HollowObject, BaseObject {
     readonly type: typeof ObjectType.Eye;
-    readonly invert?: boolean;
+    readonly invert: boolean;
 }
 export const isEye = makeObjectTest<EyeObject>(ObjectType.Eye);
 
@@ -570,7 +570,7 @@ export type SceneObjectWithoutId = Omit<SceneObject, 'id'> & { id?: number };
  * The properties needed to define an object for a DropHandler: everything except
  * the ID and position.
  */
-export type ObjectPrototype<T extends SceneObject> = Omit<T, 'id' | 'x' | 'y'>;
+export type ObjectPrototype<T extends SceneObject> = Omit<T, 'id' | 'x' | 'y' | 'hide' | 'pinned'>;
 
 export type SceneObjectPrototype = ObjectPrototype<SceneObject>;
 
@@ -599,6 +599,7 @@ export const DEFAULT_RADIAL_GRID: RadialGrid = {
     type: GridType.Radial,
     angularDivs: 8,
     radialDivs: 2,
+    startAngle: 0,
 };
 
 export const DEFAULT_CUSTOM_RECT_GRID: CustomRectangularGrid = {
@@ -639,6 +640,9 @@ export const DEFAULT_ARENA: Arena = {
     height: 600,
     padding: 120,
     grid: DEFAULT_RECT_GRID,
+    ticks: NO_TICKS,
+    backgroundImage: '',
+    backgroundOpacity: 100,
 };
 
 export const DEFAULT_SCENE: Scene = {

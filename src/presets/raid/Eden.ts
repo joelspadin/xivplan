@@ -41,6 +41,7 @@ const PRESET_8: ArenaPreset = {
             type: GridType.Radial,
             angularDivs: 8,
             radialDivs: 1,
+            startAngle: 0,
         },
         backgroundImage: '/arena/e8.svg',
     },
@@ -57,6 +58,7 @@ const PRESET_11: ArenaPreset = {
             type: GridType.Radial,
             angularDivs: 8,
             radialDivs: 1,
+            startAngle: 0,
         },
         backgroundImage: '/arena/e11.svg',
     },
@@ -73,6 +75,7 @@ const PRESET_12: ArenaPreset = {
             type: GridType.Radial,
             angularDivs: 16,
             radialDivs: 2,
+            startAngle: 0,
         },
     },
 };

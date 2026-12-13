@@ -32,6 +32,7 @@ export const ZonePolygon: React.FC = () => {
         sides: DEFAULT_SIDES,
         orient: 'point',
         rotation: 0,
+        hollow: false,
     };
 
     return <PrefabIcon name={NAME} icon={<HexagonIcon />} object={object} renderDrag />;

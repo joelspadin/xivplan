@@ -59,7 +59,18 @@ function getDrawObject(points: Vector2d[], config: DrawConfig): Omit<DrawObject,
         relativePoints.push(px, py);
     }
 
-    return { type: ObjectType.Draw, points: relativePoints, x, y, width, height, rotation: 0, ...config };
+    return {
+        type: ObjectType.Draw,
+        points: relativePoints,
+        x,
+        y,
+        width,
+        height,
+        rotation: 0,
+        hide: false,
+        pinned: false,
+        ...config,
+    };
 }
 
 const DrawTargetLayer: React.FC = () => {

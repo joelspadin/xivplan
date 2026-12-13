@@ -5,7 +5,7 @@ import { ConnectionType } from '../../EditModeContext';
 import { SpinButton } from '../../SpinButton';
 import type { MoveableObject } from '../../scene';
 import { useControlStyles } from '../../useControlStyles';
-import { setOrOmitAction, useObjectUpdater } from '../../useObjectUpdater';
+import { useObjectUpdater } from '../../useObjectUpdater';
 import { commonValue } from '../../util';
 import type { PropertiesControlProps } from '../PropertiesControl';
 import { ConnectedObjectSelector } from './ConnectedObjectSelector';
@@ -19,7 +19,7 @@ export const PositionControl: React.FC<PropertiesControlProps<MoveableObject>> =
     const pinned = commonValue(objects, (obj) => !!obj.pinned);
     const currentlyLinked = commonValue(objects, (obj) => obj.positionParentId !== undefined) || false;
 
-    const onTogglePinned = () => update(setOrOmitAction<MoveableObject>('pinned', !pinned));
+    const onTogglePinned = () => update({ props: { pinned: !pinned } });
 
     const onXChanged = (x: number) => update({ props: { x } });
     const onYChanged = (y: number) => update({ props: { y } });

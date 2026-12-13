@@ -22,7 +22,7 @@ export const ArenaBackgroundEdit: React.FC = () => {
                     label="Background image opacity"
                     min={5}
                     step={5}
-                    value={arena.backgroundOpacity ?? 100}
+                    value={arena.backgroundOpacity}
                     showValue
                     onChange={(ev, data) => {
                         dispatch({

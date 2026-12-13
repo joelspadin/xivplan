@@ -3,7 +3,9 @@ import { decode, ICON_TYPES, type BackgroundType, type DecodeResult, type Strate
 import { rotateCoord } from '../coord';
 import { getJob, getJobIconUrl, Job } from '../jobs';
 import { getStrokeWidth } from '../prefabs/zone/style';
+import { getPresetArena } from '../presets/common';
 import {
+    DEFAULT_STGY_ARENA,
     PRESET_STGY_CHECKERED,
     PRESET_STGY_CHECKERED_CIRCLE,
     PRESET_STGY_CHECKERED_SQUARE,
@@ -49,7 +51,7 @@ import {
     COLOR_YELLOW,
     DEFAULT_ENEMY_COLOR,
 } from '../theme';
-import { degtorad, mod360, setOrOmit } from '../util';
+import { degtorad, mod360 } from '../util';
 import { distance, vecAdd, vecAngle, vecMult, vecSub } from '../vector';
 
 // (technically `[stgy:a` for all known share codes, but the `a` is likely a version marker)
@@ -57,8 +59,8 @@ export const SHARE_CODE_PREFIX = '[stgy:';
 
 // in-game strategy boards are 512x384, with (0,0) being in the top-left and all object positions being in their center.
 // Size is a % from each object's default size
-const STGY_ARENA_WIDTH = PRESET_STGY_NONE.arena.width;
-const STGY_ARENA_HEIGHT = PRESET_STGY_NONE.arena.height;
+const STGY_ARENA_WIDTH = DEFAULT_STGY_ARENA.width;
+const STGY_ARENA_HEIGHT = DEFAULT_STGY_ARENA.height;
 
 // Common logic will set the id, 'hide' and 'pinned'.
 // The opacity is set with a default max of 100, but indvidual interpreter functions can overide this.
@@ -257,9 +259,13 @@ export function interpretShareCode(shareCode: string): Scene | undefined {
     decoded.objects.reverse().forEach((stgyObj) => {
         const obj = interpretObject(stgyObj);
         if (obj !== undefined) {
-            let updatedObj: SceneObject & MoveableObject = { ...interpretOpacity(stgyObj), ...obj, id: nextId++ };
-            updatedObj = setOrOmit(updatedObj, 'hide', stgyObj.hidden);
-            updatedObj = setOrOmit(updatedObj, 'pinned', stgyObj.locked);
+            const updatedObj: SceneObject & MoveableObject = {
+                ...interpretOpacity(stgyObj),
+                ...obj,
+                id: nextId++,
+                hide: stgyObj.hidden ?? false,
+                pinned: stgyObj.locked ?? false,
+            };
             objects.push(updatedObj);
         } else {
             console.log('unsupported object ignored:', stgyObj);
@@ -294,6 +300,8 @@ function createTitleObject(name: string, arena: Arena): Omit<TextObject, 'id'> {
         fontSize: 25,
         stroke: '#40325c',
         style: 'outline',
+        hide: false,
+        pinned: false,
     };
 }
 
@@ -498,6 +506,8 @@ function interpretGazeObject(stgyObj: StrategyObject): Incomplete<EyeObject> {
         color: COLOR_RED,
         radius: 32 * getScale(stgyObj),
         rotation: stgyObj.angle ?? 0,
+        hollow: false,
+        invert: false,
     };
 }
 
@@ -537,6 +547,7 @@ function interpretLineObject(stgyObj: StrategyObject): Incomplete<LineZone> {
         width: stgyObj.height ?? 5,
         length: distance(diff),
         color: stgyObj.color ?? COLOR_ORANGE,
+        hollow: false,
     };
 }
 
@@ -553,21 +564,24 @@ function interpretArrowIcon(stgyObj: StrategyObject): Incomplete<ArrowObject> {
         length: scale * 35,
         width: scale * 35,
         rotation,
+        arrowBegin: false,
         arrowEnd: true,
+        hollow: false,
     };
 }
 
 function interpretStackObject(multiHit: boolean): Interpreter<StackZone> {
     return (stgyObj: StrategyObject) => {
         // stgy objects may have a rotation here, but we don't support rotating them.
-        const baseStack: Incomplete<StackZone> = {
+        return {
             type: ObjectType.Stack,
             color: stgyObj.color ?? COLOR_ORANGE,
             count: 1,
             ...interpretPosition(stgyObj),
             radius: 50 * getScale(stgyObj),
+            hollow: false,
+            multiHit,
         };
-        return setOrOmit(baseStack, 'multiHit', multiHit);
     };
 }
 
@@ -597,6 +611,7 @@ function interpretLineStack(stgyObj: StrategyObject): Incomplete<LineStackZone> 
         rotation,
         ...interpretOpacity(stgyObj, 50),
         hollow: true,
+        multiHit: false,
     };
 }
 
@@ -632,6 +647,7 @@ function interpretRadialKnockback(stgyObj: StrategyObject): Incomplete<CircleZon
         radius: 120 * getScale(stgyObj),
         color: COLOR_ORANGE,
         ...interpretOpacity(stgyObj, 50),
+        hollow: false,
     };
 }
 
@@ -649,6 +665,8 @@ function interpretGroundProximity(stgyObj: StrategyObject): Incomplete<Proximity
         // (this is a "happy" medium between too-large for the solid circle and too-small for the arcs)
         iconProportion: 30,
         radius: getScale(stgyObj) * 122,
+        hollow: false,
+        hideGradient: false,
     };
 }
 
@@ -669,6 +687,8 @@ function interpretPlayerProximity(stgyObj: StrategyObject): Incomplete<Proximity
         // For more-convenient manual control after importing, max out the icon size.
         iconProportion: 50,
         radius: scale * 64,
+        hollow: false,
+        proximityStyle: ProximityStyle.Player,
     };
 }
 
@@ -679,6 +699,7 @@ function interpretCircleAoe(stgyObj: StrategyObject): Incomplete<CircleZone> {
         color: stgyObj.color ?? COLOR_ORANGE,
         radius: getScale(stgyObj) * 245,
         ...interpretOpacity(stgyObj, 60),
+        hollow: false,
     };
 }
 
@@ -691,6 +712,7 @@ function interpretLineAoe(stgyObj: StrategyObject): Incomplete<RectangleZone> {
         width: (stgyObj.width ?? 20) - strokeWidth,
         height: (stgyObj.height ?? 20) - strokeWidth,
         rotation: stgyObj.angle ?? 0,
+        hollow: false,
     };
 }
 
@@ -916,6 +938,7 @@ function interpretConeObject(stgyObj: StrategyObject): Incomplete<CircleZone | C
             radius: coneProps.radius,
             color: stgyObj.color ?? COLOR_ORANGE,
             ...interpretOpacity(stgyObj, 60),
+            hollow: false,
         };
     } else {
         return {
@@ -923,6 +946,7 @@ function interpretConeObject(stgyObj: StrategyObject): Incomplete<CircleZone | C
             ...coneProps,
             color: stgyObj.color ?? COLOR_ORANGE,
             ...interpretOpacity(stgyObj, 60),
+            hollow: false,
         };
     }
 }
@@ -936,11 +960,12 @@ function interpretDonutObject(stgyObj: StrategyObject): Incomplete<CircleZone | 
             a <= 90 ? GROWING_DONUT_BOX_SIZE_FOR_SMALL_ANGLES[a % 90]! : GROWING_CONE_BOX_SIZE[a % 90]!,
     );
 
-    const commonProps = {
+    const commonProps: CommonDonutProps = {
         color: stgyObj.color ?? COLOR_ORANGE,
         x: coneProps.x,
         y: coneProps.y,
         radius: coneProps.radius,
+        hollow: false,
     };
 
     if (stgyObj.donutRadius === undefined || stgyObj.donutRadius === 0) {
@@ -967,6 +992,7 @@ interface CommonDonutProps {
     x: number;
     y: number;
     radius: number;
+    hollow: boolean;
 }
 
 // These conversions don't work in-line without casting (and thus losing some type safety) for some reason.
@@ -1014,16 +1040,16 @@ function interpretArena(stgyBackground: BackgroundType | undefined): Arena {
     switch (stgyBackground ?? 'none') {
         case 'none':
         case 'grey':
-            return PRESET_STGY_NONE.arena;
+            return getPresetArena(PRESET_STGY_NONE);
         case 'grey_circle':
-            return PRESET_STGY_GREY_CIRCLE.arena;
+            return getPresetArena(PRESET_STGY_GREY_CIRCLE);
         case 'grey_square':
-            return PRESET_STGY_GREY_SQUARE.arena;
+            return getPresetArena(PRESET_STGY_GREY_SQUARE);
         case 'checkered':
-            return PRESET_STGY_CHECKERED.arena;
+            return getPresetArena(PRESET_STGY_CHECKERED);
         case 'checkered_circle':
-            return PRESET_STGY_CHECKERED_CIRCLE.arena;
+            return getPresetArena(PRESET_STGY_CHECKERED_CIRCLE);
         case 'checkered_square':
-            return PRESET_STGY_CHECKERED_SQUARE.arena;
+            return getPresetArena(PRESET_STGY_CHECKERED_SQUARE);
     }
 }

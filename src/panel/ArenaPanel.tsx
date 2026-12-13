@@ -34,8 +34,9 @@ import React, {
 import { HotkeyBlockingDialogBody } from '../HotkeyBlockingDialogBody';
 import { useScene } from '../SceneProvider';
 import { ARENA_PRESETS } from '../presets/ArenaPresets';
+import { getPresetArena } from '../presets/common';
 import { ScenePreview } from '../render/SceneRenderer';
-import type { ArenaPreset, Scene } from '../scene';
+import { type ArenaPreset, type Scene } from '../scene';
 import { getRevealedArenaPresets, revealArenaPreset } from '../spoilers';
 import { useControlStyles } from '../useControlStyles';
 import { ArenaBackgroundEdit } from './ArenaBackgroundEdit';
@@ -153,7 +154,7 @@ const PresetsDialogBody: React.FC<PresetsDialogBodyProps> = ({ setOpen }) => {
     });
 
     const applyPreset = (preset: ArenaPreset) => {
-        dispatch({ type: 'setArena', value: preset.arena });
+        dispatch({ type: 'setArena', value: getPresetArena(preset) });
         setOpen(false);
     };
 
@@ -292,9 +293,10 @@ const PresetItem: React.FC<PresetItemProps> = ({
 
     const name = isSpoiler ? (preset.spoilerFreeName ?? preset.name) : preset.name;
 
+    const arena = getPresetArena(preset);
     const scene: Scene = {
         nextId: 0,
-        arena: preset.arena,
+        arena,
         steps: [{ objects: [] }],
     };
 
@@ -311,7 +313,7 @@ const PresetItem: React.FC<PresetItemProps> = ({
                 <div className={mergeClasses(classes.arenaPreview, isSpoiler && classes.blur)}>
                     <ScenePreview
                         scene={scene}
-                        arena={preset.arena}
+                        arena={arena}
                         width={PREVIEW_SIZE}
                         height={PREVIEW_SIZE}
                         backgroundColor="transparent"

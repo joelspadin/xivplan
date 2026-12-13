@@ -28,6 +28,7 @@ export const ZoneRotateClockwise: React.FC = () => {
         color: CLOCKWISE_COLOR,
         opacity: DEFAULT_OPACITY,
         radius: DEFAULT_RADIUS,
+        hollow: false,
     };
 
     return <PrefabIcon name="Rotating clockwise" icon={<ClockwiseIcon />} object={object} renderDrag />;
@@ -39,6 +40,7 @@ export const ZoneRotateCounterClockwise: React.FC = () => {
         color: COUNTER_CLOCKWISE_COLOR,
         opacity: DEFAULT_OPACITY,
         radius: DEFAULT_RADIUS,
+        hollow: false,
     };
 
     return <PrefabIcon name="Rotating counter-clockwise" icon={<CounterClockwiseIcon />} object={object} renderDrag />;

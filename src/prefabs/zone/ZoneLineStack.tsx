@@ -32,6 +32,8 @@ export const ZoneLineStack: React.FC = () => {
         color: DEFAULT_AOE_COLOR,
         opacity: DEFAULT_AOE_OPACITY,
         rotation: 0,
+        multiHit: false,
+        hollow: false,
     };
 
     return <PrefabIcon name={NAME} icon={<Icon />} object={object} renderDrag />;

@@ -33,7 +33,7 @@ export function arenaFromProto(obj: pb.Arena | undefined): sc.Arena {
         height: obj.height,
         padding: obj.padding,
         grid: arenaGridFromProto(obj.grid),
-        ...(obj.ticks && { ticks: arenaTicksFromProto(obj.ticks) }),
+        ticks: arenaTicksFromProto(obj.ticks),
         backgroundImage: obj.backgroundImage,
         backgroundOpacity: obj.backgroundOpacity,
     };
@@ -79,7 +79,7 @@ function arenaTicksToProto(obj: sc.Ticks): pb.Ticks {
 
     return converter(obj);
 }
-function arenaTicksFromProto(obj: pb.Ticks | undefined): sc.Ticks | undefined {
+function arenaTicksFromProto(obj: pb.Ticks | undefined): sc.Ticks {
     if (obj?.type.case === undefined) {
         return { type: sc.TickType.None };
     }

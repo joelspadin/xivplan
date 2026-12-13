@@ -26,6 +26,7 @@ export const ZoneLineKnockback: React.FC = () => {
         width: DEFAULT_SIZE,
         height: DEFAULT_SIZE,
         rotation: 0,
+        hollow: false,
     };
 
     return <PrefabIcon name="Line knockback" icon={<Icon />} object={object} renderDrag />;

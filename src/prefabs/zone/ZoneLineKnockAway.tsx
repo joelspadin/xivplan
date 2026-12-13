@@ -30,6 +30,7 @@ export const ZoneLineKnockAway: React.FC = () => {
         width: DEFAULT_WIDTH,
         length: DEFAULT_LENGTH,
         rotation: 0,
+        hollow: false,
     };
 
     return <PrefabIcon name="Line knock away" icon={<Icon />} object={object} renderDrag />;

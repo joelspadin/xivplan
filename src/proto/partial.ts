@@ -25,17 +25,15 @@ export function baseToProto(obj: BaseObject): BaseProto {
     return {
         id: obj.id,
         opacity: Math.round(obj.opacity),
-        hide: obj.hide ?? false,
+        hide: obj.hide,
     };
 }
 
 export function baseFromProto(obj: BaseProto): BaseObject {
-    // TODO: if protobuf works to reduce link size, make these previously
-    // omittable fields always present.
     return {
         id: obj.id,
         opacity: obj.opacity,
-        ...(obj.hide && { hide: true }),
+        hide: obj.hide,
     };
 }
 
@@ -50,8 +48,8 @@ export function moveableToProto(obj: MoveableObject): MoveableProto {
     return {
         x: Math.round(obj.x),
         y: Math.round(obj.y),
+        pinned: obj.pinned,
         positionParentId: obj.positionParentId,
-        pinned: obj.pinned ?? false,
     };
 }
 
@@ -59,8 +57,8 @@ export function moveableFromProto(obj: MoveableProto): MoveableObject {
     return {
         x: obj.x,
         y: obj.y,
+        pinned: obj.pinned,
         ...(obj.positionParentId !== undefined && { positionParentId: obj.positionParentId }),
-        ...(obj.pinned && { pinned: true }),
     };
 }
 
@@ -171,13 +169,11 @@ export interface HollowProto {
 }
 
 export function hollowToProto(obj: HollowObject): HollowProto {
-    return { hollow: obj.hollow ?? false };
+    return { hollow: obj.hollow };
 }
 
 export function hollowFromProto(obj: HollowProto): HollowObject {
-    return {
-        ...(obj.hollow && { hollow: true }),
-    };
+    return { hollow: obj.hollow };
 }
 
 export interface NamedProto {
@@ -209,13 +205,11 @@ export interface MultiHitProto {
 }
 
 export function multiHitToProto(obj: MultiHitObject): MultiHitProto {
-    return { multiHit: obj.multiHit ?? false };
+    return { multiHit: obj.multiHit };
 }
 
 export function multiHitFromProto(obj: MultiHitProto): MultiHitObject {
-    return {
-        ...(obj.multiHit && { multiHit: true }),
-    };
+    return { multiHit: obj.multiHit };
 }
 
 export interface ConeProto extends MoveableProto, RotateableProto, RadiusProto, ColoredProto, HollowProto {

@@ -44,6 +44,7 @@ export const ZoneCone: React.FC = () => {
         radius: DEFAULT_RADIUS,
         coneAngle: DEFAULT_ANGLE,
         rotation: 0,
+        hollow: false,
     };
 
     return <PrefabIcon name={NAME} icon={<Icon />} object={object} renderDrag />;

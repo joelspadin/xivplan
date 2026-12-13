@@ -53,8 +53,7 @@ export const StackMultiHitControl: React.FC<PropertiesControlProps<MultiHitObjec
 
     const isMultiHit = commonValue(objects, (obj) => obj.multiHit ?? false);
 
-    const valueChanged = (newValue: boolean) =>
-        newValue ? update({ props: { multiHit: true } }) : update({ omit: ['multiHit'] });
+    const valueChanged = (newValue: boolean) => update({ props: { multiHit: newValue } });
 
     return (
         <Field label="Multi-hit" className={classes.cell}>

@@ -3,7 +3,7 @@ import { CircleFilled, CircleRegular } from '@fluentui/react-icons';
 import React from 'react';
 import { Segment, SegmentedGroup } from '../../Segmented';
 import type { HollowObject } from '../../scene';
-import { setOrOmitAction, useObjectUpdater } from '../../useObjectUpdater';
+import { useObjectUpdater } from '../../useObjectUpdater';
 import { commonValue, type Enum } from '../../util';
 import type { PropertiesControlProps } from '../PropertiesControl';
 
@@ -19,7 +19,7 @@ export const HollowControl: React.FC<PropertiesControlProps<HollowObject>> = ({ 
     const hollow = commonValue(objects, (obj) => !!obj.hollow);
     const style = hollow ? Styles.Hollow : Styles.Solid;
 
-    const onHollowChanged = (style: string) => update(setOrOmitAction<HollowObject>('hollow', style === Styles.Hollow));
+    const onHollowChanged = (style: string) => update({ props: { hollow: style == Styles.Hollow } });
 
     return (
         <Field label="Style">
