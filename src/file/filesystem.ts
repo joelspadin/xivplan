@@ -1,6 +1,6 @@
 import { type DBSchema } from 'idb';
 import type { FileSystemFileSource } from '../SceneProvider';
-import { lazyOpenDB } from '../database';
+import { deleteObjectStoreIfExists, lazyOpenDB } from '../database';
 import { jsonToScene, sceneToJson } from '../file';
 import type { Scene } from '../scene';
 
@@ -184,8 +184,8 @@ const db = lazyOpenDB<Schema>('xivplan-files', CURRENT_VERSION, {
     upgrade(db, oldVersion, newVersion) {
         if (oldVersion > CURRENT_VERSION) {
             console.warn(`Files database version downgrade from ${oldVersion} to ${newVersion}. Resetting database.`);
-            db.deleteObjectStore('recent');
-            db.deleteObjectStore('folders');
+            deleteObjectStoreIfExists(db, 'recent');
+            deleteObjectStoreIfExists(db, 'folders');
         }
 
         if (oldVersion < 1) {
@@ -194,7 +194,7 @@ const db = lazyOpenDB<Schema>('xivplan-files', CURRENT_VERSION, {
 
         // Recent files list was stored but never used. Removed it in v2.
         if (oldVersion < 2) {
-            db.deleteObjectStore('recent');
+            deleteObjectStoreIfExists(db, 'recent');
         }
     },
 });

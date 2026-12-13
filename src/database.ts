@@ -1,4 +1,4 @@
-import { openDB, type DBSchema, type IDBPDatabase, type OpenDBCallbacks } from 'idb';
+import { openDB, type DBSchema, type IDBPDatabase, type OpenDBCallbacks, type StoreNames } from 'idb';
 
 export class LazyDB<DBTypes extends DBSchema | unknown> {
     private openDB: (() => Promise<IDBPDatabase<DBTypes>>) | undefined;
@@ -35,4 +35,13 @@ export function lazyOpenDB<DBTypes extends DBSchema | unknown = unknown>(
     callbacks?: OpenDBCallbacks<DBTypes>,
 ): LazyDB<DBTypes> {
     return new LazyDB(() => openDB<DBTypes>(name, version, callbacks));
+}
+
+export function deleteObjectStoreIfExists<DBTypes extends DBSchema | unknown>(
+    db: IDBPDatabase<DBTypes>,
+    name: StoreNames<DBTypes>,
+) {
+    if (db.objectStoreNames.contains(name)) {
+        db.deleteObjectStore(name);
+    }
 }

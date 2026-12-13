@@ -1,5 +1,5 @@
 import { type DBSchema } from 'idb';
-import { lazyOpenDB } from './database';
+import { deleteObjectStoreIfExists, lazyOpenDB } from './database';
 
 export async function getRevealedArenaPresets(): Promise<string[]> {
     const db = await getDatabase();
@@ -29,7 +29,7 @@ const db = lazyOpenDB<Schema>('xivplan-spoilers', CURRENT_VERSION, {
             console.warn(
                 `Spoilers database version downgrade from ${oldVersion} to ${newVersion}. Resetting database.`,
             );
-            db.deleteObjectStore('arenaPresets');
+            deleteObjectStoreIfExists(db, 'arenaPresets');
         }
 
         if (oldVersion < 1) {
