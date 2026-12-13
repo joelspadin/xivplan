@@ -20,6 +20,11 @@ export type OptionalBooleanKeys<T> = {
     [K in keyof T]: K extends OptionalKeys<T> ? (T[K] extends boolean | undefined ? K : never) : never;
 }[keyof T];
 
+/**
+ * Given a tagged union with a shared property named "type", extracts the type for a specific case.
+ */
+export type ExtractType<T extends { type: unknown }, K extends T['type']> = Extract<T, { type: K }>;
+
 export function asArray<T>(x: Readonly<T> | readonly T[]): readonly T[] {
     return Array.isArray(x) ? x : [x as Readonly<T>];
 }

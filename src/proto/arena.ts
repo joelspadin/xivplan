@@ -1,15 +1,8 @@
 import { create } from '@bufbuild/protobuf';
-import * as pb from '../gen/scene_pb';
 import * as sc from '../scene';
-import {
-    EnumMap,
-    required,
-    SceneFileError,
-    type ExtractCase,
-    type ExtractType,
-    type PbUnionCase,
-    type PbUnionValue,
-} from './util';
+import type { ExtractType } from '../util';
+import * as pb from './scene_pb';
+import { EnumMap, required, SceneFileError, type ExtractCase, type PbUnionCase, type PbUnionValue } from './util';
 
 export function arenaToProto(obj: sc.Arena): pb.Arena {
     return create(pb.ArenaSchema, {
@@ -39,11 +32,11 @@ export function arenaFromProto(obj: pb.Arena | undefined): sc.Arena {
     };
 }
 
-function arenaGridToProto(obj: sc.Grid): pb.Grid {
+function arenaGridToProto(obj: sc.Grid): pb.Grid | undefined {
     const converter = (gridToProtoMap as GridToProtoMapGeneric)[obj.type];
 
     if (converter === undefined) {
-        throw new SceneFileError(`Unsupported grid type: ${obj.type}`);
+        throw new SceneFileError(`Unimplemented grid type: ${obj.type}`);
     }
 
     return converter(obj);
@@ -70,11 +63,11 @@ function arenaShapeFromProto(obj: pb.ArenaShape): sc.ArenaShape {
     return shapes.fromProto(obj, sc.ArenaShape.None);
 }
 
-function arenaTicksToProto(obj: sc.Ticks): pb.Ticks {
+function arenaTicksToProto(obj: sc.Ticks): pb.Ticks | undefined {
     const converter = (ticksToProtoMap as TicksToProtoMapGeneric)[obj.type];
 
     if (converter === undefined) {
-        throw new SceneFileError(`Unsupported ticks type: ${obj.type}`);
+        throw new SceneFileError(`Unimplemented ticks type: ${obj.type}`);
     }
 
     return converter(obj);
@@ -92,11 +85,11 @@ type GridUnion = pb.Grid['type'];
 type GridUnionCase = PbUnionCase<GridUnion>;
 type GridUnionValue<T extends GridUnionCase> = PbUnionValue<GridUnion, T>;
 
-type GridToProtoConverter<T extends sc.GridType, U = ExtractType<sc.Grid, T>> = (obj: U) => pb.Grid;
+type GridToProtoConverter<T extends sc.GridType, U = ExtractType<sc.Grid, T>> = (obj: U) => pb.Grid | undefined;
 type GridToProtoMap = {
     [T in sc.GridType]: GridToProtoConverter<T>;
 };
-type GridToProtoMapGeneric = Record<sc.GridType, (grid: sc.Grid) => pb.Grid>;
+type GridToProtoMapGeneric = Record<sc.GridType, (grid: sc.Grid) => pb.Grid | undefined>;
 
 type GridFromProtoConverter<T extends GridUnionCase, U = ExtractCase<GridUnion, T>> = (obj: U) => sc.Grid;
 type GridFromProtoMap = {
@@ -105,7 +98,7 @@ type GridFromProtoMap = {
 type GridFromProtoMapGeneric = Record<GridUnionCase, (obj: GridUnion) => sc.Grid>;
 
 const gridToProtoMap: GridToProtoMap = {
-    [sc.GridType.None]: () => create(pb.GridSchema),
+    [sc.GridType.None]: () => undefined,
     [sc.GridType.Rectangular]: (grid) => createGrid(grid, 'rectangular', gridRectToProto),
     [sc.GridType.Radial]: (grid) => createGrid(grid, 'radial', gridRadialToProto),
     [sc.GridType.CustomRectangular]: (grid) => createGrid(grid, 'customRectangular', gridCustomRectToProto),
@@ -194,11 +187,11 @@ type TicksUnion = pb.Ticks['type'];
 type TicksUnionCase = Exclude<TicksUnion['case'], undefined>;
 type TicksUnionValue<T> = (TicksUnion & { case: T })['value'];
 
-type TicksToProtoConverter<T extends sc.TickType> = (obj: sc.Ticks & { type: T }) => pb.Ticks;
+type TicksToProtoConverter<T extends sc.TickType> = (obj: sc.Ticks & { type: T }) => pb.Ticks | undefined;
 type TicksToProtoMap = {
     [T in sc.TickType]: TicksToProtoConverter<T>;
 };
-type TicksToProtoMapGeneric = Record<sc.TickType, (ticks: sc.Ticks) => pb.Ticks>;
+type TicksToProtoMapGeneric = Record<sc.TickType, (ticks: sc.Ticks) => pb.Ticks | undefined>;
 
 type TicksFromProtoConverter<T extends TicksUnionCase> = (obj: TicksUnion & { case: T }) => sc.Ticks;
 type TicksFromProtoMap = {
@@ -207,7 +200,7 @@ type TicksFromProtoMap = {
 type TicksFromProtoMapGeneric = Record<TicksUnionCase, (obj: TicksUnion) => sc.Ticks>;
 
 const ticksToProtoMap: TicksToProtoMap = {
-    [sc.TickType.None]: () => create(pb.TicksSchema),
+    [sc.TickType.None]: () => undefined,
     [sc.TickType.Rectangular]: (ticks) => createTicks(ticks, 'rectangular', ticksRectToProto),
     [sc.TickType.Radial]: (ticks) => createTicks(ticks, 'radial', ticksRadialToProto),
 };

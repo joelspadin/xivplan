@@ -1,7 +1,7 @@
 import { create } from '@bufbuild/protobuf';
-import * as pb from '../gen/scene_pb';
 import * as sc from '../scene';
 import { ObjectType } from '../scene';
+import type { ExtractType } from '../util';
 import {
     baseFromProto,
     baseToProto,
@@ -32,21 +32,14 @@ import {
     stackCountFromProto,
     stackCountToProto,
 } from './partial';
-import {
-    EnumMap,
-    required,
-    SceneFileError,
-    type ExtractCase,
-    type ExtractType,
-    type PbUnionCase,
-    type PbUnionValue,
-} from './util';
+import * as pb from './scene_pb';
+import { EnumMap, required, SceneFileError, type ExtractCase, type PbUnionCase, type PbUnionValue } from './util';
 
 export function objectToProto(obj: sc.SceneObject): pb.SceneObject {
     const converter = (objectToProtoMap as ToProtoMapGeneric)[obj.type];
 
     if (converter === undefined) {
-        throw new SceneFileError(`Unsupported object type: ${obj.type}`);
+        throw new SceneFileError(`Unimplemented object type: ${obj.type}`);
     }
 
     return converter(obj);

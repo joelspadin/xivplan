@@ -15,6 +15,9 @@ import type {
     StackCountObject,
 } from '../scene';
 
+/**
+ * Fields required in a protobuf message for an object implementing BaseObject
+ */
 export interface BaseProto {
     id: number;
     opacity: number;
@@ -37,6 +40,9 @@ export function baseFromProto(obj: BaseProto): BaseObject {
     };
 }
 
+/**
+ * Fields required in a protobuf message for an object implementing MoveableObject
+ */
 export interface MoveableProto {
     x: number;
     y: number;
@@ -62,6 +68,9 @@ export function moveableFromProto(obj: MoveableProto): MoveableObject {
     };
 }
 
+/**
+ * Fields required in a protobuf message for an object implementing RotateableObject
+ */
 export interface RotateableProto {
     rotation: number;
     facingId?: number;
@@ -81,6 +90,9 @@ export function rotateableFromProto(obj: RotateableProto): RotateableObject {
     };
 }
 
+/**
+ * Fields required in a protobuf message for an object implementing ResizableObject
+ */
 export interface ResizeableProto extends MoveableProto, RotateableProto {
     width: number;
     height: number;
@@ -104,6 +116,9 @@ export function resizeableFromProto(obj: ResizeableProto): ResizeableObject {
     };
 }
 
+/**
+ * Fields required in a protobuf message for an object implementing RadiusObject
+ */
 export interface RadiusProto extends MoveableProto {
     radius: number;
 }
@@ -122,6 +137,9 @@ export function radiusFromProto(obj: RadiusProto): RadiusObject {
     };
 }
 
+/**
+ * Fields required in a protobuf message for an object implementing InnerRadiusObject
+ */
 export interface InnerRadiusProto {
     innerRadius: number;
 }
@@ -134,6 +152,9 @@ export function innerRadiusFromProto(obj: InnerRadiusProto): InnerRadiusObject {
     return { innerRadius: obj.innerRadius };
 }
 
+/**
+ * Fields required in a protobuf message for an object implementing ImageObject
+ */
 export interface ImageProto extends ResizeableProto {
     image: string;
 }
@@ -152,6 +173,9 @@ export function imageFromProto(obj: ImageProto): ImageObject {
     };
 }
 
+/**
+ * Fields required in a protobuf message for an object implementing ColoredObject
+ */
 export interface ColoredProto {
     color: string;
 }
@@ -168,6 +192,9 @@ export interface HollowProto {
     hollow: boolean;
 }
 
+/**
+ * Fields required in a protobuf message for an object implementing HollowObject
+ */
 export function hollowToProto(obj: HollowObject): HollowProto {
     return { hollow: obj.hollow };
 }
@@ -176,6 +203,9 @@ export function hollowFromProto(obj: HollowProto): HollowObject {
     return { hollow: obj.hollow };
 }
 
+/**
+ * Fields required in a protobuf message for an object implementing NamedObject
+ */
 export interface NamedProto {
     name: string;
 }
@@ -188,6 +218,9 @@ export function nameFromProto(obj: NamedProto): NamedObject {
     return { name: obj.name };
 }
 
+/**
+ * Fields required in a protobuf message for an object implementing StackCountObject
+ */
 export interface StackCountProto {
     count: number;
 }
@@ -200,6 +233,9 @@ export function stackCountFromProto(obj: StackCountProto): StackCountObject {
     return { count: obj.count };
 }
 
+/**
+ * Fields required in a protobuf message for an object implementing MultiHitObject
+ */
 export interface MultiHitProto {
     multiHit: boolean;
 }
@@ -212,6 +248,9 @@ export function multiHitFromProto(obj: MultiHitProto): MultiHitObject {
     return { multiHit: obj.multiHit };
 }
 
+/**
+ * Fields required in a protobuf message for an object implementing ConeProps
+ */
 export interface ConeProto extends MoveableProto, RotateableProto, RadiusProto, ColoredProto, HollowProto {
     coneAngle: number;
 }
@@ -236,6 +275,9 @@ export function conePropsFromProto(obj: ConeProto): ConeProps {
     };
 }
 
+/**
+ * Fields required in a protobuf message for an object implementing LineProps
+ */
 export interface LineProto extends MoveableProto, RotateableProto, ColoredProto, HollowProto {
     length: number;
     width: number;

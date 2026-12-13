@@ -2,6 +2,9 @@
   "editor.formatOnSave": true,
   "js/ts.preferences.importModuleSpecifier": "relative",
   "js/ts.tsdk.path": "node_modules/typescript/lib",
+  // Protobuf types have similar names to the types they serialize, but they should
+  // only be used in serialization code, so exclude them from auto imports.
+  "js/ts.preferences.autoImportFileExcludePatterns": ["**/*_pb*"],
   "[css]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },

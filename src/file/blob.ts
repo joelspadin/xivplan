@@ -1,4 +1,5 @@
 import type { BlobFileSource } from '../SceneProvider';
+import { jsonToScene, sceneToJson } from '../file';
 import type { Scene } from '../scene';
 
 const DEFAULT_FILENAME = 'plan.xivplan';
@@ -28,7 +29,7 @@ export function downloadScene(scene: Readonly<Scene>, name: string | undefined) 
         name = name + '.xivplan';
     }
 
-    const json = JSON.stringify(scene, undefined, 2);
+    const json = sceneToJson(scene);
 
     const file = new File([json], name, {
         type: 'application/vnd.xivplan.plan+json',
@@ -52,5 +53,5 @@ export function downloadBlob(blob: Blob | MediaSource, name: string) {
 export async function openFileBlob(file: File): Promise<Scene> {
     const json = await file.text();
 
-    return JSON.parse(json) as Scene;
+    return jsonToScene(json);
 }

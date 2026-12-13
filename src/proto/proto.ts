@@ -1,10 +1,13 @@
 import { create, fromBinary, toBinary } from '@bufbuild/protobuf';
-import * as pb from '../gen/scene_pb';
 import * as sc from '../scene';
 import { arenaFromProto, arenaToProto } from './arena';
 import { objectFromProto, objectToProto } from './object';
+import * as pb from './scene_pb';
 import { required } from './util';
 
+/**
+ * Serializes a scene to protobuf.
+ */
 export function sceneToProto(scene: Readonly<sc.Scene>): Uint8Array {
     const message = create(pb.SceneSchema);
 
@@ -15,6 +18,9 @@ export function sceneToProto(scene: Readonly<sc.Scene>): Uint8Array {
     return toBinary(pb.SceneSchema, message);
 }
 
+/**
+ * Deserializes a scene from protobuf.
+ */
 export function sceneFromProto(buffer: Uint8Array): sc.Scene {
     const message = fromBinary(pb.SceneSchema, buffer);
 

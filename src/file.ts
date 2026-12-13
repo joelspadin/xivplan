@@ -6,9 +6,14 @@ import { downloadScene, openFileBlob } from './file/blob';
 import { openFileFs, saveFileFs } from './file/filesystem';
 import { openFileLocalStorage, saveFileLocalStorage } from './file/localStorage';
 import { upgradeScene } from './file/upgrade';
-import { sceneFromProto, sceneToProto } from './proto/scene';
+import { sceneFromProto, sceneToProto } from './proto/proto';
 import type { Scene } from './scene';
 
+/**
+ * Saves a scene to its file source.
+ *
+ * (For BlobFileSource, this triggers the browser to download the scene as a new file.)
+ */
 export async function saveFile(scene: Readonly<Scene>, source: FileSource): Promise<void> {
     switch (source.type) {
         case 'local':
@@ -25,12 +30,14 @@ export async function saveFile(scene: Readonly<Scene>, source: FileSource): Prom
     }
 }
 
+/**
+ * Opens a scene from a file source.
+ *
+ * Note that the scene is not automatically associated with the FileSource. You
+ * need to keep track of it separately (e.g. with useLoadScene()) and pass the
+ * same source to saveFile() in order to save back to the same file.
+ */
 export async function openFile(source: FileSource): Promise<Scene> {
-    const scene = await openFileUnvalidated(source);
-    return upgradeScene(scene);
-}
-
-async function openFileUnvalidated(source: FileSource) {
     switch (source.type) {
         case 'local':
             return await openFileLocalStorage(source.name);
@@ -46,13 +53,22 @@ async function openFileUnvalidated(source: FileSource) {
     }
 }
 
-const PREFIX_V2 = 'a:';
-
+/**
+ * Encodes a scene to a text string.
+ */
 export function sceneToText(scene: Readonly<Scene>): string {
     return sceneToTextV2(scene);
 }
 
+const PREFIX_V2 = 'a:';
+
+/**
+ * Decodes a scene from a text string.
+ */
 export function textToScene(data: string): Scene {
+    // There are multiple data formats. The initial format had no prefix, while
+    // later versions add a prefix that uses a character that cannot appear in
+    // version 1 data.
     switch (data.substring(0, 2)) {
         case PREFIX_V2:
             return textToSceneV2(data);
@@ -62,41 +78,55 @@ export function textToScene(data: string): Scene {
     }
 }
 
+/**
+ * Encodes a scene to a JSON string.
+ *
+ * This is the format used by .xivplan files.
+ */
 export function sceneToJson(scene: Readonly<Scene>): string {
     return JSON.stringify(scene, undefined, 2);
 }
 
+/**
+ * Decodes a scene from a JSON string.
+ *
+ * This is the format used by .xivplan files.
+ */
 export function jsonToScene(json: string): Scene {
     const scene = JSON.parse(json);
-    return upgradeAndValidateScene(scene);
+    return upgradeScene(scene);
 }
 
-function upgradeAndValidateScene(scene: Readonly<Scene>) {
-    const upgraded = upgradeScene(scene);
-    validateScene(upgraded);
-    return upgraded;
-}
-
-function validateScene(obj: unknown): asserts obj is Scene {
-    if (typeof obj !== 'object') {
-        throw new Error('Expected an object');
-    }
-
-    // TODO: try to check that this is valid data
-}
-
+/**
+ * Encodes a scene to a string using the V1 (JSON) format.
+ *
+ * Do not use this function outside of unit tests. Use sceneToText() to get the
+ * latest version format.
+ */
 export function sceneToTextV1(scene: Readonly<Scene>): string {
     const compressed = deflate(sceneToJson(scene), { level: 9 });
 
     return Base64.fromUint8Array(compressed, true);
 }
 
+/**
+ * Decodes a scene from a string using the V1 (JSON) format.
+ *
+ * Do not use this function outside of unit tests. Use textToScene() to read any
+ * version format.
+ */
 export function textToSceneV1(data: string): Scene {
     const decompressed = inflate(Base64.toUint8Array(data));
 
     return jsonToScene(new TextDecoder().decode(decompressed));
 }
 
+/**
+ * Encodes a scene to a string using the V2 (protobuf) format.
+ *
+ * Do not use this function outside of unit tests. Use sceneToText() to get the
+ * latest version format.
+ */
 export function sceneToTextV2(scene: Readonly<Scene>): string {
     const buffer = sceneToProto(scene);
     const compressed = deflate(buffer, { level: 9 });
@@ -104,6 +134,12 @@ export function sceneToTextV2(scene: Readonly<Scene>): string {
     return PREFIX_V2 + Base64.fromUint8Array(compressed, true);
 }
 
+/**
+ * Decodes a scene from a string using the V2 (protobuf) format.
+ *
+ * Do not use this function outside of unit tests. Use textToScene() to read any
+ * version format.
+ */
 export function textToSceneV2(data: string): Scene {
     if (!data.startsWith(PREFIX_V2)) {
         throw new Error('Not a v2 scene link');
@@ -112,7 +148,5 @@ export function textToSceneV2(data: string): Scene {
     const encoded = data.substring(PREFIX_V2.length);
     const decompressed = inflate(Base64.toUint8Array(encoded));
 
-    const scene = sceneFromProto(decompressed);
-
-    return upgradeAndValidateScene(scene);
+    return sceneFromProto(decompressed);
 }

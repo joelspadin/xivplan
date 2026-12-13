@@ -1,6 +1,7 @@
 import { type DBSchema } from 'idb';
 import type { FileSystemFileSource } from '../SceneProvider';
 import { lazyOpenDB } from '../database';
+import { jsonToScene, sceneToJson } from '../file';
 import type { Scene } from '../scene';
 
 const FILE_PICKER_ID = 'plan-file';
@@ -22,7 +23,7 @@ export function getFileSource(handle: FileSystemFileHandle): FileSystemFileSourc
 
 export async function saveFileFs(scene: Readonly<Scene>, handle: FileSystemFileHandle): Promise<void> {
     const file = await handle.createWritable();
-    const json = JSON.stringify(scene, undefined, 2);
+    const json = sceneToJson(scene);
 
     await file.write(json);
     await file.close();
@@ -32,7 +33,7 @@ export async function openFileFs(handle: FileSystemFileHandle): Promise<Scene> {
     const file = await handle.getFile();
     const json = await file.text();
 
-    return JSON.parse(json) as Scene;
+    return jsonToScene(json);
 }
 
 function isAbortError(ex: unknown): ex is DOMException {

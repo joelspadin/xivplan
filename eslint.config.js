@@ -8,7 +8,7 @@ import tseslint from 'typescript-eslint';
 
 export default defineConfig(
     {
-        ignores: ['dist', 'src/gen'],
+        ignores: ['dist', '**/*_pb.ts'],
     },
     {
         files: ['**/*.{ts,tsx}'],

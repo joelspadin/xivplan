@@ -1,19 +1,37 @@
+/**
+ * Error thrown when serializing/deserializing a scene to/from protobuf.
+ */
 export class SceneFileError extends Error {}
 
+/**
+ * Throws a SceneFileError with the given message if obj is undefined.
+ */
 export function required<T>(obj: T, message: string): asserts obj {
     if (obj === undefined) {
         throw new SceneFileError(message);
     }
 }
 
-export type PbUnionCase<U extends { case: unknown }> = Exclude<U['case'], undefined>;
-export type PbUnionValue<U extends { case: unknown; value?: unknown }, T extends PbUnionCase<U>> = (U & {
-    case: T;
+/**
+ * Gets a list of cases from a protobuf generated union type.
+ */
+export type PbUnionCase<T extends { case: unknown }> = Exclude<T['case'], undefined>;
+
+/**
+ * Gets the value type for a given case of a protobuf generated union type.
+ */
+export type PbUnionValue<T extends { case: unknown; value?: unknown }, K extends PbUnionCase<T>> = (T & {
+    case: K;
 })['value'];
 
-export type ExtractCase<T extends { case: unknown }, U extends T['case']> = Extract<T, { case: U }>;
-export type ExtractType<T extends { type: unknown }, U extends T['type']> = Extract<T, { type: U }>;
+/**
+ * Gets the `{ case: K, value: ? }` type from a protobuf generated union for a given case.
+ */
+export type ExtractCase<T extends { case: unknown }, K extends T['case']> = Extract<T, { case: K }>;
 
+/**
+ * Maps values of scene data enum type `E` to protobuf enum type `P`.
+ */
 export class EnumMap<E extends string | number, P extends number> {
     private map: Record<E, P>;
 

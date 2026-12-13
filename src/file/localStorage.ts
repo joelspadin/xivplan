@@ -1,6 +1,8 @@
 import { downloadZip, type InputWithSizeMeta } from 'client-zip';
 import localforage from 'localforage';
+import { sceneToJson } from '../file';
 import type { Scene } from '../scene';
+import { upgradeScene } from './upgrade';
 
 interface FileMetadata {
     timestamp: string;
@@ -30,7 +32,7 @@ export async function openFileLocalStorage(name: string): Promise<Scene> {
     if (!scene) {
         throw new Error(`Failed to open file "${name}"`);
     }
-    return scene;
+    return upgradeScene(scene);
 }
 
 export async function deleteFileLocalStorage(name: string): Promise<void> {
@@ -76,7 +78,7 @@ async function* getDownloadFiles(): AsyncGenerator<InputWithSizeMeta> {
         yield {
             name: file.name + '.xivplan',
             lastModified: file.lastEdited,
-            input: JSON.stringify(scene, undefined, 2),
+            input: sceneToJson(scene),
         };
     }
 }

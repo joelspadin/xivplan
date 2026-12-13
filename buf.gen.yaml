@@ -1,7 +1,7 @@
 version: v2
 plugins:
   - local: protoc-gen-es
-    out: src/gen
+    out: src/proto
     opt:
       - target=ts
       - erasable_syntax=true

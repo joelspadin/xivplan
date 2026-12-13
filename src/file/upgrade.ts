@@ -59,13 +59,17 @@ import {
 import { DEFAULT_ENEMY_OPACITY, DEFAULT_IMAGE_OPACITY, DEFAULT_MARKER_OPACITY, DEFAULT_PARTY_OPACITY } from '../theme';
 import { omit } from '../util';
 import { vecAdd } from '../vector';
+import { validateScene } from './validate';
 
 export function upgradeScene(scene: Scene): Scene {
-    return {
+    const upgraded: Scene = {
         ...scene,
         steps: scene.steps.map((step) => upgradeStep(scene, step)),
         arena: upgradeArena(scene.arena),
     };
+
+    validateScene(upgraded);
+    return upgraded;
 }
 
 function upgradeStep(scene: Scene, step: SceneStep): SceneStep {
