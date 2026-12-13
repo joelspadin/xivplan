@@ -93,8 +93,12 @@ const CopySuccessToast = () => {
 };
 
 function getSceneUrl(scene: Scene) {
-    const data = sceneToText(scene);
-    return `${location.protocol}//${location.host}${location.pathname}#/plan/${data}`;
+    try {
+        const data = sceneToText(scene);
+        return `${location.protocol}//${location.host}${location.pathname}#/plan/${data}`;
+    } catch (ex) {
+        return `${ex}`;
+    }
 }
 
 const useStyles = makeStyles({
