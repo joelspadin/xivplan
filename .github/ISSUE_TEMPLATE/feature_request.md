@@ -2,7 +2,7 @@
 name: Feature request
 about: Suggest an idea such as a new object type
 title: ''
-labels: 'enhancement'
+Type: 'Feature'
 assignees: ''
 ---
 
@@ -17,7 +17,7 @@ You may discuss the following content:
 - ✅ Dawntrail extreme trials
 - ✅ Arcadion normal and savage
 - ✅ The Final Verse (Quantum)
-- ✅ Forked Tower: Blood
+- ✅ Forked Tower: Blood and Magic
 - ✅ The Merchant's Tale normal and advanced only
 
 Please do not discuss the following content:

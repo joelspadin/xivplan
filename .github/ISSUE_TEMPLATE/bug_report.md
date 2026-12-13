@@ -2,7 +2,7 @@
 name: Bug report
 about: Report an issue with the app
 title: ''
-labels: 'bug'
+type: 'Bug'
 assignees: ''
 ---
 
