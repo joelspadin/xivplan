@@ -2,6 +2,11 @@
 
 This page tracks notable changes made to XIVPlan. Not every change will be listed here.
 
+## Dec 13, 2026
+
+- Share links are now encoded with protobuf instead of JSON, making them much shorter than before.
+  - They still aren't short, but they are typically about half as long as before.
+
 ## Dec 5, 2026
 
 - Reorganized the toolbar to have "File", "Edit", and "Tools" menus instead of open, save, undo, and redo buttons.
