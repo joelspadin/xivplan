@@ -196,7 +196,7 @@ interface ConeState extends ControlledObjectStateBase {
 const OUTSET = 2;
 
 function getRadius(object: ConeZone, { pointerPos, activeHandleId, modifierKeys }: HandleFuncProps) {
-    if (pointerPos && activeHandleId === HandleId.Radius && !modifierKeys?.ctrlKey) {
+    if (pointerPos && activeHandleId === HandleId.Radius && !modifierKeys?.ctrlKey && !modifierKeys?.metaKey) {
         return Math.max(MIN_RADIUS, Math.round(distance(pointerPos) - OUTSET));
     }
 

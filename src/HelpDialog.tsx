@@ -69,7 +69,7 @@ export const HelpDialog: React.FC<HelpDialogProps> = (props) => {
                                 <dd>Select object</dd>
 
                                 <dt>
-                                    <HotkeyName keys="ctrl" suffix="left click" />
+                                    <HotkeyName keys="mod" suffix="left click" />
                                 </dt>
                                 <dd>Toggle selection</dd>
 
@@ -92,7 +92,7 @@ export const HelpDialog: React.FC<HelpDialogProps> = (props) => {
                                     </span>
                                 </dd>
                                 <dt>
-                                    <HotkeyName keys="ctrl" />
+                                    <HotkeyName keys="mod" />
                                 </dt>
                                 <dd>
                                     <span>
@@ -109,7 +109,7 @@ export const HelpDialog: React.FC<HelpDialogProps> = (props) => {
                                     </span>
                                 </dd>
                                 <dt>
-                                    <HotkeyName keys="ctrl" />
+                                    <HotkeyName keys="mod" />
                                 </dt>
                                 <dd>
                                     <span>

@@ -40,9 +40,9 @@ const UndoRedoHandler: React.FC = () => {
         e.preventDefault();
     };
 
-    useHotkeys('ctrl+z', { category: CATEGORY_HISTORY, help: 'Undo' }, undoCallback);
-    useHotkeys('ctrl+y', { category: CATEGORY_HISTORY, help: 'Redo' }, redoCallback);
-    useHotkeys('ctrl+shift+z', { category: CATEGORY_HISTORY, help: 'Redo' }, redoCallback);
+    useHotkeys('mod+z', { category: CATEGORY_HISTORY, help: 'Undo' }, undoCallback);
+    useHotkeys('mod+y', { category: CATEGORY_HISTORY, help: 'Redo' }, redoCallback);
+    useHotkeys('mod+shift+z', { category: CATEGORY_HISTORY, help: 'Redo' }, redoCallback);
 
     return null;
 };
@@ -73,7 +73,7 @@ const SelectionActionHandler: React.FC = () => {
     const deleteSelection = useDeleteSelection();
 
     useHotkeys(
-        'ctrl+a',
+        'mod+a',
         { category: CATEGORY_SELECTION, help: 'Select all objects' },
         (e) => {
             if (editMode !== EditMode.Normal) {
@@ -115,7 +115,7 @@ const SelectionActionHandler: React.FC = () => {
     );
 
     useHotkeys(
-        'ctrl+c',
+        'mod+c',
         { category: CATEGORY_SELECTION, help: 'Copy selected objects' },
         async (e) => {
             if (copy) {
@@ -126,7 +126,7 @@ const SelectionActionHandler: React.FC = () => {
         [copy],
     );
     useHotkeys(
-        'ctrl+x',
+        'mod+x',
         { category: CATEGORY_SELECTION, help: 'Cut selected objects' },
         async (e) => {
             if (cut) {
@@ -137,7 +137,7 @@ const SelectionActionHandler: React.FC = () => {
         [cut],
     );
     useHotkeys(
-        'ctrl+v',
+        'mod+v',
         { category: CATEGORY_SELECTION, help: 'Paste objects at mouse' },
         async (e) => {
             if (paste) {
@@ -149,7 +149,7 @@ const SelectionActionHandler: React.FC = () => {
     );
 
     useHotkeys(
-        'ctrl+shift+v',
+        'mod+shift+v',
         { category: CATEGORY_SELECTION, help: 'Paste objects at original location' },
         async (e) => {
             if (pasteInPlace) {
@@ -161,7 +161,7 @@ const SelectionActionHandler: React.FC = () => {
     );
 
     useHotkeys(
-        'ctrl+d',
+        'mod+d',
         { category: CATEGORY_SELECTION, help: 'Duplicate selected objects' },
         (e) => {
             if (duplicateSelection) {
@@ -176,8 +176,8 @@ const SelectionActionHandler: React.FC = () => {
         'h',
         { category: CATEGORY_SELECTION, help: 'Show/hide selected objects' },
         (e) => {
-            // This will fire together with CTRL+H, so ignore it in that case.
-            if (!selection.size || e.ctrlKey) {
+            // This will fire together with MOD+H, so ignore it in that case.
+            if (!selection.size || e.ctrlKey || e.metaKey) {
                 return;
             }
 
@@ -191,8 +191,8 @@ const SelectionActionHandler: React.FC = () => {
         'l',
         { category: CATEGORY_SELECTION, help: 'Lock/unlock selected object positions' },
         (e) => {
-            // This will fire together with CTRL+L, so ignore it in that case.
-            if (!selection.size || e.ctrlKey) {
+            // This will fire together with MOD+L, so ignore it in that case.
+            if (!selection.size || e.ctrlKey || e.metaKey) {
                 return;
             }
 
@@ -304,10 +304,10 @@ const EditActionHandler: React.FC = () => {
     useHotkeys('left', {}, moveCallback({ x: -DEFAULT_MOVE_OFFSET }), [moveCallback]);
     useHotkeys('right', {}, moveCallback({ x: DEFAULT_MOVE_OFFSET }), [moveCallback]);
 
-    useHotkeys('ctrl+up', {}, moveCallback({ y: LARGE_MOVE_OFFSET }), [moveCallback]);
-    useHotkeys('ctrl+down', {}, moveCallback({ y: -LARGE_MOVE_OFFSET }), [moveCallback]);
-    useHotkeys('ctrl+left', {}, moveCallback({ x: -LARGE_MOVE_OFFSET }), [moveCallback]);
-    useHotkeys('ctrl+right', {}, moveCallback({ x: LARGE_MOVE_OFFSET }), [moveCallback]);
+    useHotkeys('mod+up', {}, moveCallback({ y: LARGE_MOVE_OFFSET }), [moveCallback]);
+    useHotkeys('mod+down', {}, moveCallback({ y: -LARGE_MOVE_OFFSET }), [moveCallback]);
+    useHotkeys('mod+left', {}, moveCallback({ x: -LARGE_MOVE_OFFSET }), [moveCallback]);
+    useHotkeys('mod+right', {}, moveCallback({ x: LARGE_MOVE_OFFSET }), [moveCallback]);
 
     useHotkeys('shift+up', {}, moveCallback({ y: SMALL_MOVE_OFFSET }), [moveCallback]);
     useHotkeys('shift+down', {}, moveCallback({ y: -SMALL_MOVE_OFFSET }), [moveCallback]);
@@ -315,7 +315,7 @@ const EditActionHandler: React.FC = () => {
     useHotkeys('shift+right', {}, moveCallback({ x: SMALL_MOVE_OFFSET }), [moveCallback]);
 
     useHotkeyHelp({ keys: '🡐🡑🡓🡒', category: CATEGORY_EDIT, help: 'Move object' });
-    useHotkeyHelp({ keys: 'ctrl+🡐🡑🡓🡒', category: CATEGORY_EDIT, help: 'Move object (coarse)' });
+    useHotkeyHelp({ keys: 'mod+🡐🡑🡓🡒', category: CATEGORY_EDIT, help: 'Move object (coarse)' });
     useHotkeyHelp({ keys: 'shift+🡐🡑🡓🡒', category: CATEGORY_EDIT, help: 'Move object (fine)' });
 
     const rotateCallback = (offset: number) => (e: KeyboardEvent) => {
@@ -325,13 +325,13 @@ const EditActionHandler: React.FC = () => {
         }
     };
 
-    useHotkeys('ctrl+g', { category: CATEGORY_EDIT, help: 'Rotate 90° counter-clockwise' }, rotateCallback(-90), [
+    useHotkeys('mod+g', { category: CATEGORY_EDIT, help: 'Rotate 90° counter-clockwise' }, rotateCallback(-90), [
         rotateCallback,
     ]);
-    useHotkeys('ctrl+h', { category: CATEGORY_EDIT, help: 'Rotate 90° clockwise' }, rotateCallback(90), [
+    useHotkeys('mod+h', { category: CATEGORY_EDIT, help: 'Rotate 90° clockwise' }, rotateCallback(90), [
         rotateCallback,
     ]);
-    useHotkeys('ctrl+j', { category: CATEGORY_EDIT, help: 'Rotate 180°' }, rotateCallback(180), [rotateCallback]);
+    useHotkeys('mod+j', { category: CATEGORY_EDIT, help: 'Rotate 180°' }, rotateCallback(180), [rotateCallback]);
 
     const orderCallback = (type: GroupMoveAction['type']) => (e: KeyboardEvent) => {
         dispatch({ type, ids: [...selection] });
@@ -407,7 +407,7 @@ const StepHandler: React.FC = () => {
     );
 
     useHotkeys(
-        'ctrl+enter',
+        'mod+enter',
         { category: CATEGORY_STEPS, help: 'Add step' },
         (e) => {
             cancelConnectionSelection();

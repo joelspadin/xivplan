@@ -38,7 +38,7 @@ export const SelectableObject: React.FC<SelectableObjectProps> = ({ object, chil
             // If an object is clicked that is not a valid connection while in this mode, do nothing.
         } else if (e.evt.shiftKey) {
             setSelection(addSelection(selection, object.id));
-        } else if (e.evt.ctrlKey) {
+        } else if (e.evt.ctrlKey || e.evt.metaKey) {
             setSelection(toggleSelection(selection, object.id));
         } else {
             setSelection(selectSingle(object.id));

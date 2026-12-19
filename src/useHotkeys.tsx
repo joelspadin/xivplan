@@ -88,7 +88,7 @@ export function useHotkeyBlocker() {
 
 function getSortKey(info: HotkeyInfo) {
     let keys = info.keys.split('+').map((k) => k.trim().toLowerCase());
-    const nonModifierIdx = keys.findIndex((k) => k !== 'ctrl' && k !== 'shift' && k !== 'alt');
+    const nonModifierIdx = keys.findIndex((k) => k !== 'mod' && k !== 'shift' && k !== 'alt');
     if (nonModifierIdx > 0) {
         keys = rotateArray(keys, nonModifierIdx);
     }
