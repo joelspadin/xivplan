@@ -25,12 +25,10 @@ export const TickType = {
 export type TickType = Enum<typeof TickType>;
 
 export const ObjectType = {
-    Undefined: '',
     Arc: 'arc',
     Arrow: 'arrow',
     Circle: 'circle',
     Cone: 'cone',
-    Cursor: 'cursor',
     Donut: 'donut',
     Draw: 'draw',
     Enemy: 'enemy',
@@ -59,6 +57,12 @@ export const ObjectType = {
 } as const;
 export type ObjectType = Enum<typeof ObjectType>;
 
+export const FakeObjectType = {
+    Undefined: '',
+    Cursor: 'cursor',
+};
+export type FakeObjectType = Enum<typeof FakeObjectType>;
+
 export interface BaseObject {
     readonly id: number;
     // A whole percentage (5-100)
@@ -66,13 +70,12 @@ export interface BaseObject {
     readonly hide: boolean;
 }
 
-export interface UnknownObject extends BaseObject {
-    readonly type: ObjectType;
+// Placeholder object for within a ObjectContext.
+export interface UndefinedObject extends BaseObject {
+    readonly type: typeof FakeObjectType.Undefined;
 }
 
-function makeObjectTest<T extends UnknownObject>(
-    ...types: readonly ObjectType[]
-): (object: UnknownObject) => object is T {
+function makeObjectTest<T extends SceneObject>(...types: readonly ObjectType[]): (object: SceneObject) => object is T {
     return (object): object is T => types.includes(object.type);
 }
 
@@ -191,7 +194,11 @@ export interface StackCountObject {
  * Special object for treating the cursor location as a tether target.
  */
 export interface FakeCursorObject extends MoveableObject, BaseObject {
-    readonly type: typeof ObjectType.Cursor;
+    readonly type: typeof FakeObjectType.Cursor;
+}
+
+export function isFakeCursor(object: SceneObject | FakeCursorObject): object is FakeCursorObject {
+    return object.type === FakeObjectType.Cursor;
 }
 
 export const MarkerShape = {
@@ -284,7 +291,7 @@ export interface EnemyObject extends RadiusObject, RotateableObject, NamedObject
 export const isEnemy = makeObjectTest<EnemyObject>(ObjectType.Enemy);
 
 export type Actor = PartyObject | EnemyObject;
-export function isActor(object: UnknownObject): object is Actor {
+export function isActor(object: SceneObject): object is Actor {
     return isParty(object) || isEnemy(object);
 }
 
@@ -425,9 +432,10 @@ export type Zone =
     | PolygonZone
     | ProximityZone
     | RectangleZone
+    | StackZone
     | StarburstZone
     | TowerZone;
-export function isZone(object: UnknownObject): object is Zone {
+export function isZone(object: SceneObject): object is Zone {
     return (
         isArcZone(object) ||
         isCircleZone(object) ||
@@ -439,6 +447,7 @@ export function isZone(object: UnknownObject): object is Zone {
         isPolygonZone(object) ||
         isProximityZone(object) ||
         isRectangleZone(object) ||
+        isStackZone(object) ||
         isStarburstZone(object) ||
         isTowerZone(object)
     );
@@ -497,7 +506,7 @@ export function isRotateable<T>(object: T): object is RotateableObject & T {
  *
  * @returns Whether a RotateableObject can currently be rotated.
  */
-export function isRotateAllowed(object: UnknownObject & RotateableObject) {
+export function isRotateAllowed(object: SceneObject & RotateableObject) {
     if (isEnemy(object)) {
         return object.icon !== EnemyIconStyle.NoIcon || object.ring !== EnemyRingStyle.NoDirection;
     }
@@ -538,7 +547,7 @@ export function isImageObject<T>(object: T): object is ImageObject & T {
     return obj && typeof obj.image === 'string';
 }
 
-export const supportsHollow = makeObjectTest<HollowObject & UnknownObject>(
+export const supportsHollow = makeObjectTest<HollowObject & SceneObject>(
     ObjectType.Circle,
     ObjectType.RotateCW,
     ObjectType.RotateCCW,
@@ -560,9 +569,9 @@ export function supportsStackCount<T>(object: T): object is StackCountObject & T
 }
 
 // We can't use field type checks since the multi-hit argument is optional
-export const supportsMultiHit = makeObjectTest<MultiHitObject & UnknownObject>(ObjectType.Stack, ObjectType.LineStack);
+export const supportsMultiHit = makeObjectTest<MultiHitObject & SceneObject>(ObjectType.Stack, ObjectType.LineStack);
 
-export type SceneObject = UnknownObject | Zone | Marker | Actor | IconObject | Tether;
+export type SceneObject = Zone | Marker | Actor | IconObject | Tether | EyeObject | DrawObject;
 
 export type SceneObjectWithoutId = Omit<SceneObject, 'id'> & { id?: number };
 

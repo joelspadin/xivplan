@@ -4,7 +4,7 @@ import { useScene } from '../../SceneProvider';
 import { getAbsoluteRotation, getBaseFacingRotation, rotateCoord } from '../../coord';
 import { getResizeCursor } from '../../cursor';
 import { ActivePortal } from '../../render/Portals';
-import type { Scene, StarburstZone, UnknownObject } from '../../scene';
+import type { Scene, StarburstZone } from '../../scene';
 import { useIsDragging } from '../../selection';
 import { clampRotation, mod360, type Enum } from '../../util';
 import { distance } from '../../vector';
@@ -35,7 +35,7 @@ export interface ExtendedStarburstObjectState extends StarburstObjectState {
 }
 
 export interface StarburstContainerProps extends StarburstControlProps {
-    object: StarburstZone & UnknownObject;
+    object: StarburstZone;
     children: (state: ExtendedStarburstObjectState) => React.ReactElement;
     onTransformEnd?: (state: StarburstObjectState) => void;
 }

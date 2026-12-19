@@ -4,14 +4,7 @@ import { useScene } from '../SceneProvider';
 import { getAbsoluteRotation, getBaseFacingRotation } from '../coord';
 import { getResizeCursor } from '../cursor';
 import { ActivePortal } from '../render/Portals';
-import {
-    type RadiusObject,
-    type Scene,
-    type SceneObject,
-    type UnknownObject,
-    isInnerRadiusObject,
-    isRotateable,
-} from '../scene';
+import { type RadiusObject, type Scene, type SceneObject, isInnerRadiusObject, isRotateable } from '../scene';
 import { useIsDragging } from '../selection';
 import { CENTER_DOT_RADIUS } from '../theme';
 import { type Enum, clampRotation, mod360 } from '../util';
@@ -47,7 +40,7 @@ export interface ExtendedRadiusObjectState extends RadiusObjectState {
 }
 
 export interface RadiusObjectContainerProps extends ControlPointProps {
-    object: RadiusObject & UnknownObject;
+    object: RadiusObject & SceneObject;
     children: (state: ExtendedRadiusObjectState) => React.ReactElement;
     onTransformEnd?: (state: RadiusObjectState) => void;
 }

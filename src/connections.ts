@@ -17,7 +17,6 @@ import {
     type Scene,
     type SceneObject,
     type SceneStep,
-    type UnknownObject,
 } from './scene';
 import { getDirectPositionDescendants, getObjectById, type SceneAction, useScene } from './SceneProvider';
 import { useConnectionSelection } from './useConnectionSelection';
@@ -213,7 +212,7 @@ function createUpdatePositionParentIdsAction(
  * during the attachment, keep the current state. Otherwise potentially pin it based on
  * the default attachment settings.
  */
-function getNewPinnedState(obj: MoveableObject, attachmentSettings: AttachmentSettings): boolean | undefined {
+function getNewPinnedState(obj: MoveableObject, attachmentSettings: AttachmentSettings): boolean {
     switch (attachmentSettings.location) {
         case DefaultAttachPosition.ANYWHERE:
         case DefaultAttachPosition.DONT_ATTACH_BY_DEFAULT:
@@ -265,7 +264,7 @@ export type AttachmentSettings = {
 };
 
 /** @returns Where the given object 'prefers' to be attached to a positional parent. */
-export function getDefaultAttachmentSettings(object: UnknownObject): AttachmentSettings {
+export function getDefaultAttachmentSettings(object: SceneObject): AttachmentSettings {
     switch (object.type) {
         case ObjectType.Arc:
         case ObjectType.Arrow:
@@ -478,7 +477,7 @@ function getAttachBottomRightPoint(scene: Scene, objectToAttach: SceneObject, pa
     };
 }
 
-function getParentRadius(object: RadiusObject & UnknownObject): number {
+function getParentRadius(object: RadiusObject & SceneObject): number {
     // If the enemy object has an icon, approximately attach things to the icon
     // instead of the ring. (the icon is technically a square, but since the
     // non-transparent part is more akin to a circle it's OK to just take half

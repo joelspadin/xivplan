@@ -265,7 +265,7 @@ export function interpretShareCode(shareCode: string): Scene | undefined {
                 id: nextId++,
                 hide: stgyObj.hidden ?? false,
                 pinned: stgyObj.locked ?? false,
-            };
+            } as SceneObject & MoveableObject;
             objects.push(updatedObj);
         } else {
             console.log('unsupported object ignored:', stgyObj);
@@ -995,8 +995,7 @@ interface CommonDonutProps {
     hollow: boolean;
 }
 
-// These conversions don't work in-line without casting (and thus losing some type safety) for some reason.
-// TODO: try again after UnknownObject is gone?
+// Some of these conversions don't work in-line without casting (and thus losing some type safety) for some reason.
 
 function donutAsCircle(commonProps: CommonDonutProps): Incomplete<CircleZone> {
     return {

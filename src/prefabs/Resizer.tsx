@@ -4,7 +4,7 @@ import { Line, Rect } from 'react-konva';
 import { getAbsolutePosition, getAbsoluteRotation, getBaseFacingRotation, rotateCoord } from '../coord';
 import { getResizeCursor } from '../cursor';
 import { ActivePortal } from '../render/Portals';
-import { type ResizeableObject, type Scene, type SceneObject, type UnknownObject } from '../scene';
+import { type ResizeableObject, type Scene, type SceneObject } from '../scene';
 import { useScene } from '../SceneProvider';
 import { useIsDragging } from '../selection';
 import { clampRotation, mod360, type Enum } from '../util';
@@ -32,7 +32,7 @@ export interface ExtendedResizableObjectState extends ResizableObjectState {
 }
 
 export interface ResizerProps {
-    object: ResizeableObject & UnknownObject;
+    object: ResizeableObject & SceneObject;
     transformationProps?: Partial<ResizerControlPointProps>;
     children: (state: ExtendedResizableObjectState) => React.ReactElement;
     onTransformEnd?: (state: ResizableObjectState) => void;
