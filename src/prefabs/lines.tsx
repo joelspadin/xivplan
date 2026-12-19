@@ -47,7 +47,7 @@ function getLength(
     { pointerPos, activeHandleId, modifierKeys }: HandleFuncProps,
     minLength: number,
 ) {
-    if (pointerPos && activeHandleId === HandleId.Length && !modifierKeys?.ctrlKey) {
+    if (pointerPos && activeHandleId === HandleId.Length && !modifierKeys?.ctrlKey && !modifierKeys?.metaKey) {
         return Math.max(minLength, Math.round(distance(pointerPos) - OUTSET));
     }
 

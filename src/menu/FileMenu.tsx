@@ -14,6 +14,7 @@ import { saveFile } from '../file';
 import { downloadScene, getBlobSource } from '../file/blob';
 import { useConfirmNewFile } from '../file/confirm';
 import { OpenDialog, SaveAsDialog } from '../file/FileDialog';
+import { hotkeys } from '../hotkey';
 import { useResetScene, useScene, useSetSource } from '../SceneProvider';
 import { DialogOpenContext } from '../useCloseDialog';
 import { useHotkeys } from '../useHotkeys';
@@ -55,7 +56,7 @@ export const FileMenu: React.FC = () => {
     };
 
     useHotkeys(
-        'ctrl+o',
+        'mod+o',
         { category: '2.File', help: 'Open' },
         (e) => {
             setOpenFileOpen(true);
@@ -65,7 +66,7 @@ export const FileMenu: React.FC = () => {
     );
 
     useHotkeys(
-        'ctrl+s',
+        'mod+s',
         { category: '2.File', help: 'Save' },
         (e) => {
             if (source) {
@@ -79,7 +80,7 @@ export const FileMenu: React.FC = () => {
     );
 
     useHotkeys(
-        'ctrl+shift+s',
+        'mod+shift+s',
         { category: '2.File', help: 'Save as' },
         (e) => {
             setSaveAsOpen(true);
@@ -105,7 +106,7 @@ export const FileMenu: React.FC = () => {
                         </MenuItem>
                         <MenuItem
                             icon={<OpenRegular />}
-                            secondaryContent="Ctrl+O"
+                            secondaryContent={hotkeys('mod+o')}
                             onClick={() => setOpenFileOpen(true)}
                         >
                             Open...
@@ -115,7 +116,7 @@ export const FileMenu: React.FC = () => {
 
                         <MenuItem
                             icon={<SaveRegular />}
-                            secondaryContent="Ctrl+S"
+                            secondaryContent={hotkeys('mod+s')}
                             onClick={save}
                             disabled={!source || !isDirty}
                         >
@@ -123,7 +124,7 @@ export const FileMenu: React.FC = () => {
                         </MenuItem>
                         <MenuItem
                             icon={<SaveEditRegular />}
-                            secondaryContent="Ctrl+Shift+S"
+                            secondaryContent={hotkeys('mod+shift+s')}
                             onClick={() => setSaveAsOpen(true)}
                         >
                             Save as...

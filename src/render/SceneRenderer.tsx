@@ -40,7 +40,7 @@ export const SceneRenderer: React.FC<SceneRendererProps> = ({ setStage }) => {
             return;
         }
         // Clicking on nothing (with no modifier keys held) should cancel selection.
-        if (!e.evt.ctrlKey && !e.evt.shiftKey) {
+        if (!e.evt.ctrlKey && !e.evt.metaKey && !e.evt.shiftKey) {
             setSelection(selectNone());
         }
     };

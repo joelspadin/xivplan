@@ -21,6 +21,7 @@ export interface Handle extends Vector2d {
 
 export interface EventWithModifierKeys {
     ctrlKey: boolean;
+    metaKey: boolean;
     altKey: boolean;
     shiftKey: boolean;
 }

@@ -97,7 +97,7 @@ function shouldUseCenterScaling(
     modifierKeys: EventWithModifierKeys | undefined,
     props: ResizerControlPointProps,
 ): boolean {
-    return shouldApplyModifier(modifierKeys?.ctrlKey, props.centerScalingBehavior);
+    return shouldApplyModifier(modifierKeys?.ctrlKey || modifierKeys?.metaKey, props.centerScalingBehavior);
 }
 
 function shouldKeepRatio(modifierKeys: EventWithModifierKeys | undefined, props: ResizerControlPointProps): boolean {

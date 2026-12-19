@@ -45,7 +45,7 @@ export const TetherTarget: React.FC<TetherTargetProps> = ({ object, children }) 
 
         if (tether) {
             dispatch({ type: 'add', object: tether });
-            setSelection(e.evt.ctrlKey ? selectSingle(object.id) : selectNone());
+            setSelection(e.evt.ctrlKey || e.evt.metaKey ? selectSingle(object.id) : selectNone());
         } else {
             setSelection(selectSingle(object.id));
         }
