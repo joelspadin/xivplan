@@ -116,7 +116,7 @@ const SortableItem: React.FC<SortableItemProps> = ({ object }) => {
             setEditMode(EditMode.Normal);
         } else if (e.shiftKey) {
             setSelection(addSelection(selection, object.id));
-        } else if (e.ctrlKey) {
+        } else if (e.ctrlKey || e.metaKey) {
             setSelection(toggleSelection(selection, object.id));
         } else {
             setSelection(selectSingle(object.id));

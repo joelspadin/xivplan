@@ -1,30 +1,15 @@
 import { makeStyles, tokens, typographyStyles } from '@fluentui/react-components';
 import React from 'react';
+import { formatKey, splitKeys } from './hotkey';
 
 export interface HotkeysProps {
     keys: string;
     suffix?: string;
 }
 
-function formatKey(key: string) {
-    // Some keys have a slightly different canonical label on keyboards
-    // than the required format for hotkey registration.
-    switch (key.toLowerCase()) {
-        case 'pagedown':
-            return 'Page Dn';
-        case 'pageup':
-            return 'Page Up';
-        case 'escape':
-            return 'Esc';
-        case 'delete':
-            return 'Del';
-    }
-    return key.substring(0, 1).toUpperCase() + key.substring(1);
-}
-
 export const HotkeyName: React.FC<HotkeysProps> = ({ keys, suffix }) => {
     const classes = useStyles();
-    const parts = keys === '+' ? ['+'] : keys.split('+');
+    const parts = splitKeys(keys);
 
     return (
         <span className={classes.root}>

@@ -91,7 +91,7 @@ export const StepScreenshotButton: React.FC<StepScreenshotButtonProps> = (props)
     };
 
     useHotkeys(
-        'ctrl+shift+c',
+        'mod+shift+c',
         { category: '7.Steps', help: 'Screenshot current step' },
         (ev) => {
             cancelConnectionSelection();

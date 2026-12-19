@@ -18,6 +18,7 @@ import {
 } from '@fluentui/react-icons';
 import { useClipboardFunctions } from '../clipboard';
 import { EditMode } from '../editMode';
+import { hotkeys } from '../hotkey';
 import { useScene, useSceneUndoRedoPossible } from '../SceneProvider';
 import { selectAll, selectNone, useSelection } from '../selection';
 import { useDeleteSelection } from '../shortcuts';
@@ -63,7 +64,7 @@ export const EditMenu: React.FC = () => {
                         icon={<ArrowUndoRegular />}
                         onClick={undo}
                         persistOnClick
-                        secondaryContent="Ctrl+Z"
+                        secondaryContent={hotkeys('mod+z')}
                         disabled={!undoPossible}
                     >
                         Undo
@@ -72,7 +73,7 @@ export const EditMenu: React.FC = () => {
                         icon={<ArrowRedoRegular />}
                         onClick={redo}
                         persistOnClick
-                        secondaryContent="Ctrl+Y"
+                        secondaryContent={hotkeys('mod+y')}
                         disabled={!redoPossible}
                     >
                         Redo
@@ -82,7 +83,7 @@ export const EditMenu: React.FC = () => {
 
                     <MenuItem
                         onClick={() => setSelection(selectAll(step.objects))}
-                        secondaryContent="Ctrl+A"
+                        secondaryContent={hotkeys('mod+a')}
                         disabled={!canSelectAll}
                     >
                         Select all
@@ -100,7 +101,7 @@ export const EditMenu: React.FC = () => {
                     <MenuItem
                         icon={<CutRegular />}
                         onClick={cut}
-                        secondaryContent="Ctrl+X"
+                        secondaryContent={hotkeys('mod+x')}
                         disabled={cut === undefined}
                     >
                         Cut
@@ -108,7 +109,7 @@ export const EditMenu: React.FC = () => {
                     <MenuItem
                         icon={<CopyRegular />}
                         onClick={copy}
-                        secondaryContent="Ctrl+C"
+                        secondaryContent={hotkeys('mod+c')}
                         disabled={copy === undefined}
                     >
                         Copy
@@ -116,14 +117,14 @@ export const EditMenu: React.FC = () => {
                     <MenuItem
                         icon={<ClipboardPasteRegular />}
                         onClick={() => pasteInPlace?.(MENU_PASTE_OFFSET)}
-                        secondaryContent="Ctrl+V"
+                        secondaryContent={hotkeys('mod+v')}
                         disabled={pasteInPlace === undefined}
                     >
                         Paste
                     </MenuItem>
                     <MenuItem
                         onClick={() => pasteInPlace?.()}
-                        secondaryContent="Ctrl+Shift+V"
+                        secondaryContent={hotkeys('mod+shift+v')}
                         disabled={pasteInPlace === undefined}
                     >
                         Paste in place
@@ -134,7 +135,7 @@ export const EditMenu: React.FC = () => {
                     <MenuItem
                         icon={<CopyAddRegular />}
                         onClick={duplicateSelection}
-                        secondaryContent="Ctrl+D"
+                        secondaryContent={hotkeys('mod+d')}
                         disabled={duplicateSelection === undefined}
                     >
                         Duplicate selection

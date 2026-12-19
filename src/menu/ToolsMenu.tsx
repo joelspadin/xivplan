@@ -15,6 +15,7 @@ import {
     ArrowTurnRightDownRegular,
     ArrowUploadRegular,
 } from '@fluentui/react-icons';
+import { hotkeys } from '../hotkey';
 import { useScene, type GroupMoveAction } from '../SceneProvider';
 import { isAnySelected, useSelection } from '../selection';
 import { useRotateSelection } from '../shortcuts';
@@ -59,7 +60,7 @@ const RotationToolsMenu: React.FC = () => {
             <MenuItem
                 icon={<ArrowTurnLeftDownRegular />}
                 onClick={rotateCallback(-90)}
-                secondaryContent="Ctrl+G"
+                secondaryContent={hotkeys('mod+g')}
                 disabled={!canRotate}
             >
                 Rotate 90° counter-clockwise
@@ -67,12 +68,12 @@ const RotationToolsMenu: React.FC = () => {
             <MenuItem
                 icon={<ArrowTurnRightDownRegular />}
                 onClick={rotateCallback(90)}
-                secondaryContent="Ctrl+H"
+                secondaryContent={hotkeys('mod+h')}
                 disabled={!canRotate}
             >
                 Rotate 90° clockwise
             </MenuItem>
-            <MenuItem onClick={rotateCallback(180)} secondaryContent="Ctrl+J" disabled={!canRotate}>
+            <MenuItem onClick={rotateCallback(180)} secondaryContent={hotkeys('mod+j')} disabled={!canRotate}>
                 Rotate 180°
             </MenuItem>
         </>
