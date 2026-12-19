@@ -2,12 +2,12 @@ import type { Vector2d } from 'konva/lib/types';
 import {
     hasLineProperties,
     ObjectType,
-    type BaseObject,
     type CircleZone,
     type EnemyObject,
     type ExaflareZone,
     type ObjectPrototype,
     type RectangleZone,
+    type SceneObject,
     type SceneObjectPrototype,
     type TextObject,
 } from '../scene';
@@ -143,7 +143,7 @@ export function getObjectPreviewMouseOffset(object: SceneObjectPrototype): Vecto
  */
 function hasWidthHeight(
     object: SceneObjectPrototype,
-): object is ObjectPrototype<BaseObject & { type: ObjectType; width: number; height: number }> {
+): object is ObjectPrototype<SceneObject & { width: number; height: number }> {
     return (
         'width' in object && 'height' in object && typeof object.width === 'number' && typeof object.height === 'number'
     );
@@ -153,9 +153,7 @@ function hasWidthHeight(
  * RadiusObject extends MoveableObject, which has a position. SceneObjectPrototype has no position, so we cannot
  * use isRadiusObject() to identify objects with a radius.
  */
-function hasRadius(
-    object: SceneObjectPrototype,
-): object is ObjectPrototype<BaseObject & { type: ObjectType; radius: number }> {
+function hasRadius(object: SceneObjectPrototype): object is ObjectPrototype<SceneObject & { radius: number }> {
     return 'radius' in object && typeof object.radius === 'number';
 }
 

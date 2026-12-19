@@ -5,7 +5,7 @@ import { getCanvasCoord, getSceneCoord, makeRelative } from '../coord';
 import { CursorGroup } from '../CursorGroup';
 import { EditMode } from '../editMode';
 import { moveObjectsBy } from '../groupOperations';
-import { isMoveable, type Arena, type MoveableObject, type Scene, type SceneStep, type UnknownObject } from '../scene';
+import { isMoveable, type Arena, type MoveableObject, type Scene, type SceneObject, type SceneStep } from '../scene';
 import { useScene, type SceneAction } from '../SceneProvider';
 import {
     getNewDragSelection,
@@ -22,7 +22,7 @@ import { SelectableObject } from './SelectableObject';
 import { TetherTarget } from './TetherTarget';
 
 export interface DraggableObjectProps {
-    object: MoveableObject & UnknownObject;
+    object: MoveableObject & SceneObject;
     children?: ReactNode;
 }
 
@@ -92,7 +92,7 @@ function updatePosition(
     scene: Scene,
     arena: Arena,
     step: SceneStep,
-    targetObject: MoveableObject & UnknownObject,
+    targetObject: MoveableObject,
     dragSelection: SceneSelection,
     e: KonvaEventObject<DragEvent>,
     dispatch: Dispatch<SceneAction>,

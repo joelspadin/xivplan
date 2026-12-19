@@ -466,18 +466,19 @@ function upgradeLineZone(
 ): LineZone | LineStackZone {
     const line = upgradeLineZoneFromRect(scene, object);
 
-    if (isLineStackZone(line)) {
+    // Cannot use isLineStackZone since V2 objects cannot map to SceneObject
+    if (line.type === ObjectType.LineStack) {
         return {
             ...line,
             multiHit: line.multiHit ?? false,
             hollow: line.hollow ?? false,
-        } as LineStackZone;
+        }; // LineStackZone
     }
 
     return {
         ...line,
         hollow: line.hollow ?? false,
-    } as LineZone;
+    }; // LineZone
 }
 
 // Arrow used to be a fancy ZoneRectangle, but is now a fancy ZoneLine

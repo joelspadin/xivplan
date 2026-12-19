@@ -73,12 +73,10 @@ type FromProtoMap = {
 type FromProtoMapGeneric = Record<ObjectUnionCase, (obj: ObjectUnion) => sc.SceneObject>;
 
 const objectToProtoMap: ToProtoMap = {
-    [ObjectType.Undefined]: undefined,
     [ObjectType.Arc]: (obj) => createObject(obj, 'arc', arcToProto),
     [ObjectType.Arrow]: (obj) => createObject(obj, 'arrow', arrowToProto),
     [ObjectType.Circle]: (obj) => createObject(obj, 'circle', circleToProto),
     [ObjectType.Cone]: (obj) => createObject(obj, 'cone', coneToProto),
-    [ObjectType.Cursor]: undefined,
     [ObjectType.Donut]: (obj) => createObject(obj, 'donut', donutToProto),
     [ObjectType.Draw]: (obj) => createObject(obj, 'draw', drawToProto),
     [ObjectType.Enemy]: (obj) => createObject(obj, 'enemy', enemyToProto),
@@ -139,14 +137,14 @@ const objectFromProtoMap: FromProtoMap = {
 };
 
 function createObject<T extends sc.SceneObject, C extends ObjectUnionCase>(
-    obj: T | sc.UnknownObject,
+    obj: T,
     type: C,
     convert: (obj: T) => ObjectUnionValue<C>,
 ): pb.SceneObject {
     return create(pb.SceneObjectSchema, {
         type: {
             case: type,
-            value: convert(obj as T),
+            value: convert(obj),
         } as ObjectUnion,
     });
 }
