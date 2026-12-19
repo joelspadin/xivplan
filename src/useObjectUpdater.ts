@@ -4,9 +4,9 @@ import { useScene } from './SceneProvider';
 import { useObjectIds } from './useObjectIds';
 import type { OptionalBooleanKeys, OptionalKeys } from './util';
 
-export interface ObjectUpdaterAction<T> {
-    /** Collection of props to set on each object */
-    props?: Partial<T>;
+export interface ObjectUpdaterAction<T extends SceneObject> {
+    /** Collection of props to set on each object. The type cannot be changed. */
+    props?: Partial<Omit<T, 'type'>>;
     /** List of keys to delete from each object. */
     omit?: readonly OptionalKeys<T>[];
     /** Whether the `transient` bit should be set on the `transform` action. */
@@ -36,7 +36,7 @@ export function useObjectUpdater<T extends SceneObject>(
 
 function updateProps<T extends SceneObject>(
     obj: SceneObject,
-    props?: Partial<T>,
+    props?: Partial<Omit<T, 'type'>>,
     omitProps?: readonly OptionalKeys<T>[],
 ): SceneObject {
     const newObject = { ...obj, ...props };
@@ -53,7 +53,10 @@ function updateProps<T extends SceneObject>(
 /**
  * Gets an ObjectUpdaterAction that is equivalent to setOrOmit(object, key, value)
  */
-export function setOrOmitAction<T>(key: OptionalBooleanKeys<T>, value: boolean): ObjectUpdaterAction<T> {
+export function setOrOmitAction<T extends SceneObject>(
+    key: OptionalBooleanKeys<T>,
+    value: boolean,
+): ObjectUpdaterAction<T> {
     if (value) {
         return { props: { [key]: true } as Partial<T> };
     }

@@ -11,9 +11,8 @@ import {
     type SceneObject,
     type SceneStep,
     type Tether,
-    type UnknownObject,
 } from './scene';
-import { isNotNull, omit } from './util';
+import { isNotNull, setOrOmit } from './util';
 import { VEC_ZERO, vecAdd, vecSub } from './vector';
 
 export function getGroupCenter(scene: Readonly<Scene>, objects: readonly MoveableObject[]): Vector2d {
@@ -28,7 +27,7 @@ export function getGroupCenter(scene: Readonly<Scene>, objects: readonly Moveabl
     return { x, y };
 }
 
-function isTargetCopied(originalTargets: readonly UnknownObject[], id: number) {
+function isTargetCopied(originalTargets: readonly SceneObject[], id: number) {
     return originalTargets.some((obj) => obj.id === id);
 }
 
@@ -61,18 +60,21 @@ function stepContainsObject(step: Readonly<SceneStep>, id: number) {
 function copyObject(
     scene: Readonly<Scene>,
     targetStep: Readonly<SceneStep> | undefined,
-    object: Readonly<MoveableObject & UnknownObject>,
+    object: Readonly<MoveableObject & SceneObject>,
     offset: Vector2d,
     newIdsForCopiedObjects: Record<number, number>,
 ): SceneObject {
-    let newObject: SceneObject | (SceneObject & RotateableObject) = { ...object };
+    let newObject: (MoveableObject | RotateableObject) & SceneObject = { ...object };
     if (object.positionParentId !== undefined) {
         // If the parent also gets copied, do not adjust the already-relative position.
         // Otherwise make a detached copy.
         if (newIdsForCopiedObjects[object.positionParentId] !== undefined) {
             newObject = { ...newObject, positionParentId: newIdsForCopiedObjects[object.positionParentId] };
         } else {
-            newObject = { ...omit(object, 'positionParentId'), ...vecAdd(getAbsolutePosition(scene, object), offset) };
+            newObject = {
+                ...setOrOmit(object, 'positionParentId', undefined),
+                ...vecAdd(getAbsolutePosition(scene, object), offset),
+            };
         }
     } else {
         newObject = { ...newObject, ...vecAdd(object, offset) };
@@ -88,7 +90,7 @@ function copyObject(
         } else {
             // Otherwise keep the rotation but drop the facing target.
             newObject = {
-                ...omit(newObject, 'facingId'),
+                ...setOrOmit(newObject, 'facingId', undefined),
                 rotation: isRotateable(object) ? getAbsoluteRotation(scene, object) : 0,
             };
         }

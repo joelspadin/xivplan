@@ -20,12 +20,14 @@ import { LayerName } from '../render/layers';
 import {
     type Arena,
     type FakeCursorObject,
+    FakeObjectType,
     ObjectType,
     type Scene,
     type SceneObject,
     type Tether,
     TetherType,
     isEnemy,
+    isFakeCursor,
     isMarker,
     isMoveable,
     isRadiusObject,
@@ -88,7 +90,7 @@ function getTargetPoints(
     scene: Scene,
     arena: Arena,
     startObject: SceneObject | undefined,
-    endObject: SceneObject | undefined,
+    endObject: SceneObject | FakeCursorObject | undefined,
 ): [Vector2d, Vector2d] {
     const startPos = isMoveable(startObject) ? startObject : INVALID_START_POS;
     const endPos = isMoveable(endObject) ? endObject : INVALID_END_POS;
@@ -100,8 +102,8 @@ function isGroundObject(object: SceneObject) {
     return isZone(object) || isEnemy(object) || isMarker(object);
 }
 
-function getTargetOffset(object: SceneObject | undefined): number {
-    if (!object) {
+function getTargetOffset(object: SceneObject | FakeCursorObject | undefined): number {
+    if (!object || isFakeCursor(object)) {
         return 0;
     }
 
@@ -128,7 +130,7 @@ function getTetherPoints(
     scene: Scene,
     arena: Arena,
     startObject: SceneObject | undefined,
-    endObject: SceneObject | undefined,
+    endObject: SceneObject | FakeCursorObject | undefined,
     addOffset = 0,
 ): [Vector2d, Vector2d] {
     const [start, end] = getTargetPoints(scene, arena, startObject, endObject);
@@ -156,7 +158,7 @@ interface TetherProps extends RendererProps<Tether> {
     highlightProps?: ShapeConfig;
     magnetOverrideProps?: ShapeConfig;
     startObject: SceneObject | undefined;
-    endObject: SceneObject | undefined;
+    endObject: SceneObject | FakeCursorObject | undefined;
 }
 
 const LineTetherRenderer: React.FC<TetherProps> = ({
@@ -445,7 +447,7 @@ export const TetherToCursor: React.FC<TetherToCursorProps> = ({ startObject, cur
     };
 
     const fakeCursorObject: FakeCursorObject = {
-        type: ObjectType.Cursor,
+        type: FakeObjectType.Cursor,
         id: -1,
         opacity: 0,
         hide: false,

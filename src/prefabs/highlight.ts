@@ -1,14 +1,14 @@
 import type { ShapeConfig } from 'konva/lib/Shape';
 import { getPositionParentId, useIsAllowedConnectionTarget } from '../connections';
 import { EditMode } from '../editMode';
-import { isMoveable, type UnknownObject } from '../scene';
+import { isMoveable, type SceneObject } from '../scene';
 import { getObjectById, useScene } from '../SceneProvider';
 import { useSelection, useSpotlight } from '../selection';
 import type { SceneSelection } from '../SelectionContext';
 import { SELECTED_CONNECTED_PROPS, SELECTED_PROPS, SPOTLIGHT_CONNECTED_PROPS, SPOTLIGHT_PROPS } from '../theme';
 import { useEditMode } from '../useEditMode';
 
-function shouldShowResizer(object: UnknownObject, selection: SceneSelection, editMode: EditMode) {
+function shouldShowResizer(object: SceneObject, selection: SceneSelection, editMode: EditMode) {
     return (
         selection.size === 1 &&
         selection.has(object.id) &&
@@ -18,7 +18,7 @@ function shouldShowResizer(object: UnknownObject, selection: SceneSelection, edi
     );
 }
 
-export function useHighlightProps(object: UnknownObject): ShapeConfig | undefined {
+export function useHighlightProps(object: SceneObject): ShapeConfig | undefined {
     const [editMode] = useEditMode();
     const [selection] = useSelection();
     const [spotlight] = useSpotlight();
@@ -51,7 +51,7 @@ export function useHighlightProps(object: UnknownObject): ShapeConfig | undefine
     return undefined;
 }
 
-export function useOverrideProps(object: UnknownObject): ShapeConfig | undefined {
+export function useOverrideProps(object: SceneObject): ShapeConfig | undefined {
     const [editMode] = useEditMode();
     const [selection] = useSelection();
     const isAllowedConnectionTarget = useIsAllowedConnectionTarget(object.id);
@@ -61,7 +61,7 @@ export function useOverrideProps(object: UnknownObject): ShapeConfig | undefined
     return undefined;
 }
 
-export function useShowResizer(object: UnknownObject): boolean {
+export function useShowResizer(object: SceneObject): boolean {
     const [editMode] = useEditMode();
     const [selection] = useSelection();
     return shouldShowResizer(object, selection, editMode);

@@ -11,7 +11,7 @@ import { selectNone, selectSingle, useSpotlight } from '../../selection';
 import { useConnectionSelection } from '../../useConnectionSelection';
 import { useEditMode } from '../../useEditMode';
 import { useObjectIds } from '../../useObjectIds';
-import { commonValue, omit } from '../../util';
+import { commonValue, setOrOmit } from '../../util';
 import { getListComponent } from '../ListComponentRegistry';
 
 export interface ConnectedObjectSelectorProps {
@@ -167,7 +167,7 @@ function unlinkAction(connectionType: ConnectionType, objectIds: readonly number
                     }
                     const absolutePos = getAbsolutePosition(scene, obj);
                     return {
-                        ...omit(obj, 'positionParentId'),
+                        ...setOrOmit(obj, 'positionParentId', undefined),
                         // Always unpin objects upon detaching them
                         pinned: false,
                         ...absolutePos,
@@ -183,7 +183,7 @@ function unlinkAction(connectionType: ConnectionType, objectIds: readonly number
                         return obj;
                     }
                     return {
-                        ...omit(obj, 'facingId'),
+                        ...setOrOmit(obj, 'facingId', undefined),
                         rotation: isMoveable(obj) ? getAbsoluteRotation(scene, obj) : 0,
                     };
                 },

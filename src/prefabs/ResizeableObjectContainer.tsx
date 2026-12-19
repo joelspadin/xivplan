@@ -1,5 +1,5 @@
 import React from 'react';
-import type { ResizeableObject, UnknownObject } from '../scene';
+import type { ResizeableObject, SceneObject } from '../scene';
 import { Resizer, type ResizerControlPointProps, type ResizerProps } from './Resizer';
 
 /**
@@ -17,7 +17,7 @@ export interface ResizeableGroupState {
 }
 
 export interface ResizeableObjectContainerProps {
-    object: ResizeableObject & UnknownObject;
+    object: ResizeableObject & SceneObject;
     resizerProps?: Partial<ResizerProps>;
     transformationProps?: Partial<ResizerControlPointProps>;
     children: (state: ResizeableGroupState) => React.ReactElement;
