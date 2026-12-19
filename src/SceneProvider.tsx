@@ -25,7 +25,7 @@ import {
 import { createUndoContext } from './undo/undoContext';
 import type { StateActionBase, UndoRedoAction } from './undo/undoReducer';
 import { useSetSavedState } from './useIsDirty';
-import { asArray, clamp, omit } from './util';
+import { asArray, clamp, omit, setOrOmit } from './util';
 
 /**
  * Overwrites either the shared arena in Scene, or the custom arena in the current SceneStep if there is one.
@@ -309,7 +309,7 @@ function assignObjectIds(
                 return obj as SceneObject;
             }
             objectsWithoutId++;
-            return { ...obj, id: nextId++ };
+            return { ...obj, id: nextId++ } as SceneObject;
         })
         .filter((obj) => {
             if (existingObjects.some((existing) => existing.id === obj.id)) {
@@ -500,7 +500,7 @@ function removeObjects(state: Readonly<EditorState>, ids: readonly number[]): Ed
             // Stabilize the rotation of any object that was facing a to-be-deleted object
             isRotateable(obj) && obj.facingId !== undefined && idsToDelete.has(obj.facingId)
                 ? {
-                      ...omit(obj, 'facingId'),
+                      ...setOrOmit(obj, 'facingId', undefined),
                       rotation: isMoveable(obj) ? getAbsoluteRotation(state.scene, obj) : 0,
                   }
                 : obj,
@@ -509,7 +509,7 @@ function removeObjects(state: Readonly<EditorState>, ids: readonly number[]): Ed
             // Stabilize the position of any object still linked to a to-be-deleted object
             isMoveable(obj) && obj.positionParentId !== undefined && idsToDelete.has(obj.positionParentId)
                 ? {
-                      ...omit(obj, 'positionParentId'),
+                      ...setOrOmit(obj, 'positionParentId', undefined),
                       ...getAbsolutePosition(state.scene, obj),
                       // Always unpin objects upon detaching them
                       pinned: false,

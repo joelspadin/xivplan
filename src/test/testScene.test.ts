@@ -20,14 +20,12 @@ import {
     type Arena,
     type Scene,
     type SceneObject,
-    type UnknownObject,
 } from '../scene';
 import { TEST_SCENE } from './testScene';
 
 describe('Test scene data', () => {
     test('uses all object types', () => {
-        const notSceneObjects = new Set([ObjectType.Undefined, ObjectType.Cursor]);
-        const expected = enumValues(ObjectType).difference(notSceneObjects);
+        const expected = enumValues(ObjectType);
         const actual = getObjectProps(TEST_SCENE, allObjects, (obj) => obj.type);
 
         expect(actual).toEqual(expected);
@@ -115,13 +113,13 @@ function addIfDefined<T>(set: Set<NonNullable<T>>, item: T) {
 }
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-function allObjects(obj: UnknownObject): obj is UnknownObject {
+function allObjects(obj: SceneObject): obj is SceneObject {
     return true;
 }
 
 function getObjectProps<T, U extends SceneObject>(
     scene: Readonly<Scene>,
-    predicate: (obj: UnknownObject) => obj is U,
+    predicate: (obj: SceneObject) => obj is U,
     func: (obj: Readonly<U>) => T,
 ): Set<NonNullable<T>> {
     const result = new Set<NonNullable<T>>();

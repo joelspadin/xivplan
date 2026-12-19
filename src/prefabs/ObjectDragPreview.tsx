@@ -1,6 +1,14 @@
 import React from 'react';
 import { ScenePreview } from '../render/SceneRenderer';
-import { ArenaShape, GridType, TickType, type Arena, type Scene, type SceneObjectPrototype } from '../scene';
+import {
+    ArenaShape,
+    GridType,
+    TickType,
+    type Arena,
+    type Scene,
+    type SceneObject,
+    type SceneObjectPrototype,
+} from '../scene';
 import { getObjectPreviewPosition, getObjectPreviewSize } from './objectDragUtil';
 
 export interface ObjectDragPreviewProps {
@@ -27,7 +35,7 @@ export const ObjectDragPreview: React.FC<ObjectDragPreviewProps> = ({ object }) 
         nextId: 0,
         steps: [
             {
-                objects: [{ id: 0, ...object, ...position, hide: false }],
+                objects: [{ id: 0, ...object, ...position, hide: false } as SceneObject],
             },
         ],
     };

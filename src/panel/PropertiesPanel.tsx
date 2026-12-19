@@ -5,7 +5,6 @@ import { useCurrentStep } from '../SceneProvider';
 import { EditMode } from '../editMode';
 import {
     type SceneObject,
-    type UnknownObject,
     hasLineProperties,
     isArcZone,
     isArrow,
@@ -84,20 +83,20 @@ export const PropertiesPanel: React.FC<PropertiesPanelProps> = ({ className }) =
     );
 };
 
-interface ControlConditionProps<T extends UnknownObject> {
+interface ControlConditionProps<T extends SceneObject> {
     objects: readonly SceneObject[];
-    test: (object: UnknownObject) => object is T;
+    test: (object: SceneObject) => object is T;
     invert?: boolean;
     control: React.FC<PropertiesControlProps<T>>;
     className?: string;
 }
 
-function ControlCondition<T>({ objects, test, invert, control, className }: ControlConditionProps<T & UnknownObject>) {
+function ControlCondition<T>({ objects, test, invert, control, className }: ControlConditionProps<T & SceneObject>) {
     const result = objects.every(test);
     const isValid = invert ? !result : result;
 
     const Control = control;
-    return isValid ? <Control objects={objects as (T & UnknownObject)[]} className={className} /> : null;
+    return isValid ? <Control objects={objects} className={className} /> : null;
 }
 
 const NoObjectsMessage: React.FC = () => {

@@ -4,14 +4,14 @@ import { CursorGroup } from '../CursorGroup';
 import type { TetherConfig } from '../EditModeContext';
 import { useScene } from '../SceneProvider';
 import { EditMode } from '../editMode';
-import { type MoveableObject, type Tether, type UnknownObject, isMoveable } from '../scene';
+import { type MoveableObject, type SceneObject, type Tether, isMoveable } from '../scene';
 import { getSelectedObjects, selectNone, selectSingle, useSelection } from '../selection';
 import { useEditMode } from '../useEditMode';
 import { useTetherConfig } from '../useTetherConfig';
 import { makeTether } from './TetherConfig';
 
 export interface TetherTargetProps extends PropsWithChildren {
-    object: MoveableObject & UnknownObject;
+    object: MoveableObject & SceneObject;
 }
 
 function getTether(ids: readonly number[], config: TetherConfig): Omit<Tether, 'id'> | undefined {
